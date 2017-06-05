@@ -1,1 +1,1 @@
-Torna a [[Home|Home.md]]
+Torna a [[Home|Home]]
