@@ -1,4 +1,4 @@
 # Outline documento
-![ciao](screenshots\capture.png)
+[[screenshots/Capture.PNG]]
 
-<img src="https://raw.githubusercontent.com/wiki/microarea/MigrazioneMago4/screenshots/capture.png">
+
