@@ -1,3 +1,6 @@
 ### Indice
-1. Pagina iniziale
-1. Migrazione Solutions
+* Pagina iniziale
+* Migrazione Solutions
+* Passaggio a .tbjson
+* Outline Documento
+* Revisione UX
