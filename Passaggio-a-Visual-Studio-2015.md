@@ -24,4 +24,12 @@ Al termine controlliamo eventuali errori e avvertimenti forniti dalla finestra d
 > Language Pack Ita.
 
 ### Associazione del file .Props alla solution 
-Una volta che la solution è aperta e caricata, dobbiamo associarle il nuovo file `.props` allo scopo di compilare. Nel menu del Visual Studio selezioniamo la voce Property Manager. 
+Una volta che la solution è aperta e caricata, dobbiamo associarle il nuovo file `.props` allo scopo di compilare. Nel menu del Visual Studio selezioniamo la voce Property Manager.
+
+[[screenshots/VisualStudioProps-1.png]]
+
+Verranno visualizzati i progetti della solution. Selezioniamoli e con il tasto destro del mouse scegliamo la voce *Add Existing Property Sheet…*
+
+[[screenshots/VisualStudioProps-2.png]]
+
+E quindi selezioniamo il nuovo file `<MyApp.Props>` creato al punto precedente. Ora i percorsi di compilazione devono essere corretti.
