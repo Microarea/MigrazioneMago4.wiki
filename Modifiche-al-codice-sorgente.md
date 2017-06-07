@@ -1,4 +1,3 @@
-## Cambiamenti introdotti dalla nuova piattaforma di Task Builder
 La piattaforma di Task Builder introduce i seguenti cambiamenti:
 * Adattamento ad eventuali inclusioni e dipendenze da ERP
 * TBGuid obbligatorio sulle tabelle di tipo master
