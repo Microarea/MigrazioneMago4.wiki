@@ -119,7 +119,7 @@ Gli IDs di TaskBuilder Studio non hanno cambiato nome. Questo errore probabilmen
 Controllare i nomi degli identificatori (ID e IDC) nei sorgenti nelle cartelle di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. 
 
 ### GetMasterFrame()->GetMasterToolbar()
-Alcuni errori sono correlati al cambiamento della gestione delle toolbar. I metodi non esistono più. (vd. sezione sulle barre degli strumenti in [[]]).
+Alcuni errori sono correlati al cambiamento della gestione delle toolbar. I metodi non esistono più. (vd. sezione sulle barre degli strumenti in [[Modifiche al codice sorgente]]).
 
 *Soluzione*  
 
