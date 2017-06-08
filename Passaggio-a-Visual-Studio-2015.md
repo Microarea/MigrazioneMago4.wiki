@@ -64,12 +64,36 @@ Ad es.
 CClasse c = CClasse ();
 ```
 *Soluzione*  
+
 Fare riferimento a: [Porting Visual Studio 2015 C++ Issues in Microsoft Documentation](https://msdn.microsoft.com/en-us/library/dn986839.aspx)
 
-### `errore C2504: 'CBCGPxxxxx': base class undefined`
-I controlli BCGSoft sono le classi di base del TaskBuilder Studio. Devono essere inclusi in automatico dal file `stdafx.h` di TaskBuilder.
+### errore C2504: 'CBCGPxxxxx': base class undefined
+I controlli BCGSoft sono le classi di base del TaskBuilder Studio. Devono essere inclusi in automatico dal file `stdafx.h` di TaskBuilder.  
+
 *Soluzione*  
+
 Aprire i files `stdafx.h` contenuti nei progetti dell’applicazione e includere il file `TbPchStub\stdafx.h`.  
 Verificare inoltre che la variabile di ambiente `$(TBOCDev)` sia aggiunta nelle opzioni di progetto alla voce “C++ | General | Additional Include Directories”.
 
+### errore C2504: CTileGroup / CTileDialog / CTilePanel / CTileManager: base class undefined
+Queste sono le nuove classi di UI usate dal codice di Mago.
 
+*Soluzione*  
+
+Aprire i files `stdafx.h` contenuti nei tuoi progetti e aggiungere l’inclusione del file `ERPPchStub\stdafx.h`   
+Oppure: includere `TBGes\TileDialog.h`, `TBGenlib\TilePanel.h`, `TBGes\TileManager.h` nel proprio codice sorgente.
+
+### Files di include mancanti: <FileName>.HRC
+Questo errore è causato principalmente dalla migrazione dei file di TaskBuilder Studio e di ERP da `.hrc`  a `.hjson`.
+
+*Soluzione*  
+
+Cambiare l’estensione dei file mancanti da `.hrc` a `.hjson`. Fare attenzione al fatto che che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.
+
+### Files di include mancanti: <FileName>.H
+In Task Builder i file `.h` **non** sono stati cambiati e non hanno cambiato di cartella.  
+Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
+
+*Soluzione*  
+
+Controllare i nomi dei sorgenti nelle cartelle dei moduli di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. Alcune tabelle e classi di gestione del magazzino, inoltre, sono state modificate.
