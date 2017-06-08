@@ -83,17 +83,47 @@ Queste sono le nuove classi di UI usate dal codice di Mago.
 Aprire i files `stdafx.h` contenuti nei tuoi progetti e aggiungere l’inclusione del file `ERPPchStub\stdafx.h`   
 Oppure: includere `TBGes\TileDialog.h`, `TBGenlib\TilePanel.h`, `TBGes\TileManager.h` nel proprio codice sorgente.
 
-### Files di include mancanti: <FileName>.HRC
+### Files di include mancanti: [nome file].HRC
 Questo errore è causato principalmente dalla migrazione dei file di TaskBuilder Studio e di ERP da `.hrc`  a `.hjson`.
 
 *Soluzione*  
 
 Cambiare l’estensione dei file mancanti da `.hrc` a `.hjson`. Fare attenzione al fatto che che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.
 
-### Files di include mancanti: <FileName>.H
+### Files di include mancanti: [nome file].H
 In Task Builder i file `.h` **non** sono stati cambiati e non hanno cambiato di cartella.  
 Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
 
 *Soluzione*  
 
 Controllare i nomi dei sorgenti nelle cartelle dei moduli di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. Alcune tabelle e classi di gestione del magazzino, inoltre, sono state modificate.
+
+### RC e oggetti IDB_ mancanti
+TaskBuilder Studio e ERP non usano più i files `.RC`. Se il codice dell’applicazione riferisce bitmap, toolbar, icone, cursori, acceleratori o menu di TaskBuilder o ERP, questi oggetti non sono più disponibili.
+
+*Soluzione*  
+
+I riferimenti ai bitmap e alle immagini `IDB_xxx` sono stati modificati in chiamate ai metodi `TBIcon(name, imageType)` o `ERPIcon(name, imageType)`. Il parametro nome è il nome del file originario nelle cartelle e il tipo di immagine definisce le dimensioni tra 25px and 20px.  
+Esempio della nuova sintassi di immagini di toolbar:
+````
+TBIcon(szIconSaveTemplate, TOOLBAR) 
+ERPIcon(szIconMoney, MINI)
+````
+Per le immagini fare riferimento alle cartelle  `C:\Dev4\Standard\TaskBuilder\Framework\TbFrameworkImages\Files\Images` per quelle di TaskBuilder e `C:\Dev4\Standard\Applications\ERP\Core\Files\Images` per quelle di ERP.
+
+### Errore C2065: ID/IDC : undeclared identifier
+Gli IDs di TaskBuilder Studio non hanno cambiato nome. Questo errore probabilmente è collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
+
+*Soluzione*  
+
+Controllare i nomi degli identificatori (ID e IDC) nei sorgenti nelle cartelle di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. 
+
+### GetMasterFrame()->GetMasterToolbar()
+Alcuni errori sono correlati al cambiamento della gestione delle toolbar. I metodi non esistono più. (vd. sezione sulle barre degli strumenti in [[]]).
+
+*Soluzione*  
+
+Sostituire la chiamata con 
+````
+GetMasterFrame()->GetTabbedToolBar()->FindToolbar(szToolbarNameMain).
+````
