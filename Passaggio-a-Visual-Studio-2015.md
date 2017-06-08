@@ -33,3 +33,16 @@ Verranno visualizzati i progetti della solution. Selezioniamoli e con il tasto d
 [[screenshots/VisualStudioProps-2.png]]
 
 E quindi selezioniamo il nuovo file `<MyApp.Props>` creato al punto precedente. Ora i percorsi di compilazione devono essere corretti.
+
+### Modifiche ai file di progetto (`.vcxproj`)
+Nel nuovo ambiente tutti i progetti devono essere modificati in alcune proprietà e settaggi. Andiamo ora nel menu del tasto destro del mouse del primo progetto e selezioniamo la voce Proprietà. L’elenco delle variazioni da apportare devono essere sia nella sezione Debug che nella sezione Release del Configuration Manager:
+
+Configuration Properties | Setting Name | Value | Notes
+-------------------------|--------------|-------|------
+C++, Language        | Treat WChar_t as Built In Type | Yes (/Zc:wchar_t)	
+C++, Command Line    | Additional Option Box | /Zm180	
+C++, Code Generation | Enable String Pooling | Yes (/GF) | Solo per i progetti mixed mode
+Linker, General      | Additional Library Directories | ;$(TBOCLib) | aggiungere il nuovo path all’esistente e verifica di avere il seguente valore: $(OutDir);%(AdditionalLibraryDirectories);$(TBOCLib) 
+Linker, Input        | Additional Dependencies | TbGes.lib | cancellare tutti i riferimenti a TBGenlib.lib, TBGenlibUI.lib, TBOleDB.lib, TbWoormEngine.lib e lasciare solo TbGes.lib in sostituzione
+Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.exe | Il file eseguibile da usare in debug ha cambiato nome da Mago.net a TbAppManager.
+
