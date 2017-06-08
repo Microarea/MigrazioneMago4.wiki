@@ -46,3 +46,11 @@ Linker, General      | Additional Library Directories | ;$(TBOCLib) | aggiungere
 Linker, Input        | Additional Dependencies | TbGes.lib | cancellare tutti i riferimenti a TBGenlib.lib, TBGenlibUI.lib, TBOleDB.lib, TbWoormEngine.lib e lasciare solo TbGes.lib in sostituzione
 Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.exe | Il file eseguibile da usare in debug ha cambiato nome da Mago.net a TbAppManager.
 
+>:information_source: **Nota per le referenze a progetti c# nei progetti C++ unmanaged**: fare attenzione a ricontrollare bene le referenze alle versioni del .Net Framework 4.6.1 e ai componenti di terze parti. Qualora si presenti un errore di “incompatibilità” nell’aggiunta di una referenza ad un progetto, suggeriamo di provare ad aprire il .vcxproj con un editor di testo e aggiungere la riga `<TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>` alla sezione `<PropertyGroup Label="Globals">`.
+
+>:information_source: **Nota per chi migra delle solutions precedenti alle versioni 3.x**: si deve verificare che la proprietà “Output Directory” (Configuration Properties | General) abbia il valore `$(TBAppsBin)\debug\` per la configurazione di debug e `$(TBAppsBin)\release\` per la configurazione di release.
+
+>:information_source: **Nota per i progetti di installazione**: Visual Studio non supporta più i progetti di setup del Visual Studio 2010. Per questi progetti è necessario fare riferimento alla documentazione Microsoft su Microsoft Visual Studio 2015 Installer Projects [https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9](https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9).
+
+A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
+
