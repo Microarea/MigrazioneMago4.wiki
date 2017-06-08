@@ -112,7 +112,7 @@ ERPIcon(szIconMoney, MINI)
 Per le immagini fare riferimento alle cartelle  `C:\Dev4\Standard\TaskBuilder\Framework\TbFrameworkImages\Files\Images` per quelle di TaskBuilder e `C:\Dev4\Standard\Applications\ERP\Core\Files\Images` per quelle di ERP.
 
 ### Errore C2065: ID/IDC : undeclared identifier
-Gli IDs di TaskBuilder Studio non hanno cambiato nome. Questo errore probabilmente è collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
+Gli IDs di TaskBuilder Studio **non** hanno cambiato nome. Questo errore probabilmente è collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
 
 *Soluzione*  
 
