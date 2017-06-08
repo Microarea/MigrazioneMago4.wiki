@@ -127,3 +127,11 @@ Sostituire la chiamata con
 ````
 GetMasterFrame()->GetTabbedToolBar()->FindToolbar(szToolbarNameMain).
 ````
+
+## Compilazione della solution
+Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare la solution dell’applicazione con successo.
+
+Prima di proseguire suggeriamo di applicare subito alcune modifiche al proprio codice allo scopo di supportare alcune nuove funzionalità.
+
+Proseguiamo quindi con [[Modifiche al codice sorgente]]. 
+
