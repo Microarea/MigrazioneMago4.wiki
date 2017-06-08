@@ -54,3 +54,22 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
+## Gli Errori di Compilazione più Comuni
+Se l’applicazione migrata non compila, probabilmente è per uno dei seguenti motivi.
+
+### Sintassi deprecata nel Visual Studio 2015 	
+Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2015.	
+Ad es. 
+```
+CClasse c = CClasse ();
+```
+*Soluzione*  
+Fare riferimento a: [Porting Visual Studio 2015 C++ Issues in Microsoft Documentation](https://msdn.microsoft.com/en-us/library/dn986839.aspx)
+
+### `errore C2504: 'CBCGPxxxxx': base class undefined`
+I controlli BCGSoft sono le classi di base del TaskBuilder Studio. Devono essere inclusi in automatico dal file `stdafx.h` di TaskBuilder.
+*Soluzione*  
+Aprire i files `stdafx.h` contenuti nei progetti dell’applicazione e includere il file `TbPchStub\stdafx.h`.  
+Verificare inoltre che la variabile di ambiente `$(TBOCDev)` sia aggiunta nelle opzioni di progetto alla voce “C++ | General | Additional Include Directories”.
+
+
