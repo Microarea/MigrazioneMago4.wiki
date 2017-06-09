@@ -39,20 +39,33 @@ CxxxxFrame::OnCustomizeTabbedToolBar(CTBTabbedToolbar* pTabbedBar)
 ````
 e identificabili grazie al metodo
 ````
-CTBToolBar* pToolBar = m_pTabbedToolBar->FindToolBar(“nome della toolbar”); // es. szMain
+CTBToolBar* pToolBar = m_pTabbedToolBar->FindToolBar([nome toolbar]); // es. szToolbarNameMain
 ````
+È inoltre possibile aggiungerne delle nuove con il metodo 
+````
+CMasterFrame::CreateEmptyToolBar([nome toolbar], [titolo toolbar]). 
+````
+È possibile personalizzare le toolbar aggiungendo `Edit`, `Combo` e `Label` come nelle versioni precedenti, tuttavia, i controlli da aggiungere hanno cambiato derivazione e fisionomia.  
+È cambiata infine la gestione delle drop down.
 
-E’ inoltre possibile aggiungerne delle nuove con il metodo CMasterFrame::CreateEmptyToolBar(toolbar name, toolbar title). 
-E’ possibile personalizzare le toolbar aggiungendo Edit, Combo e Label come nelle versioni precedenti, tuttavia, i controlli da aggiungere hanno cambiato derivazione e fisionomia. E’ cambiata infine la gestione delle drop down. Per i vari tipi e le relative sintassi, rimandiamo al codice sorgente di Mago4 che consente di avere un notevole numero di esempi e di tipi di personalizzazione.
-E’ necessario inoltre ricordare che nella nuova interfaccia di Mago4 i bottoni disabilitati NON sono visibili. 
+Per i vari tipi e le relative sintassi, rimandiamo al codice sorgente di Mago4 che consente di avere un notevole numero di esempi e di tipi di personalizzazione.
+È necessario inoltre ricordare che nella nuova interfaccia di Mago4 i bottoni disabilitati NON sono visibili. 
 
-Azione
-Sostituite l’implementazione del metodo CxxxxFrame::CreatePrimaryToolbar con il metodo equivalente CxxxxFrame::OnCustomizeTabbedToolBar(CTBTabbedToolbar* pTabbedBar). 
-Per quanto riguarda il metodo CxxxxFrame::CreateAuxToolbar(), per aiutare la migrazione è stata temporaneamente tenuta una specie di gestione di retrocompatibilità che consente di creare la toolbar con le vecchie istruzioni e di travasarne il contenuto nella nuova tabbed toolbar alla sezione “Aux”. Questa gestione, tuttavia, è solo temporanea e non gestisce tutte le istruzioni possibili. Sconsigliamo di utilizzarla e di passare al nuovo metodo di OnCustomizeTabbedToolBar.
-Nota: mentre il metodo AddButton nella CreateAuxToolbar gestisce ancora le immagini da risorsa (rc), il metodo AddButton disponibile nel OnCustomizeTabbedToolBar prevede il passaggio alla gestione delle immagini su file system e l’uso delle istruzioni TbIcon e ERPIcon. E’ necessario inoltre sottolineare che le immagini di Task Builder e di Mago4 sono già passate alla nuova gestione e non sono più disponibili da risorsa.
-I metodi AddButton e SetDropDown sono ancora presenti sostanzialmente con le medesime caratteristiche, tuttavia hanno cambiato l’ordine e il tipo dei parametri riguardanti la gestione immagini. 
-I metodi di personalizzazione da client AddButton sono sostanzialmente gli stessi e sono stati attrezzati per aggiungere i bottoni nella nuova struttura. Il parametro sToolbarName viene usato per discriminare la toolbar da personalizzare. Verificate che l’aggiunta avvenga usando il nome della toolbar desiderata.
-Errore emesso senza le modifiche
-Le personalizzazioni non hanno effetto, le toolbar visualizzate sono sempre quelle standard.
+Per adeguare il proprio codice alla nuova gestione è necessario quindi applicare le modifiche descritte di seguito.  
+Non facendolo le proprie personalizzazioni non avranno effetto, le toolbar visualizzate saranno solo quelle standard.
+
+Occorre sostituire l’implementazione del metodo `CxxxxFrame::CreatePrimaryToolbar` con il metodo equivalente `CxxxxFrame::OnCustomizeTabbedToolBar(CTBTabbedToolbar* pTabbedBar)`. 
+
+Per quanto riguarda il metodo `CxxxxFrame::CreateAuxToolbar()`, per aiutare la migrazione è stata temporaneamente tenuta una specie di gestione di retrocompatibilità che consente di creare la toolbar con le vecchie istruzioni; il contenuto di questa viene travasata nella nuova tabbed toolbar alla sezione “Aux”.  
+Questa gestione, tuttavia, è solo temporanea e non gestisce tutte le istruzioni possibili. Sconsigliamo di utilizzarla e di passare al nuovo metodo di `OnCustomizeTabbedToolBar`.
+
+>:information_source: **Nota**: mentre il metodo `AddButton` nella `CreateAuxToolbar` gestisce ancora le immagini da risorsa (rc), il metodo `AddButton` disponibile nella `OnCustomizeTabbedToolBar` prevede il passaggio alla gestione delle immagini su file system e l’uso delle istruzioni `TbIcon` e `ERPIcon`. È necessario inoltre sottolineare che le immagini di TaskBuilder Studio e di Mago4 sono già passate alla nuova gestione e non sono più disponibili come risorsa.
+
+I metodi `AddButton` e `SetDropDown` sono ancora presenti sostanzialmente con le medesime caratteristiche, tuttavia hanno cambiato l’ordine e il tipo dei parametri riguardanti la gestione immagini. 
+
+I metodi di personalizzazione da Client Document `AddButton` sono sostanzialmente gli stessi e sono stati attrezzati per aggiungere i bottoni nella nuova struttura. Il parametro `sToolbarName` viene usato per discriminare la toolbar da personalizzare.  
+Verificate che l’aggiunta avvenga usando il nome della toolbar desiderata.
+
+
 
 
