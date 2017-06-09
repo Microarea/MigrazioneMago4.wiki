@@ -8,3 +8,6 @@ In VS 2015 questo non è più possibile.
 *Soluzione*  
 
 Cambiare il tipo di ritorno in `int`, tornare un valore qualsiasi (es.: 0) se questo non interessa.
+
+### error C2065: 'CrossRefPersonalizationObjects': undeclared identifier
+In Mago.net questa classe consentiva di personalizzare la chiave di collegamento degli oggetti collegati tramite le Cross References. Attualmente questa funzionalità non è disponibile in Mago4.
