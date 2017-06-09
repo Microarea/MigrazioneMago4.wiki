@@ -56,7 +56,8 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
 ## Gli Errori di Compilazione più Comuni
-Se l’applicazione migrata non compila, probabilmente è per uno dei seguenti motivi.
+Se l’applicazione migrata non compila, probabilmente è per uno dei motivi elencati qui di seguito.
+Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori di compilazione]].
 
 ### Sintassi deprecata nel Visual Studio 2015 	
 Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2015.	
