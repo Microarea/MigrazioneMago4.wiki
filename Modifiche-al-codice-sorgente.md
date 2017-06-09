@@ -29,6 +29,7 @@ Rimane comunque la retrocompatibilità con la versione precedente. Ovvero si pu�
      of the module %s and then run the 'Create or upgrade company database structure' 
      procedure in Administration Console
 
+
 ## Barre degli Strumenti Personalizzate (Toolbars)
 Passando alla libreria di controlli BCGSoft, la barra degli strumenti ha perso la sua derivazione dalla classe CToolbar di MFC ed è diventata un controllo particolare chiamato `CBCGPTabbedToolbar` contenente tabs e `CBCGPToolbar` (toolbar a tab). La visualizzazione delle tab è comandata dal tasto Switch.  
 Questa migrazione rende necessario rivedere il processo di personalizzazione relativo e adeguarne le istruzioni. Vediamo una breve sintesi dei cambiamenti.
@@ -66,6 +67,25 @@ I metodi `AddButton` e `SetDropDown` sono ancora presenti sostanzialmente con le
 I metodi di personalizzazione da Client Document `AddButton` sono sostanzialmente gli stessi e sono stati attrezzati per aggiungere i bottoni nella nuova struttura. Il parametro `sToolbarName` viene usato per discriminare la toolbar da personalizzare.  
 Verificate che l’aggiunta avvenga usando il nome della toolbar desiderata.
 
+## Client Document che Personalizzano Tab Managers 
+
+Una delle personalizzazioni più comuni fatta con TaskBuilder.Net è l’aggiunta di una Tab Dialog ad un Tab Manager esistente di Mago.  
+TaskBuilder Studio supporta ancora gli oggetti della vecchia interfaccia `CTabManager` e `CTabDialog`, tuttavia il codice sorgente di Mago4 non li utilizza più.  
+La classe `CTileManager` è usata in sostituzione, ed è di fatto derivata dall’oggetto `CTabManager`. Per questo motivo, il metodo `CClientDoc::AddTabDialog` che si usava per personalizzare i tab manager via client document, è ancora in grado di funzionare.
+
+Non ci sono interventi necessari se non si specificava il parametro `strTabMngRTName`, ossia ci si collegava al primo (spesso l'unico) Tab Manager della form.
+
+In caso contrario l'aggiunta si può effettuare solo indicando in un apposito file JSON di configurazione l'identificativo stringa del TileManager che si personalizza; questo argomento viene trattato nella sezione dedicata al [[Passaggio a .tbjson]].
+
+Tramite il parametro `nsSelectorImage` si può indicare il namespace dell’immagine da usare nella bottoniera verticale del tile manager, in questo modo:
+````C++
+AddTabDialog
+  (
+    IDD_CUSTOMERCONTRACT_CUSTOMERCONTRACT,
+    RUNTIME_CLASS(CustomerContractCustomerContractTabDlg),
+    _T(""), -1, 0, ERPIcon(szIconDocumentOK, TILEMNG)
+  );
+````
 
 
 
