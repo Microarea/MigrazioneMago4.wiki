@@ -82,7 +82,8 @@ Queste sono le nuove classi di UI usate dal codice di Mago.
 
 *Soluzione*  
 
-Aprire i files `stdafx.h` contenuti nei tuoi progetti e aggiungere l’inclusione del file `ERPPchStub\stdafx.h`   
+Aprire i files `stdafx.h` contenuti nei tuoi progetti e aggiungere l’inclusione del file `ERPPchStub\stdafx.h`.  
+In questo caso sarà necessario aggiungere `$(ERP)` nelle 'Additional Include Directories' (proprietà del progetto, C++, General).  
 Oppure: includere `TBGes\TileDialog.h`, `TBGenlib\TilePanel.h`, `TBGes\TileManager.h` nel proprio codice sorgente.
 
 ### Files di include mancanti: [nome file].HRC
