@@ -9,5 +9,4 @@ In VS 2015 questo non è più possibile.
 
 Cambiare il tipo di ritorno in `int`, tornare un valore qualsiasi (es.: 0) se questo non interessa.
 
-.
 
