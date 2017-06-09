@@ -97,8 +97,12 @@ Vanno quindi adeguate le istruzioni di `if` che utilizzano `pBodyEdit->GetRuntim
 Per ulteriori dettagli è necessario riferirsi al codice di ERP a cui ci si collegava. 
 
 
-# Prima Esecuzione
-Al termine di queste perazioni si può provare ad eseguire la propria applicazione.
+# Passi successivi
+
+> :warning: **Attenzione!** le prime versioni di TaskBuilder Studio 2.x potrebbero ancora mostrare 
+> retrocompatibilità con le risorse definite tramite RC, e quindi caricarle anche in assenza 
+> dei `.tbjson` nella versione desktop. Tale formato è comunque **deprecato** e non ne è garantito 
+> in nessun modo il corretto funzionamento, neanche per la versione desktop. 
 
 Prima di proseguire, tuttavia, è necessario considerare che per ora è stata solo convertita la solution ottenendo un codice compilabile ed eseguibile.  
 Non sono state applicate nessuna delle caratteristiche del nuovo ambiente di sviluppo: i nostri documenti avranno l’interfaccia delle versioni di Mago.net! Poiché Mago4 ha cambiato la sua veste, probabilmente vedremo una “spiacevole mescolanza” composta dalla vecchia e dalla nuova interfaccia. Questo quindi non è il vero punto di arrivo, prima dobbiamo tuffarci nel prossimo argomento. 
