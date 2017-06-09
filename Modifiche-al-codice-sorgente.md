@@ -87,5 +87,20 @@ AddTabDialog
   );
 ````
 
+## Client Document che personalizzano Bodyedits 
+La classe `CBodyEdit` di Task Builder implementa la nuova interfaccia grafica ed alcune nuove funzionalità, ma è rimasta sostanzialmente invariata. Si troverà qualche modifica nella gestione delle immagini, nella gestione delle nuove toolbar e nelle totalizzazioni, ma il processo di personalizzazione da Client Document è rimasto quello delle versioni .Net.
+
+È consigliabile comunque controllare i metodi `CClientDoc::CustomizeBodyedit` e `Customize` del proprio codice sorgente. Se contiene delle `if` o dei controlli su `Runtime Class` o `namespace` dei Bodyedit personalizzati, bisogna essere sicuri che questi non siano stati cambiati.  
+Nei sorgenti di ERP solo il codice delle batch è stato ampiamente ristrutturato, pertanto non si dovrebbero rilevare grosse differenze, ma è consigliabile effettuare un controllo.
+
+Vanno quindi adeguate le istruzioni di `if` che utilizzano `pBodyEdit->GetRuntimeClass()` oppure `pBodyEdit->GetNamespace()` laddove il codice di ERP ne ha modificato le derivazioni di classe o la composizione di namespace.  
+Per ulteriori dettagli è necessario riferirsi al codice di ERP a cui ci si collegava. 
+
+
+# Prima Esecuzione
+Al termine di queste perazioni si può provare ad eseguire la propria applicazione.
+
+Prima di proseguire, tuttavia, è necessario considerare che per ora è stata solo convertita la solution ottenendo un codice compilabile ed eseguibile.  
+Non sono state applicate nessuna delle caratteristiche del nuovo ambiente di sviluppo: i nostri documenti avranno l’interfaccia delle versioni di Mago.net! Poiché Mago4 ha cambiato la sua veste, probabilmente vedremo una “spiacevole mescolanza” composta dalla vecchia e dalla nuova interfaccia. Questo quindi non è il vero punto di arrivo, prima dobbiamo tuffarci nel prossimo argomento. 
 
 
