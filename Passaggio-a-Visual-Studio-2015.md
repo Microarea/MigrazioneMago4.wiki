@@ -42,6 +42,7 @@ Configuration Properties | Setting Name | Value | Notes
 C++, Language        | Treat WChar_t as Built In Type | Yes (/Zc:wchar_t)	
 C++, Command Line    | Additional Option Box | /Zm180	
 C++, Code Generation | Enable String Pooling | Yes (/GF) | Solo per i progetti mixed mode
+C++, Code Generation | Enable Function-Level Linking | Yes (/Gy+) | Necessario per la funzione di 'Edit and Continue'
 Linker, General      | Additional Library Directories | ;$(TBOCLib) | aggiungere il nuovo path all’esistente e verifica di avere il seguente valore: $(OutDir);%(AdditionalLibraryDirectories);$(TBOCLib) 
 Linker, Input        | Additional Dependencies | TbGes.lib | cancellare tutti i riferimenti a TBGenlib.lib, TBGenlibUI.lib, TBOleDB.lib, TbWoormEngine.lib e lasciare solo TbGes.lib in sostituzione
 Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.exe | Il file eseguibile da usare in debug ha cambiato nome da Mago.net a TbAppManager.
