@@ -5,5 +5,5 @@
     * [[Modifiche al codice sorgente]]
 * [[Passaggio a .tbjson|Passaggio a .tbjson]]
 * [[Outline documento|Outline documento]]
-* [[Revisione UX|Revisione UX]]
+* Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
