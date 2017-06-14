@@ -28,6 +28,7 @@ in:
 Possiamo infine commentare dai file .rc di progetto tutte le inclusioni ai file di risorse .rc
 Per esempio, modifichiamo il file Comics\Documents\ComicsDocuments.rc e commentiamo tutte le sue inclusioni agli altri rc:
 
+```
 ////////////////////////////////////////////////////////////////////////////////
 //
 // File di risorse .rc specifici del progetto
@@ -38,6 +39,7 @@ Per esempio, modifichiamo il file Comics\Documents\ComicsDocuments.rc e commenti
 //#include "UICDComicsReceipt.rc"
 //#include "UIBoxesAutoNumbering.rc"
 //#include "UICollectionItems.rc"
+```
 
 ## Il risultato
 Al termine di questa pagina il nostro verticale si presenta come prima con la differenza che non sono più usati i file rc ma i file in formato json.
