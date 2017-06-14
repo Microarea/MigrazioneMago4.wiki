@@ -57,7 +57,8 @@ A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicaz
 
 ## Gli errori di compilazione più comuni
 Se l’applicazione migrata non compila, probabilmente è per uno dei motivi elencati qui di seguito.
-Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori di compilazione]].
+Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori di compilazione]].  
+Se il codice non compila a causa di elementi inclusi da `ERP`, si può controllare se fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
 
 ### Sintassi deprecata nel Visual Studio 2015 	
 Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2015.	
@@ -106,7 +107,8 @@ Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP
 
 *Soluzione*  
 
-Controllare i nomi dei sorgenti nelle cartelle dei moduli di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. Alcune tabelle e classi di gestione del magazzino, inoltre, sono state modificate.
+Controllare i nomi dei sorgenti nelle cartelle dei moduli di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. Alcune tabelle e classi di gestione del magazzino, inoltre, sono state modificate.  
+Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]]
 
 ### RC e oggetti IDB_ mancanti
 TaskBuilder Studio e ERP non usano più i files `.RC`. Se il codice dell’applicazione riferisce bitmap, toolbar, icone, cursori, acceleratori o menu di TaskBuilder o ERP, questi oggetti non sono più disponibili.
