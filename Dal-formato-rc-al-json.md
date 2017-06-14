@@ -11,7 +11,7 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 * una sezione wiki dedicata alla migrazione ai file con formato hjson e tbjson
 
 
-## Abbandoniamo i file hrc e rc
+## Rimozione dei file hrc e rc
 
 Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. 
 Possiamo procedere alla modifica di tutte le inclusioni di file hrc con i loro corrispondenti hjson: sfruttiamo l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson. 
