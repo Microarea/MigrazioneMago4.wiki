@@ -74,17 +74,24 @@ I controlli BCGSoft sono le classi di base del TaskBuilder Studio. Devono essere
 
 *Soluzione*  
 
-Aprire i files `stdafx.h` contenuti nei progetti dell’applicazione e includere il file `TbPchStub\stdafx.h`.  
-Verificare inoltre che la variabile di ambiente `$(TBOCDev)` sia aggiunta nelle opzioni di progetto alla voce “C++ | General | Additional Include Directories”.
+Aprire i files `stdafx.h` contenuti nei progetti dell’applicazione e sostituirne l'intero contenuto con questo:
+````
+#include <ERPPchStub\stdafx.h>
+````
+Verificare inoltre che le variabili di ambiente `$(TBOCDev)` `$(ERP)` e `$([propria applicazione])` siano aggiunte nelle opzioni di progetto alla voce “C++ | General | Additional Include Directories”.
+>:information_source: **Nota**: `[propria applicazione]` corrisponde a quanto indicato nel file `.props`
 
 ### errore C2504: CTileGroup / CTileDialog / CTilePanel / CTileManager: base class undefined
 Queste sono le nuove classi di UI usate dal codice di Mago.
 
 *Soluzione*  
 
-Aprire i files `stdafx.h` contenuti nei tuoi progetti e aggiungere l’inclusione del file `ERPPchStub\stdafx.h`.  
-In questo caso sarà necessario aggiungere `$(ERP)` nelle 'Additional Include Directories' (proprietà del progetto, C++, General).  
-Oppure: includere `TBGes\TileDialog.h`, `TBGenlib\TilePanel.h`, `TBGes\TileManager.h` nel proprio codice sorgente.
+Aprire i files `stdafx.h` contenuti nei progetti dell’applicazione e sostituirne l'intero contenuto con questo:
+````
+#include <ERPPchStub\stdafx.h>
+````
+Verificare inoltre che le variabili di ambiente `$(TBOCDev)` `$(ERP)` e `$([propria applicazione])` siano aggiunte nelle opzioni di progetto alla voce “C++ | General | Additional Include Directories”.
+>:information_source: **Nota**: `[propria applicazione]` corrisponde a quanto indicato nel file `.props`
 
 ### Files di include mancanti: [nome file].HRC
 Questo errore è causato principalmente dalla migrazione dei file di TaskBuilder Studio e di ERP da `.hrc`  a `.hjson`.
