@@ -22,7 +22,7 @@ I passi di migrazione da seguire sono:
     1. [[Passaggio a Visual Studio 2015]]
     1. [[Modifiche al codice sorgente]]
 1. Migrazione ai file json
-    * [[Dal formato rc al json|Dal formato rc al json]]
-3. [[Outline documento|Outline documento]]
+    1 [[Dal formato rc al json|Dal formato rc al json]]
+1. [[Outline documento|Outline documento]]
 1. Revisione UX
-    * [[Concetti generali|Concetti generali sulla gestione del Layout]]
+    1 [[Concetti generali|Concetti generali sulla gestione del Layout]]
