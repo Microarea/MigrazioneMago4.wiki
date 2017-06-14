@@ -7,7 +7,7 @@ Il nostro obiettivo è quello di abbandonare completamente l'uso del formato rc 
 
 ## Generazione dei file json
 
-Per la generazione dei file json vi proponiamo di usare il tool RC2Json che potete scaricare da [LINK](https://github.com/Microarea/RC2Json-CE).
+Per la generazione dei file json vi proponiamo di usare il tool RC2Json che potete scaricare alla pagina [RC2Json](https://github.com/Microarea/RC2Json-CE).
 
 Una volta scaricato il tool RC2Json, procedete con la compilazione della solution.
 
