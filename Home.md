@@ -21,6 +21,7 @@ I passi di migrazione da seguire sono:
    La migrazione delle solutions consiste nel passaggio a Visual Studio 2015 e all’adattamento del proprio codice sorgente ad alcune modifiche introdotte in TaskBuilder Studio e nei sorgenti di ERP.
     1. [[Passaggio a Visual Studio 2015]]
     1. [[Modifiche al codice sorgente]]
-2. [[Passaggio a .tbjson|Passaggio a .tbjson]]
+* Migrazione ai file json
+    * [[Dal formato rc al json|Dal formato rc al json]]
 3. [[Outline documento|Outline documento]]
 4. [[Revisione UX|Revisione UX]]
