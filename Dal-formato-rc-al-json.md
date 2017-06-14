@@ -16,12 +16,10 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. 
 Possiamo procedere alla modifica di tutte le inclusioni di file hrc con i loro corrispondenti hjson: sfruttiamo l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson. 
 
-L'obiettivo finale sarà quello di sostituire tutte le inclusioni come la seguente 
+L'obiettivo finale sarà quello di sostituire tutte le inclusioni ai file in formato hrc con i loro corrispondenti in hjson:
+
 ```
-#include "UICollectionItems.hrc"
-```
-in:
-```
+// #include "UICollectionItems.hrc"
 #include "UICollectionItems.hjson"
 ```
 
