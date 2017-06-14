@@ -18,13 +18,15 @@ Possiamo procedere alla modifica di tutte le inclusioni di file hrc con i loro c
 
 L'obiettivo finale sarà quello di sostituire tutte le inclusioni ai file in formato hrc con i loro corrispondenti in hjson:
 
-```
+```Markdown
 // #include "UICollectionItems.hrc"
 #include "UICollectionItems.hjson"
 ```
 
 Possiamo infine commentare dai file .rc di progetto tutte le inclusioni ai file di risorse .rc
-Per esempio, modifichiamo il file Comics\Documents\ComicsDocuments.rc e commentiamo tutte le sue inclusioni agli altri rc:
+
+Per esempio, modifichiamo il file 
+Comics\Documents\ComicsDocuments.rc e commentiamo tutte le sue inclusioni agli altri rc:
 
 ```
 ////////////////////////////////////////////////////////////////////////////////
