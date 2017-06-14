@@ -104,12 +104,13 @@ Cambiare l’estensione dei file mancanti da `.hrc` a `.hjson`. Fare attenzione 
 
 ### Files di include mancanti: [nome file].H
 In Task Builder i file `.h` **non** sono stati cambiati e non hanno cambiato di cartella.  
-Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
+Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.  
+Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
 
 *Soluzione*  
 
 Controllare i nomi dei sorgenti nelle cartelle dei moduli di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. Alcune tabelle e classi di gestione del magazzino, inoltre, sono state modificate.  
-Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]]
+Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
 
 ### RC e oggetti IDB_ mancanti
 TaskBuilder Studio e ERP non usano più i files `.RC`. Se il codice dell’applicazione riferisce bitmap, toolbar, icone, cursori, acceleratori o menu di TaskBuilder o ERP, questi oggetti non sono più disponibili.
@@ -129,7 +130,8 @@ Gli IDs di TaskBuilder Studio **non** hanno cambiato nome. Questo errore probabi
 
 *Soluzione*  
 
-Controllare i nomi degli identificatori (ID e IDC) nei sorgenti nelle cartelle di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati. 
+Controllare i nomi degli identificatori (ID e IDC) nei sorgenti nelle cartelle di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.  
+Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]]. 
 
 ### GetMasterFrame()->GetMasterToolbar()
 Alcuni errori sono correlati al cambiamento della gestione delle toolbar. I metodi non esistono più. (vd. sezione sulle barre degli strumenti in [[Modifiche al codice sorgente]]).
