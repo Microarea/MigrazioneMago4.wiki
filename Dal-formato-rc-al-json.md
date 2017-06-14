@@ -10,7 +10,11 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 * le linee guida sull'utilizzo dello strumento RC2Json 
 * una sezione wiki dedicata alla migrazione ai file con formato hjson e tbjson
 
-Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. Possiamo ora passare a modificare tutte le inclusioni di file hrc con i loro corrispondenti hjson: sfruttiamo l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson. 
+
+## Abbandoniamo i file hrc e rc
+
+Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. 
+Possiamo procedere alla modifica di tutte le inclusioni di file hrc con i loro corrispondenti hjson: sfruttiamo l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson. 
 
 L'obiettivo finale sarà quello di sostituire tutte le inclusioni come la seguente 
 ```
@@ -21,4 +25,5 @@ in:
 #include "UICollectionItems.hjson"
 ```
 
-
+Possiamo ora commentare dal file .rc di progetto tutte le inclusioni ai file di risorse .rc specifici del progetto.
+Per esempio apriamo il file Comics\Documents\ComicsDocuments.rc e commentiamo 
