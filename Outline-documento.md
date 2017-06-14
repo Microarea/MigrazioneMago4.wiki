@@ -1,4 +1,4 @@
-# Outline documento
+
 
 In seguito del passaggio all’uso dei file .tbjson  per descrivere il layout grafico dei nostri documenti è stato introdotto l’uso di un “contenitore”,  un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
 
