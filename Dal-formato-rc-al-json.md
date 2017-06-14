@@ -12,6 +12,7 @@ Per la generazione dei file json vi proponiamo di usare il tool RC2Json che pote
 In questo esempio ci riferiremo alla cartella di installazione dell’ambiente di sviluppo TaskBuilder Studio con il nome di cartella c:\dev4 e a titolo di esempio il nome del nostro verticale sarà MyProject.
 
 Eseguiamo il tool RC2Json fornendogli come parametri la stringa "/rc" seguita dal path del proprio verticale. Nel nostro caso quindi: 
----
+***
 /rc C:\dev4\Standard\Applications\MyProject
+___
 
