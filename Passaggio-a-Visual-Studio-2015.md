@@ -59,6 +59,7 @@ A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicaz
 Se l’applicazione migrata non compila, probabilmente è per uno dei motivi elencati qui di seguito.
 Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori di compilazione]].  
 Se il codice non compila a causa di elementi inclusi da `ERP`, si può controllare se fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
+>:information_source: **Nota**: siccome è frequente che file inclusi non siano in realtà necessari, si può preventivamente verificare se eliminando la `#include` del file mancante la compilazione va a buon fine.
 
 ### Sintassi deprecata nel Visual Studio 2015 	
 Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2015.	
