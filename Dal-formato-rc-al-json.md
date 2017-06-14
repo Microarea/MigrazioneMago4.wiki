@@ -42,6 +42,6 @@ Per esempio, modifichiamo il file Comics\Documents\ComicsDocuments.rc e commenti
 ```
 
 ## Il risultato
-Al termine di questa pagina il nostro verticale si presenta come prima con la differenza che non sono più usati i file rc ma i file in formato json.
+Al termine di questa pagina il nostro verticale si presenta come prima con la differenza che al posto dei file rc, vengono ora usati i file json.
 
 
