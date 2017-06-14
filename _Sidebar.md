@@ -3,7 +3,7 @@
 * Migrazione solutions
     * [[Passaggio a VS 2015|Passaggio a Visual Studio 2015]]
     * [[Modifiche al codice sorgente]]
-* [[Passaggio a .tbjson|Passaggio a .tbjson]]
+* Migrazione ai file json
     * [[Dal formato rc al json|Dal formato rc al json]]
 * [[Outline documento|Outline documento]]
 * Revisione UX
