@@ -137,6 +137,11 @@ END_DOCUMENT()
 ````
 A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
 
+Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere :[[Concetti generali|Concetti generali sulla gestione del Layout]]
+
+
+[[Concetti generali|Concetti generali sulla gestione del Layout]]
+
 
 
 
