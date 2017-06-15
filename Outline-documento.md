@@ -116,8 +116,8 @@ Nel riquadro in basso:
 
 [[screenshots/DescrizioneLayout.PNG]]
 
-Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso 
-
+Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso:
+ 
 ````
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
   "type": "Frame",
@@ -138,11 +138,10 @@ REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
 REGISTER_BKGROUND_TEMPLATE	(szBackgroundViewMode,	DBoxes)
 END_DOCUMENT()
 ````
+
 A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
 
-Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: [[Concetti generali gestione Layout|Concetti generali sulla gestione del Layout]]
-
-
+Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: 
 
 
 
