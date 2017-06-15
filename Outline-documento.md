@@ -79,6 +79,20 @@ Nel riquadro code dell’editor apparirà la reference alla Tile:
 
 Ora non resta che inserire Selettore, in TaskBuilder.Net, usavamo una derivazione di  CTabManager:
 
+````
+//==============================================================================
+//							CBoxesTabber
+//==============================================================================
+IMPLEMENT_DYNCREATE(CBoxesTabber, CTabManager)
+//-----------------------------------------------------------------------------
+void CBoxesTabber::Customize()
+{
+	AddDialog(RUNTIME_CLASS(CBoxCollectionsTabDlg),	IDD_BOX_COLLECTIONS); 
+	AddDialog(RUNTIME_CLASS(CBoxEntriesTabDlg),	IDD_BOX_ENTRIES);
+}
+
+````
+
 
 
 
