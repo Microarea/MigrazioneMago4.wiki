@@ -109,6 +109,35 @@ BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
   REGISTER_BKGROUND_TEMPLATE (szBackgroundViewMode,DBoxes)
 END_DOCUMENT ()
 ````
+Per il documento DBoxes era stata scelta la classe CMasterFrame quindi alla creazione selezioniamo IDD_MASTER_FRAME:
+
+[[screenshots/NewFrameFromHRef.png]]
+
+Nel riquadro in basso:
+
+````
+{
+  "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
+  "type": "Frame",
+  "items": [
+    {
+      "href": "IDD_BOXES_VIEW"
+    }
+  ]
+}
+````
+Ora modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
+
+Ancora un ultimo passo cambiare la registrazione del documento nell’interface e includere il file Comics\Comics\Documents\UIBoxes.hjson:
+
+````
+BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
+REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
+REGISTER_BKGROUND_TEMPLATE	(szBackgroundViewMode,	DBoxes)
+END_DOCUMENT()
+````
+A questo punto possiamo far pulizia nel sorgente eliminando dal sorgente la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog .
+
 
 
 
