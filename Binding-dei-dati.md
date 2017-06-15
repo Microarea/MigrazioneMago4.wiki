@@ -55,5 +55,29 @@ Nel formato tbjson diventa
 }
 ```
 
-Possiamo notare il tag "binding" che ci permette di gestire il binding del dato. Il tag "datasource" può essere valorizzato nei seguenti modi:
+Possiamo notare il tag "binding" che ci permette di gestire il binding del dato. Il tag "datasource" viene valorizzato opportunamente a seconda del tipo di campo: esso può essere un campo di un SqlRecord o un membro di classe con o senza un hot link. 
+
+## Campo di un SqlRecord
+Inserire per la proprietà DataSource il namespace del DBT e il nome del campo definito nello script .sql
+
+## Membro di classe
+Inserire per la proprietà DataSource il nome del campo assegnato nella DECLARE_VAR eseguita nel metodo di Documento OnAttachData(). 
+In alternativa si puo’ usare DECLARE_VAR_JSON definita in Taskbuilder\Framework\TbGes\ExtDocAbstract.h 
+
+#define DECLARE_VAR_JSON(a)       DECLARE_VAR(_T(#a), m_##a)
+Che passando come parametro VariableName, ossia 
+DECLARE_VAR_JSON(VariableName)
+è come usare la DECLARE_VAR nel seguente modo:	
+DECLARE_VAR(_T(“VariableName”), m_ VariableName)
+
+
+## In presenza di Hot Link
+Nel documento quando si esegue l’Attach dell’Hot Link, gli va assegnato un ulteriore parametro corrispondente al nome dell’Hot Link. Come Naming Convention seguiremo la regola di assegnare il nome del campo senza m_p. 
+Esempio: Attach(m_pHKLStorage, _T("HKLStorage"));
+Per il binding di un hot link, inserire per la proprieta’ DataSource il nome dell’hot link e il nome del campo .sql da mostrare a video.
+
+## Campo descrittivo di un Hot Link
+Inserire per la proprietà DataSource il nome assegnato allo step precedente all'istanza dell’Hot Link e il campo descrittivo da usare.
+
+
 
