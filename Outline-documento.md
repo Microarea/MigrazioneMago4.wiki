@@ -81,7 +81,7 @@ Ora non resta che inserire Selettore, in TaskBuilder.Net, usavamo una derivazion
 
 ````
 //==============================================================================
-//							CBoxesTabber
+//	CBoxesTabber
 //==============================================================================
 IMPLEMENT_DYNCREATE(CBoxesTabber, CTabManager)
 //-----------------------------------------------------------------------------
