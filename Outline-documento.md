@@ -63,6 +63,24 @@ Spostiamo gli elementi grafici di testa nella Tile nuova ed infine possiamo elim
 
 Ora ci occupiamo di creare la View,  tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “View”:
 
+[[screenshots/NewView.png]]
+
+Dentro la alla View aggiungiamo un tile group che contiene la tile di testa IDD_TD_BOXES. 
+
+[[screenshots/AddTileGroup.PNG]]
+
+Nel pannello delle proprietà impostiamo il nome al tile group IDC_TG_HEADER_BOXES, e adesso aggiungiamo la tile creata poco sopra:
+
+[[screenshots/AddTileFromFileSystem.PNG]]
+
+Nel riquadro code dell’editor apparirà la reference alla Tile:
+
+[[screenshots/AddTileToTileGroupCodeEditor.png]]
+
+Ora non resta che inserire Selettore, in TaskBuilder.Net, usavamo una derivazione di  CTabManager:
+
+
+
 
 
 
