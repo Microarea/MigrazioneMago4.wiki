@@ -19,11 +19,10 @@ Procedete ora alla sostituzione delle varie inclusioni dei file hrc con i loro c
 // #include "UICollectionItems.hrc"
 #include "UICollectionItems.hjson"
 ```
-
 Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson
 
 
-Commentate nei vostri file .rc di progetto tutte le inclusioni agli altri file .rc
+Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file .rc.
 
 Supponete di avere il file di progetto
 "Comics\Documents\ComicsDocuments.rc", si tratta di commentare le sue inclusioni agli altri rc come segue:
