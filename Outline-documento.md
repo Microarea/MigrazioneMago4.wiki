@@ -92,6 +92,11 @@ void CBoxesTabber::Customize()
 }
 
 ````
+In TaskBuilder4 utilizziamo CTileManager, quindi provvediamo all’inserimento:
+
+[[screenshots/AddTileGrpInTileMng.PNG]]
+
+
 
 
 
