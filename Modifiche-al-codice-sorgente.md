@@ -107,6 +107,6 @@ Il prossimo passo, infatti, sarà quello di passare al formato TB Json.
 > dei `.tbjson` nella versione desktop. Tale formato è comunque **deprecato** e non ne è garantito 
 > in nessun modo il corretto funzionamento, neanche per la versione desktop. 
 
-Possiamo a questo punto continuare con il prossimo argomento: [[Passaggio a .tbjson]].
+Possiamo a questo punto continuare con il prossimo argomento: [[Dal formato rc al json]].
 
 

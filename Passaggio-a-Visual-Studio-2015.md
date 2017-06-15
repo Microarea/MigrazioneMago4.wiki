@@ -100,12 +100,12 @@ Questo errore è causato principalmente dalla migrazione dei file di TaskBuilder
 
 *Soluzione*  
 
-Cambiare l’estensione dei file mancanti da `.hrc` a `.hjson`. Fare attenzione al fatto che che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.
+Cambiare l’estensione dei file mancanti da `.hrc` a `.hjson`. Fare attenzione al fatto che che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.  
+Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
 
 ### Files di include mancanti: [nome file].H
 In Task Builder i file `.h` **non** sono stati cambiati e non hanno cambiato di cartella.  
-Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.  
-Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
+Questo errore dovrebbe essere collegato alle modifiche dei sorgenti di UI di ERP e ai nuovi oggetti ad essi collegati.
 
 *Soluzione*  
 
