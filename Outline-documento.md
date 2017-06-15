@@ -22,7 +22,6 @@ L’interfaccia sarà descritta nel seguente modo:
 
 È importante evidenziare che in questo esempio abbiamo scelto di suddividere la descrizione della interfaccia in tanti file, uno per ogni TileDialog (IDD_BOX_COLLECTIONS, IDD_BOX_ENTRIES), uno per il TileManager (IDD_BOXES_TABBER) uno per la View (IDD_BOXES_VIEW), in realtà questo non è obbligatorio, si potrebbe utilizzare un unico file all’interno del quale al posto di un elenco di referenze ad altri file descrittivi, ci sarebbe la descrizione dell’intera interfaccia.
 
-# Primi passi
 Aprite Easy Studio Designer e Posizionatevi nel pannello destro e cercate nell’albero della finestra “Form Explorer” la vostra applicazione.
 
 [[screenshots/Inizio.png]]
