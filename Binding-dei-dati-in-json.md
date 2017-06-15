@@ -1,0 +1,1 @@
+Binding dei dati in json
