@@ -106,18 +106,10 @@ BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
 END_DOCUMENT ()
 ````
 Per il documento DBoxes era stata scelta la classe CMasterFrame quindi alla creazione selezioniamo IDD_MASTER_FRAME:
-
 [[screenshots/NewFrameFromHRef.png]]
 
 Nel riquadro in basso:
 
-````
-{introdotto l’uso di un "contenitore", un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
-
-[[screenshots/DescrizioneLayout.PNG]]
-
-Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso:
- 
 ````
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
   "type": "Frame",
@@ -128,6 +120,13 @@ Quello che vedremo in questa pagina è un esempio di creazione della struttura d
   ]
 }
 ````
+
+
+[[screenshots/DescrizioneLayout.PNG]]
+
+Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso:
+ 
+
 Ora modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
 
 Ancora un ultimo passo cambiare la registrazione del documento nell’interface e includere il file Comics\Comics\Documents\UIBoxes.hjson:
