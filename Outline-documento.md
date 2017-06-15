@@ -29,6 +29,27 @@ Aprite Easy Studio Designer e Posizionatevi nel pannello destro e cercate nell�
 
 Nella nostra struttura IDD_BOXES è associato alla View principale di documento:
 
+````
+//-----------------------------------------------------------------------------
+IMPLEMENT_DYNCREATE(CBoxesView, CMasterFormView)
+
+//-----------------------------------------------------------------------------
+BEGIN_MESSAGE_MAP(CBoxesView, CMasterFormView)
+	//{{AFX_MSG_MAP(CBoxesView)
+	//}}AFX_MSG_MAP
+END_MESSAGE_MAP()
+
+//-----------------------------------------------------------------------------
+CBoxesView::CBoxesView()
+	:
+	CMasterFormView(_NS_VIEW("CBoxesView"), IDD_BOXES)
+{}
+````
+
+Come anticipato abbiamo effettuato parte della migrazione utilizzando il tool M4Controls-CE (https://github.com/Microarea/M4Controls-CE), il tool converte IDD_BOXES che era di tipo  View , in Tile, quando,  come nel nostro caso, la View conteneva nella BuildDataControlLinks() degli addlink, nel nostro caso ci sono gli AddLink dei dati di testa.
+
+Quindi per pulizia, come primo passo, creiamo una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, quindi tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “Tile_Standard”:
+
 
 
 
