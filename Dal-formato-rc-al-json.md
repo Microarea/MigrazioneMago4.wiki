@@ -23,9 +23,8 @@ Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di
 
 
 Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file .rc.
-
 Supponete di avere il file di progetto
-"Comics\Documents\ComicsDocuments.rc", si tratta di commentare le sue inclusioni agli altri rc come segue:
+"Comics\Documents\ComicsDocuments.rc", commentate tutte le inclusioni agli altri rc come segue:
 
 ```
 ////////////////////////////////////////////////////////////////////////////////
@@ -40,7 +39,8 @@ Supponete di avere il file di progetto
 //#include "UICollectionItems.rc"
 ```
 
-## Il risultato
-Arrivati a questo punto, una volta che la compilata va a buon fine, avete il vostro verticale identico a prima anche se le risorse grafiche non vengono più descritte in formato rc ma dai file json creati.
+Infine compilate ed eseguite il programma.
 
+## Il risultato
+Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file rc ma dai file json generati. 
 
