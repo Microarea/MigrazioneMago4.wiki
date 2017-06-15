@@ -50,7 +50,17 @@ Come anticipato abbiamo effettuato parte della migrazione utilizzando il tool M4
 
 Quindi per pulizia, come primo passo, creiamo una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, quindi tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “Tile_Standard”:
 
+[[screenshots/NewTile.png]]
 
+Spostiamo gli elementi grafici di testa nella Tile nuova ed infine possiamo eliminare la Tile di partenza, in genere nei sorgenti del nostro ERP utilizziamo la seguenti naming  convention:
+
+* IDD_<NomeDocumento>: per descriveere il contenitore principale;
+* IDD_<NomeDocumento>_VIEW: per la descrizione della View;
+* IDD_<NomeDocumento> _TOOLBAR: per indicare gli oggetti Toolbar;
+* IDD_TG_<NomeDocumento> : per indicare gli oggetti Tile Group;
+* IDD_TD_<NomeDocumento> : per indicare gli oggetti Tile Dialog;
+
+Ora ci occupiamo di creare la View,  tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “View”:
 
 
 
