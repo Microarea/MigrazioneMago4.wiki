@@ -1,7 +1,4 @@
-In seguito del passaggio all’uso dei file .tbjson  per descrivere il layout grafico dei nostri documenti è stato introdotto l’uso di un "contenitore", un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
-[[screenshots/DescrizioneLayout.PNG]]
-
-Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso l’uso di EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
+In seguito del passaggio all’uso dei file .tbjson  per descrivere il layout grafico dei nostri documenti è stato l’uso di EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
 Potete seguire tutte tutti le istruzioni necessarie per l’installazione e l’uso del tool, nella seguente pagina: http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx.
 
 L’esempio è stato realizzato partendo da una applicazione realizzata in Taskbuilder.net, per la quale sono stati eseguiti i primi 2 passaggi indicati nella sezione “Come effettuare la migrazione”, nella documentazione “Migrazione da TB.net a TB Studio” (https://github.com/Microarea/MigrazioneMago4/wiki ), in realtà i passi che seguono possono essere applicati in generale per la creazione di un nuovo documento realizzato con TB Studio.
@@ -115,7 +112,10 @@ Per il documento DBoxes era stata scelta la classe CMasterFrame quindi alla crea
 Nel riquadro in basso:
 
 ````
-{
+{introdotto l’uso di un "contenitore", un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+[[screenshots/DescrizioneLayout.PNG]]
+
+Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso 
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
   "type": "Frame",
   "items": [
@@ -137,8 +137,9 @@ END_DOCUMENT()
 ````
 A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
 
-Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: 
-[[Concetti generali|Concetti generali sulla gestione del Layout]]
+Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: [[Concetti generali gestione Layout|Concetti generali sulla gestione del Layout]]
+
+
 
 
 
