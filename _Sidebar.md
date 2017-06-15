@@ -5,6 +5,7 @@
     * [[Modifiche al codice sorgente]]
 * Migrazione ai file json
     * [[Dal formato rc al json|Dal formato rc al json]]
+    * [[Binding dei dati in json|Binding dei dati in json]]
 * [[Outline documento|Outline documento]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
