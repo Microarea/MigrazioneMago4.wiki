@@ -136,7 +136,7 @@ REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
 REGISTER_BKGROUND_TEMPLATE	(szBackgroundViewMode,	DBoxes)
 END_DOCUMENT()
 ````
-A questo punto possiamo far pulizia nel sorgente eliminando dal sorgente la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog .
+A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
 
 
 
