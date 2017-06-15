@@ -96,7 +96,9 @@ In TaskBuilder4 utilizziamo CTileManager, quindi provvediamo all’inserimento:
 
 [[screenshots/AddTileGrpInTileMng.PNG]]
 
+Ed infine abbiamo inserito le due Tile agganciate alle due schede, abbiamo ottenuto la descrizione delle View completa in json:
 
+[[screenshots/StrutturaView.png]]
 
 
 
