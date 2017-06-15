@@ -1,4 +1,10 @@
 In seguito del passaggio all’uso dei file .tbjson  per descrivere il layout grafico dei nostri documenti è stato l’uso di EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
+
+
+
+[[screenshots/DescrizioneLayout.PNG]]
+
+
 Potete seguire tutte tutti le istruzioni necessarie per l’installazione e l’uso del tool, nella seguente pagina: http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx.
 
 L’esempio è stato realizzato partendo da una applicazione realizzata in Taskbuilder.net, per la quale sono stati eseguiti i primi 2 passaggi indicati nella sezione “Come effettuare la migrazione”, nella documentazione “Migrazione da TB.net a TB Studio” (https://github.com/Microarea/MigrazioneMago4/wiki ), in realtà i passi che seguono possono essere applicati in generale per la creazione di un nuovo documento realizzato con TB Studio.
@@ -122,7 +128,7 @@ Nel riquadro in basso:
 ````
 
 
-[[screenshots/DescrizioneLayout.PNG]]
+
 
 Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso:
  
