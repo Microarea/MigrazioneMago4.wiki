@@ -113,9 +113,12 @@ Nel riquadro in basso:
 
 ````
 {introdotto l’uso di un "contenitore", un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+
 [[screenshots/DescrizioneLayout.PNG]]
 
 Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso 
+
+````
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
   "type": "Frame",
   "items": [
