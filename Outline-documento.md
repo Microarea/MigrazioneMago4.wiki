@@ -100,6 +100,19 @@ Ed infine abbiamo inserito le due Tile agganciate alle due schede, abbiamo otten
 
 [[screenshots/StrutturaView.png]]
 
+Passiamo ora alla definizione del contenitore, come spiegato prima, tasto destro sul nome progetto, Add, inseriamo il nome dell’elemento, si può scegliere a questo punto se generare un contenitore nuovo ( scegliendo nella sezione Type new )  oppure se si desidera estenderne una già definita in TaskBuilder.
+
+Nell’interface del progetto:
+````
+BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
+  REGISTER_MASTER_TEMPLATE   (szDefaultViewMode,	 DBoxes, CMasterFrame,	CBoxesView)
+  REGISTER_BKGROUND_TEMPLATE (szBackgroundViewMode,DBoxes)
+END_DOCUMENT ()
+````
+
+
+
+
 
 
 
