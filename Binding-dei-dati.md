@@ -67,6 +67,7 @@ Nel formato tbjson diventa
 
 Escludiamo i tag che traducono le proprietà già presenti nel formato rc, ci soffermiamo sui seguenti tag che ci permettono di eliminare da codice l'istruzione di AddLink:
 * "binding"
+* "type"
 * "controlClass"
 
 ### TAG "binding"
