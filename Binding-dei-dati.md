@@ -27,10 +27,12 @@ Lo strumento RC2Json ha generato i corrispondenti file in formato .tbjson:
 * IDD_BOX_COLLECTIONS
 * IDD_BOX_ENTRIES
 
-Il passaggio al linguaggio json ci permette di sfruttare un linguaggio sintatticamente più ricco per cui ora dobbiamo solo arricchire la descrizione di ogni control con i dati che troviamo nelle classi C++ nei metodi di BuildDataControlLinks e Customize.
+Il passaggio al linguaggio json ci permette di sfruttare un linguaggio sintatticamente più ricco. 
+Questa fase consiste nella traduzione in json di tutte le informazioni che troviamo nelle classi C++ nei metodi di BuildDataControlLinks e Customize.
 
-Per iniziare questo lavoro possiamo suggerire tre strade:
-1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++ e di generare per ogni risorsa un oggetto json di tipo "tile" con 
+Per iniziare questo lavoro possiamo suggerire due strade:
+1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
+2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina xxx. Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
 
 
 ```Markdown
