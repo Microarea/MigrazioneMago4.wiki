@@ -3,30 +3,35 @@ In questa pagina presentiamo i vari step da seguire per riuscire ad eliminare tu
 * BuildDataControlLinks
 * Customize
 
+In questa sezione non vogliamo assolutamente stravolgere il layout che avete impostato alla vostra finestra. Vogliamo mostrarvi come il linguaggio json ci permette di ampliare la descrizione del layout con tutti quei dati che prima gestivamo nel codice C++.
 
-Prenderemo come esempio un semplice documento dal nome "Boxes" definito in una classe CMasterFormView contenente:
-* alcuni campi in testa
-* un tabber con due tab dialog:
-  * la prima, che chiameremo "Collections", con un body edit
-  * la seconda, che chiameremo "Entries", anch'essa con un body edit
+Prenderemo come esempio un semplice documento dal nome "Boxes" il cui layout viene definito in una classe derivata da CMasterFormView e contiene:
+* alcuni AddLink di campi in testa
+* un AddLink di un CTabManager con due tab dialog:
+  * la prima CTabDialog, che chiameremo "Collections", ha un body edit
+  * la seconda CTabDialog, che chiameremo "Entries", anch'essa ha un body edit
+
+Alla fine di questa sezione avremo descritto tutte le AddLink del documento "Boxes" in formato json.
 
 # Binding
 
-Premessa: in questa sezione non vogliamo assolutamente stravolgere il layout che avete impostato alla vostra finestra. Ma dovrete tenere presente la seguente differenza tra Mago.net e Mago4: tutti gli AddLink dovranno essere descritti in json all'interno di risorse grafiche di tipo "Tile". 
+Partiamo dai file json generati al passo precedente con il tool RC2Json-CE.
 
-L'interfaccia utente del documento "Boxes" veniva descritta in Mago.net nel file UIBoxes.rc contenente le descrizioni delle seguenti risorse:
+Il layout del documento "Boxes" veniva descritto nel file UIBoxes.rc dalle seguenti risorse:
 * IDD_BOXES: associata alla classe CMasterFormView 
-* IDD_BOX_COLLECTIONS: associata alla prima CTabDialog del CTabManager
-* IDD_BOX_ENTRIES: associata alla seconda CTabDialog del nel CTabManager
+* IDD_BOX_COLLECTIONS: associata alla prima CTabDialog inserita nel CTabManager
+* IDD_BOX_ENTRIES: associata alla seconda CTabDialog inserita nel CTabManager
 
-Lo strumento RC2Json ha generato gli equivalenti file in formato .tbjson:
+Lo strumento RC2Json ha generato i corrispondenti file in formato .tbjson:
 * IDD_BOXES
 * IDD_BOX_COLLECTIONS
 * IDD_BOX_ENTRIES
 
-Il passaggio al linguaggio json ci permette di poter sfruttare un linguaggio sintatticamente più ricco dove potremo arricchire la descrizione di ogni control con i dati che prima inserivamo nelle classi C++ nei metodi di BuildDataControlLinks e Customize.
+Il passaggio al linguaggio json ci permette di sfruttare un linguaggio sintatticamente più ricco per cui ora dobbiamo solo arricchire la descrizione di ogni control con i dati che troviamo nelle classi C++ nei metodi di BuildDataControlLinks e Customize.
 
-Quindi iniziamo a vedere un piccolo esempio di come migrare un semplice AddLink come il seguente:
+Per iniziare questo lavoro possiamo suggerire tre strade:
+1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++ e di generare per ogni risorsa un oggetto json di tipo "tile" con 
+
 
 ```Markdown
 AddLink
