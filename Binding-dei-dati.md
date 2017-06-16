@@ -32,8 +32,9 @@ Questa fase consiste nella traduzione in json di tutte le informazioni che trovi
 
 Per iniziare questo lavoro possiamo suggerire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
-2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina xxx. Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
+2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Json-Editor). Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
 
+## Come descrivere un AddLink in json
 
 ```Markdown
 AddLink
