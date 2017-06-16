@@ -36,13 +36,15 @@ Per iniziare questo lavoro possiamo suggerire due strade:
 
 ## Come descrivere un AddLink in json
 
+Partiamo da un AddLink di un campo di SqlRecord
+
 ```Markdown
 AddLink
-	(
-		IDC_BOXES_CREATION_DATE,
-		RDC(pMasterRecord, f_CreationDate),
-		RUNTIME_CLASS(CDateEdit)
-	);
+(
+	IDC_BOXES_CREATION_DATE,
+	RDC(pMasterRecord, f_CreationDate),
+	RUNTIME_CLASS(CDateEdit)
+);
 ```
 
 Nel formato tbjson diventa
@@ -63,10 +65,33 @@ Nel formato tbjson diventa
 }
 ```
 
-Possiamo notare il tag "binding" che ci permette di gestire il binding del dato. Il tag "datasource" viene valorizzato opportunamente a seconda del tipo di campo: esso può essere un campo di un SqlRecord o un membro di classe con o senza un hot link. 
+Escludiamo i tag che traducono le proprietà già presenti nel formato rc, ci soffermiamo sui seguenti tag che ci permettono di eliminare da codice l'istruzione di AddLink:
+* "binding"
+* "controlClass"
 
-## Campo di un SqlRecord
-Inserire per la proprietà DataSource il namespace del DBT e il nome del campo definito nello script .sql
+### TAG "binding"
+Il tag "binding" ci permette di assegnare alla risorsa il suo DataObj attraverso la valorizzazione del suo tag interno "datasource". 
+
+Quando il DataObj è un campo di un SqlRecord la proprietà "datasource" va valorizzata indicando: 
+* il nome del DBT  
+* il nome del campo definito nello script .sql
+
+Il nome del DBT corrisponde al nome assegnato nel costruttore della propria classe che deriva da DBTMaster o DBTSlaveBuffered: nel nostro caso il nome del DBT corrisponde a DBTBoxes.
+
+```
+//-----------------------------------------------------------------------------	
+DBTBoxes::DBTBoxes
+(
+	CRuntimeClass*		pClass, 
+	CAbstractFormDoc*	pDocument
+)
+:
+DBTMaster (pClass, pDocument, _NS_DBT("DBTBoxes"))
+{
+}
+```
+
+
 
 ## Membro di classe
 Inserire per la proprietà DataSource il nome del campo assegnato nella DECLARE_VAR eseguita nel metodo di Documento OnAttachData(). 
