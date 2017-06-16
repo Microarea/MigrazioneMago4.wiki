@@ -143,6 +143,11 @@ Sostituire la chiamata con
 GetMasterFrame()->GetTabbedToolBar()->FindToolbar(szToolbarNameMain).
 ````
 
+### errore Command line error D8016: '/ZI' and '/Gy-' command-line options are incompatible
+
+*Soluzione*  
+Impostare a 'Yes (/Gy)' la voce che si trova tra le opzioni di progetto “C++ | Code Generation | Enable Function-Level Linking”.
+
 ## Compilazione della solution
 Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare la solution dell’applicazione con successo.
 
