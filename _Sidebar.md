@@ -8,7 +8,7 @@
     * [[Binding dei dati|Binding dei dati]]
          * [[Json Editor|Json Editor]]
          * [[AddLink di un campo di SqlRecord|AddLink di un campo di SqlRecord]]
-         * membro di classe
+         * [[Binding di un membro di classe|Binding di un membro di classe]]
          * HotLink
 * [[Outline documento|Outline documento]]
 * Revisione UX
