@@ -7,7 +7,7 @@
     * [[Dal formato rc al json|Dal formato rc al json]]
     * [[Binding dei dati|Binding dei dati]]
          * [[Json Editor|Json Editor]]
-         * campo di SqlRecord
+         * [[AddLink di un campo di SqlRecord|AddLink di un campo di SqlRecord]]
          * membro di classe
          * HotLink
 * [[Outline documento|Outline documento]]
