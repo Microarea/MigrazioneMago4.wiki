@@ -31,9 +31,64 @@ Per iniziare questo lavoro si possono seguire due strade:
 
 # Binding dei dati
 
-A seconda del DataObj che viene registrato con l'azione di AddLink avremo regole diverse da seguire. Vi proponiamo qui di seguito dei piccoli esempi per ciascun caso:
+Dobbiamo eliminare ogni singolo AddLink dal codice C++, per cui vediamo come descrivere in json un AddLink di un campo di SqlRecord come il seguente:
+
+```Markdown
+AddLink
+(
+	IDC_BOXES_CREATION_DATE,
+	RDC(pMasterRecord, f_CreationDate),
+	RUNTIME_CLASS(CDateEdit)
+);
+```
+
+In formato tbjson, si traduce come segue:
+
+```Markdown
+ {
+         "binding" : {
+            "datasource" : "DBTBoxes.DataCreazione"
+         },
+         "type" : "Edit",
+         "controlClass" : "DateEdit",
+         "width" : 56,
+         "height" : 12,
+         "id" : "IDC_BOXES_CREATION_DATE",
+         "autoHScroll" : true,
+         "x" : 362,
+         "y" : 24
+}
+```
+
+Escludendo quei tag che traducono le proprietà già presenti nel formato rc, ci soffermeremo su quelli che ci permettono di eliminare da codice l'istruzione di AddLink:
+* "binding"
+* "type"
+* "controlClass"
+
+## TAG "binding"
+Il tag "binding" ci permette di assegnare alla risorsa il suo DataObj attraverso la valorizzazione del suo tag interno "datasource". 
+
+A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regole diverse da seguire. Vi proponiamo qui di seguito dei piccoli esempi per ciascun caso:
 * [Come descrivere un AddLink di un campo di SqlRecord](https://github.com/Microarea/MigrazioneMago4/wiki/AddLink-di-un-campo-di-SqlRecord)
 * [Come descrivere un AddLink di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe)
 * [Gestione degli Hot Link e le loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
 * [Come descrivere un AddLink di un body edit](https://github.com/Microarea/MigrazioneMago4/wiki/Come-descrivere-un-AddLink-di-un-body-edit)
+
+
+## TAG "type"
+Nel tag "type" viene identificato il tipo di risorsa grafica.
+
+Qui viene fornito un elenco delle risorse grafiche disponibili:
+
+todo
+
+
+
+## TAG "controlClass"
+Nel tag "controlClass" viene riportata l'informazione del tipo di control che deve essere creato.
+
+todo
+
+
+
 
