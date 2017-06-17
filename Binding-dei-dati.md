@@ -34,5 +34,5 @@ Per iniziare questo lavoro si possono seguire due strade:
 
 [Come descrivere un AddLink di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe)
 
-[Gestione degli Hot Link e delle loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/_new)
+[Gestione degli Hot Link e delle loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
 
