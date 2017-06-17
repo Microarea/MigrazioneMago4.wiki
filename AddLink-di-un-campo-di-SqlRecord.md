@@ -27,15 +27,6 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-Escludiamo i tag che traducono le proprietà già presenti nel formato rc, ci soffermiamo sui tag che ci permettono di eliminare da codice l'istruzione di AddLink:
-* "binding"
-* "type"
-* "controlClass"
-
-## TAG "binding"
-Il tag "binding" ci permette di assegnare alla risorsa il suo DataObj attraverso la valorizzazione del suo tag interno "datasource". 
-
-### Binding di un campo di SqlRecord
 Quando il DataObj è un campo di un SqlRecord la proprietà "datasource" va valorizzata "NomeDBT.NomeCampo" dove: 
 * NomeDTB corrisponde al nome assegnato nel costruttore della propria classe che deriva da DBTMaster o DBTSlaveBuffered
      Nel nostro esempio il nome del DBT è "DBTBoxes";
