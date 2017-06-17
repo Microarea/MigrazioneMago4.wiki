@@ -1,7 +1,7 @@
 Quando il DataObj è un membro di classe, il campo deve essere registrato nel metodo virtuale "OnAttachData" della classe CAbstractFormDoc o di CClientDoc. 
-Per la registrazione si possono usare le seguenti macro a seconda del tipo di documento su cui si sta lavorando:
-1) DECLARE_VAR_JSON, da usare nelle classe che derivano da CAbstractFormDoc 
-2) DECLARE_VAR_JSON_WITH_PREFIX, da usare nelle classe che derivano da CBSP e CClientDoc
+Per la registrazione si possono usare le seguenti macro:
+1) DECLARE_VAR_JSON, richiamabile nelle classi che derivano da CAbstractFormDoc 
+2) DECLARE_VAR_JSON_WITH_PREFIX, richiamabile nelle classi che derivano da CBSP e CClientDoc
 
 Nel primo caso, supponiamo di avere il membro di classe m_Item, nel json aggiungiamo il tag:
 ```
