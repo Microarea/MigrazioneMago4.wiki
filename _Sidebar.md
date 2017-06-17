@@ -7,6 +7,9 @@
     * [[Dal formato rc al json|Dal formato rc al json]]
     * [[Binding dei dati|Binding dei dati]]
          * [[Json Editor|Json Editor]]
+         * campo di SqlRecord
+         * membro di classe
+         * HotLink
 * [[Outline documento|Outline documento]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
