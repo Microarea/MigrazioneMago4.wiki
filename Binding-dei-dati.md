@@ -29,10 +29,11 @@ Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Json-Editor). Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
 
+# Binding dei dati
 
-[Come descrivere un AddLink di un campo di SqlRecord](https://github.com/Microarea/MigrazioneMago4/wiki/AddLink-di-un-campo-di-SqlRecord)
-
-[Come descrivere un AddLink di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe)
-
-[Gestione degli Hot Link e delle loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
+A seconda del DataObj che viene registrato con l'azione di AddLink avremo regole diverse da seguire. Vi proponiamo qui di seguito dei piccoli esempi per ciascun caso:
+* [Come descrivere un AddLink di un campo di SqlRecord](https://github.com/Microarea/MigrazioneMago4/wiki/AddLink-di-un-campo-di-SqlRecord)
+* [Come descrivere un AddLink di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe)
+* [Gestione degli Hot Link e le loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
+* [Come descrivere un AddLink di un body edit](https://github.com/Microarea/MigrazioneMago4/wiki/Come-descrivere-un-AddLink-di-un-body-edit)
 
