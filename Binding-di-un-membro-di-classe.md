@@ -54,5 +54,6 @@ In questo modo ora è possibile descrivere in json il binding tra la risorsa e i
 }
 ```
 
-Trovate alla seguente pagina (Registrazione delle variabili json)[https://github.com/Microarea/MigrazioneMago4/wiki/Registrazione-delle-variabili-json] ulteriori dettagli sull'uso delle macro di registrazione.
+Trovate alla seguente pagina 
+[Registrazione delle variabili json](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazione-delle-variabili-json)  ulteriori dettagli sull'uso delle macro di registrazione.
 
