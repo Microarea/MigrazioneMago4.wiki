@@ -13,14 +13,13 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 ## Rimozione dei file hrc e rc
 
 Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. I nomi dei file generati sono gli stessi dei vostri file hrc/rc. 
-Procedete ora alla sostituzione delle varie inclusioni dei file ".hrc" con i loro corrispondenti ".hjson" in tutti i file con estensione ".h" e ".cpp". 
+Procedete ora alla sostituzione delle varie inclusioni dei file con formato ".hrc" con i loro corrispondenti ".hjson".
 
 ```Markdown
 // #include "UICollectionItems.hrc"
 #include "UICollectionItems.hjson"
 ```
-Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson
-
+Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di ".hrc" con ".hjson" in tutti i file con estensione ".h" e ".cpp". 
 
 Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file .rc.
 Supponete di avere il file di progetto
@@ -42,5 +41,5 @@ Supponete di avere il file di progetto
 Infine compilate ed eseguite il programma.
 
 ## Il risultato
-Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file rc ma dai file json generati. 
+Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file "rc" ma dai file json generati con lo strumento RC2Json. 
 
