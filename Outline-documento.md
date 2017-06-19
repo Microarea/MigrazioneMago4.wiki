@@ -19,7 +19,7 @@ Questo è l’aspetto del documento prima di effettuare le modifiche.
 
 [[screenshots/BoxesNoOutline.png]]
 
-La struttura finale dell’interfaccia sarà descritta nel seguente modo:
+La struttura finale dell’interfaccia sarà descritta da un insieme di file json, nidificati attraverso l'utilizzo del tag href, nel seguente modo:
 
 [[screenshots/StrutturaView.png]]
 
