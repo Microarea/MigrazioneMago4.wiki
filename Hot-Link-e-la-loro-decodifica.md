@@ -115,9 +115,8 @@ In formato tbjson, si traduce come segue:
 
 }
 ```
-Una volta definita in json la risorsa che crea un Hot Link, possiamo aggiungere in modo semplice anche la risorsa che ne visualizza la decodifica. Basta definire la proprietà "datasource" indicando:
-* nome identificativo dell'istanza dell'Hot Link
-* nome SQL del campo del SqlRecord associato all'Hot Link che si vuole mostrare nella decodifica
+È importante evidenziare che la risorsa che visualizza la decodifica dell'Hot Link deve essere inserita dopo la descrizione della risorsa con l'Hot Link. Infatti se la inserissimo prima, il motore json farebbe notare che non esiste ancora l'istanza dell'Hot Link che si sta cercando di decodificare.
+Si può notare dal codice json che la decodifica dell'Hot Link viene descritta in json solo con l'uso del tag 
 
 ```Markdown
 "binding" : {
@@ -125,4 +124,7 @@ Una volta definita in json la risorsa che crea un Hot Link, possiamo aggiungere 
          }
 
 ```
+Nel tag "datasource" va indicata una stringa così strutturata:
+* "HKLPaymentTerms", nome identificativo dell'istanza dell'Hot Link assegnata nella descrizione della risorsa IDC_SALESORDER_TST_PYMTTERM
+* "Description", nome SQL del campo che si vuole mostrare nella decodifica
 
