@@ -1,4 +1,7 @@
-In seguito del passaggio all’uso dei file .tbjson  per descrivere il layout grafico dei nostri documenti è stato introdotto l’uso di un “contenitore”,  un file .tbjson che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+In questo passo della migrazione completiamo la descrizione del layout grafico dei nostri documenti
+introducendo l’uso di un "contenitore", un file tbjson, che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+
+Non sarà più necessario dichiarare ed implementare nei verticali, classi C++ che gestiscono gli elementi grafici descritti dai file json, infatti l’ultimo passaggio sarà l’eliminazione dai file Ui<MioDocmuneto>* della dichiarazione ed implementazione delle View, Toolbar, TabDialog, Tabber, ecc.
 
 [[screenshots/DescrizioneLayout.PNG]]
 
