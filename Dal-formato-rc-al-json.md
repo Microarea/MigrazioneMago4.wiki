@@ -6,7 +6,7 @@ Il nostro obiettivo è quello di rimuovere tutti i file con estensione hrc e rc 
 ## Generazione dei file json
 
 Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE](https://github.com/Microarea/RC2Json-CE) che mette a vostra disposizione: 
-* la possibilità di utilizzare un tool, da noi chiamato RC2Json, che in questa fase vi tornerà utile per la generazione dei file hjson e tbjson. Per chi fosse interessato a personalizzare questo strumento per adattarlo al meglio alle proprie esigenze, viene data la possibilità di scaricare il codice sorgente.
+* la possibilità di utilizzare un apposito strumento, da noi chiamato RC2Json, che in questa fase vi tornerà utile per la generazione dei file hjson e tbjson. Per chi fosse interessato a personalizzare questo strumento per adattarlo al meglio alle proprie esigenze, viene data la possibilità di scaricare il codice sorgente.
 * le linee guida sull'utilizzo dello strumento RC2Json 
 * una sezione wiki dedicata al passaggio al nuovo formato json
 
