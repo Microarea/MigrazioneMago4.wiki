@@ -11,9 +11,14 @@ Prenderemo come esempio un semplice documento dal nome "Boxes" il cui layout vie
   * la prima CTabDialog, che chiameremo "Collections", ha un body edit
   * la seconda CTabDialog, che chiameremo "Entries", anch'essa ha un body edit
 
+Il layout di questo documento si presenta in Mago4 come nella seguente immagine:
+
+[[screenshots/BoxesNoOutline.png]]
+
+
 Partiamo dai file json generati al passo precedente con il tool RC2Json-CE.
 
-Il layout del documento "Boxes" veniva descritto nel file UIBoxes.rc dalle seguenti risorse:
+Il layout del documento "Boxes" veniva descritto nel file "UIBoxes.rc" dalle seguenti risorse:
 * IDD_BOXES: associata alla classe CMasterFormView 
 * IDD_BOX_COLLECTIONS: associata alla prima CTabDialog inserita nel CTabManager
 * IDD_BOX_ENTRIES: associata alla seconda CTabDialog inserita nel CTabManager
@@ -23,7 +28,7 @@ Lo strumento RC2Json ha generato i corrispondenti file in formato .tbjson:
 * IDD_BOX_COLLECTIONS
 * IDD_BOX_ENTRIES
 
-Il passaggio al linguaggio json ci permette di sfruttare un linguaggio sintatticamente più ricco. Possiamo arricchire i file generati precedentemente dal tool con specifici tag dedicati alle informazioni che prima gestivamo nel codice C++.
+Il passaggio al formato json ci permette di sfruttare un linguaggio sintatticamente più ricco. Possiamo arricchire i file generati precedentemente dal tool con specifici tag dedicati alle informazioni che prima gestivamo nel codice C++.
 
 Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
