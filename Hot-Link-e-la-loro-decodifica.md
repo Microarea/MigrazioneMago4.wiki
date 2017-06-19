@@ -32,7 +32,8 @@ In formato tbjson, si traduce come segue:
          "width": 62,
          "height" : 12,
          "auto" : true,
-         "anchor" :  "COL1"
+         "x" :  101,
+         "y" :  2
 }
 ```
 
@@ -71,14 +72,57 @@ Ampliamo la descrizione del tag "binding" per completare la descrizione json del
             }
          }
 ```
+
+Il tag "buttonId" : 0 traduce l'opzione NO_BUTTON.
+
 Come già visto nella sezione precedente, il binding di un campo di un SqlRecord si descrive nel tag "datasource" indicando il nome del DBT e il nome SQL del campo:
 ```
 "datasource" : "SaleOrder.Payment"
 ```
 
-Il tag "buttonId" : 0 traduce l'opzione NO_BUTTON.
-
-
 ## Campo descrittivo di un Hot Link
-Inserire per la proprietà DataSource il nome assegnato allo step precedente all'istanza dell’Hot Link e il campo descrittivo da usare.
+
+
+Vediamo come descrivere in json il seguente AddLink che riporta la descrizione dell'Hot Link HKLPaymentTerms:
+
+```Markdown
+AddLink 
+(
+	IDC_SALESORDER_TST_PYMTTERMDESCRI, 		
+	_NS_LNK("PymtTermDescri"), 
+	SDC(m_pHKLPaymentTerms->GetRecord()->f_Description),	
+	RUNTIME_CLASS(CStrStatic)
+);
+```
+
+In formato tbjson, si traduce come segue:
+
+```Markdown
+{
+         "binding" : {
+            "datasource" : "HKLPaymentTerms.Description"
+         },
+         "type" : "Label",
+         "controlClass" : "StringStatic",
+         "group" : true,
+         "id" : "IDC_SALESORDER_TST_PYMTTERMDESCRI",
+         "noPrefix" : true,
+         "border" : true,
+         "width" : 158,
+         "height" : 12,
+         "x" :  156,
+         "y" :  2
+
+}
+```
+Una volta definita in json la risorsa che crea un Hot Link, possiamo aggiungere in modo semplice anche la risorsa che ne visualizza la decodifica. Basta definire la proprietà "datasource" indicando:
+* nome identificativo dell'istanza dell'Hot Link
+* nome SQL del campo del SqlRecord associato all'Hot Link che si vuole mostrare nella decodifica
+
+```Markdown
+"binding" : {
+            "datasource" : "HKLPaymentTerms.Description"
+         }
+
+```
 
