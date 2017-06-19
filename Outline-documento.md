@@ -50,7 +50,7 @@ CBoxesView::CBoxesView()
 
 Come anticipato abbiamo effettuato parte della migrazione utilizzando il tool M4Controls-CE (https://github.com/Microarea/M4Controls-CE), il tool converte IDD_BOXES che era di tipo  View , in Tile, quando,  come nel nostro caso, la View conteneva nella BuildDataControlLinks() degli addlink, nel nostro caso ci sono gli AddLink dei dati di testa.
 
-Quindi per pulizia, come primo passo, creiamo una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, quindi tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “Tile_Standard”:
+Il primo passo per pulizia, sara' la creazione di una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, quindi tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “Tile_Standard”:
 
 [[screenshots/NewTile.png]]
 
