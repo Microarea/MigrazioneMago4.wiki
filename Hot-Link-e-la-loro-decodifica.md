@@ -180,19 +180,12 @@ void HKLCommonCustSupp::OnPrepareAuxData()
 
 ## Descrizioni di un Hot Link usato in un Body Edit
 
-Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. Vediamo qui un esempio della decodifica dell’Hot Link di tipo _HKLTAX _identificato dal nome _HKLTAXDetail_ usato nella griglia di Dettaglio del documento di vendita “Offerta Cliente”:
-1) Modifica del SqlRecord TCustQuotasDetail per la rimozione del campo locale 
-DataStr l_TaxCodeDescri;
+Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. Vediamo qui un esempio della decodifica dell’Hot Link di tipo _HKLTAX_ identificato dal nome _HKLTAXDetail_ usato in griglia di Dettaglio del documento di vendita “Offerta Cliente”:
 
-2) Conseguente rimozione di tutti gli usi di tale campo _l_TaxCodeDescri_ come ad esempio della seguente istruzione:
+1) Modifichiamo il SqlRecord _TCustQuotasDetail_ ed eliminiamo il campo locale usato solo per la decodifica dell'Hot Link HKLTAXDetail:
+ ~~DataStr l_TaxCodeDescri;~~
 
-```
-m_pDBTDetail->GetCurrent()->l_TaxCodeDescri = 
-GetHotLink<HKLTAX>(L"HKLTAXDetail")->GetRecord()->f_Description;
-
-```
-
-3) Modificare il file tbjson dove viene usato il campo TaxCodeDescri e sostituzione con la descrizione fornita dall’Hot Link corrispondente: 
+2) Nel file json possiamo richiamare la decodifica dell'Hot Link tramite il nome dell'Hot Link e il campo SQL usato per la decodifica del dato: 
 
 ```
 "binding": { "datasource": "HKLTAXDetail.Description" }
