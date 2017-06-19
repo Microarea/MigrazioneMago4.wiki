@@ -21,7 +21,7 @@ Procedete ora alla sostituzione delle varie inclusioni dei file con formato ".hr
 ```
 Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di ".hrc" con ".hjson" in tutti i file con estensione ".h" e ".cpp". 
 
-Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file .rc.
+Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file ".rc".
 Supponete di avere il file di progetto
 "Comics\Documents\ComicsDocuments.rc", commentate tutte le inclusioni agli altri rc come segue:
 
