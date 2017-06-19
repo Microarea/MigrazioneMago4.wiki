@@ -84,7 +84,7 @@ Come già visto nella sezione precedente, il binding di un campo di un SqlRecord
 
 ## Decodifica dell'Hot Link
 
-Vediamo come descrivere in json il seguente AddLink che riporta la descrizione dell'Hot Link "HKLPaymentTerms":
+Vediamo come descrivere in json il seguente AddLink per la visualizzazione della descrizione dell'Hot Link "HKLPaymentTerms":
 
 ```Markdown
 AddLink 
@@ -124,7 +124,7 @@ La decodifica dell'Hot Link viene descritta in json nel tag "datasource" con la 
 
 Si possono gestire in json tutte le decodifiche degli Hot Link, comprese quelle degli Hot Link usati nei Body Edit e quelle più complesse perché risultato di una concatenazione tra stringhe. 
 
-## Descrizioni complesse
+## Descrizioni complesse m_xxx = GetCompleteName()
 
 Non è più necessario definire un membro di documento "m_" solo per visualizzare la decodifica di un Hot Link. 
 Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescription_ dal documento “Ordine di Vendita" usato per visualizzare la descrizione del codice cliente. 
@@ -149,8 +149,8 @@ DataStr l_CompNameCompleteWithTaxNumber;
 Li aggiungiamo nel metodo di _BindRecord_:
 
 ```
-LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,	LEN_DESCRI_MULTILINE); 
-LOCAL_STR(_NS_FLD("CompNameCompleteWithTaxNumber"), l_ CompNameCompleteWithTaxNumber,	LEN_DESCRI_MULTILINE);
+LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,LEN_DESCRI_MULTILINE); 
+LOCAL_STR(_NS_FLD("CompNameCompleteWithTaxNumber"), l_ CompNameCompleteWithTaxNumber, LEN_DESCRI_MULTILINE);
 ```
 
 3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp _reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp _è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
