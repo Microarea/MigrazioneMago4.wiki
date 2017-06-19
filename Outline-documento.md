@@ -50,12 +50,11 @@ CBoxesView::CBoxesView()
 
 Come anticipato abbiamo effettuato parte della migrazione utilizzando il tool M4Controls-CE (https://github.com/Microarea/M4Controls-CE), il tool converte IDD_BOXES che era di tipo  View , in Tile, quando,  come nel nostro caso, la View conteneva nella BuildDataControlLinks() degli addlink, nel nostro caso ci sono gli AddLink dei dati di testa.
 
-Il primo passo per pulizia, sara' la creazione di una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, quindi tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “Tile_Standard”:
+Il primo passo, per pulizia, sarà la creazione di una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, alla creazione selezioniamo come tipo “Tile_Standard”, nella seguente pagina c’è un esempio di creazione di una Form passo passo :  http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner-YourFirstJsonForm.ashx :
 
 [[screenshots/NewTile.png]]
 
 Spostiamo gli elementi grafici di testa nella Tile nuova ed infine possiamo eliminare la Tile di partenza, in genere nei sorgenti del nostro ERP utilizziamo la seguenti naming  convention:
-
 
 * ````IDD_<NomeDocumento>: per descrivere il contenitore principale;````
 * ````IDD_<NomeDocumento>_VIEW: per la descrizione della View````;
