@@ -14,8 +14,7 @@ Il documento che useremo è Boxes, realizzato con Taskbuilder.net, la sua strutt
 * IDD_BOXES che conteneva tutti i dati di testa del documento ed un tabber;
 * IDD_BOX_COLLECTIONS (scheda collezioni), IDD_BOX_ENTRIES (scheda movimenti) che sono relative a due tabdialog, agganciate al tabber.
 
-Questo è l’aspetto del documento prima di effettuare le modifiche.
-
+Questo è l’aspetto del documento prima di effettuare le modifiche:
 
 [[screenshots/BoxesNoOutline.png]]
 
@@ -62,15 +61,15 @@ Spostiamo gli elementi grafici di testa nella Tile nuova ed infine possiamo elim
 * ````IDD_TG_<NomeDocumento> : per indicare gli oggetti Tile Group````;
 * ````IDD_TD_<NomeDocumento> : per indicare gli oggetti Tile Dialog````;
 
-Ora ci occupiamo di creare la View,  tasto destro sul nodo del documento scegliamo Add, selezioniamo il nome della nuova Tile e selezioniamo come tipo “View”:
+Creiamo la View il procedimento è lo stesso citato poco sopra per la una nuova Tile, scegliendo il nome e selezioniamo come tipo “View”:
 
 [[screenshots/NewView.png]]
 
-Dentro la alla View aggiungiamo un tile group che contiene la tile di testa IDD_TD_BOXES. 
+Inseriamo nella View un Tile Group che contiene la Tile di testa IDD_TD_BOXES:
 
 [[screenshots/AddTileGroup.PNG]]
 
-Nel pannello delle proprietà impostiamo il nome al tile group IDC_TG_HEADER_BOXES, e adesso aggiungiamo la tile creata poco sopra:
+Nel pannello delle proprietà impostiamo il nome al Tile Group IDC_TG_HEADER_BOXES, e adesso aggiungiamo la Tile creata poco sopra:
 
 [[screenshots/AddTileFromFileSystem.PNG]]
 
@@ -78,7 +77,7 @@ Nel riquadro code dell’editor apparirà la reference alla Tile:
 
 [[screenshots/AddTileToTileGroupCodeEditor.png]]
 
-Ora non resta che inserire Selettore, in TaskBuilder.Net, usavamo una derivazione di  CTabManager:
+Ora non resta che inserire Selettore, in TaskBuilder.Net usavamo una derivazione di  CTabManager:
 
 ````
 //==============================================================================
@@ -101,7 +100,7 @@ Ed infine abbiamo inserito le due Tile agganciate alle due schede, abbiamo otten
 
 [[screenshots/StrutturaView.png]]
 
-Passiamo ora alla definizione del contenitore, come spiegato prima, tasto destro sul nome progetto, Add, inseriamo il nome dell’elemento, si può scegliere a questo punto se generare un contenitore nuovo ( scegliendo nella sezione Type new )  oppure se si desidera estenderne una già definita in TaskBuilder.
+Passiamo ora alla definizione del contenitore, inseriamo il nome dell’elemento, si può scegliere a questo punto se generare un contenitore nuovo ( scegliendo nella sezione Type new ) oppure se si desidera estenderne una già definita in TaskBuilder.
 
 Nell’interface del progetto:
 ````
@@ -125,13 +124,6 @@ Nel riquadro in basso:
   ]
 }
 ````
-
-
-
-
-Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso:
- 
-
 Ora modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
 
 Ancora un ultimo passo cambiare la registrazione del documento nell’interface e includere il file Comics\Comics\Documents\UIBoxes.hjson:
