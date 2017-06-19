@@ -62,15 +62,17 @@ La descrizione json dell'Hot Link può essere ampliata con i seguenti attributi:
 Ampliamo la descrizione del tag "binding" per completare la descrizione json del nostro AddLink di partenza:
 
 ```Markdown
-"binding" : {
-            "buttonId" : 0,
-            "datasource" : "SaleOrder.Payment",
-            "hotLink" : {
-               "name" : "HKLPaymentTerms",
-               "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms",
-               "mustExistData" : true
-            }
-         }
+"binding" : 
+{
+     "buttonId" : 0,
+     "datasource" : "SaleOrder.Payment",
+     "hotLink" : 
+     {
+           "name" : "HKLPaymentTerms",
+           "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms",
+           "mustExistData" : true
+     }
+}
 ```
 
 Il tag "buttonId" : 0 traduce l'opzione NO_BUTTON.
