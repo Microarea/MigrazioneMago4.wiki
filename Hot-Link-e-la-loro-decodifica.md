@@ -88,7 +88,7 @@ Vediamo come descrivere in json il seguente AddLink che riporta la descrizione d
 AddLink 
 (
 	IDC_SALESORDER_TST_PYMTTERMDESCRI, 		
-	_NS_LNK("PymtTermDescri"), 
+	_NS_LNK( "PymtTermDescri" ), 
 	SDC(m_pHKLPaymentTerms->GetRecord()->f_Description),	
 	RUNTIME_CLASS(CStrStatic)
 );
@@ -117,18 +117,17 @@ In formato tbjson, si traduce come segue:
 È importante evidenziare che la risorsa con la decodifica dell'Hot Link deve essere inserita dopo la risorsa che definisce l'Hot Link. Se così non fosse, il motore json farebbe notare che non esiste ancora l'istanza dell'Hot Link che si sta cercando di decodificare.
 La decodifica dell'Hot Link viene descritta in json nel tag "datasource" con la concatenazione delle seguenti stringhe:
 * "HKLPaymentTerms", nome identificativo dell'istanza dell'Hot Link assegnato nel tag "name" all'interno del tag "hotLink"
-* ".", carattere separatore
+* "." carattere separatore
 * "Description", nome SQL del campo che si vuole mostrare nella decodifica
 
-Si possono gestire in json tutte le decodifiche degli Hot Link, comprese quelle complesse perché risultato di una concatenazione tra stringhe e quelle degli Hot Link usati nei Body Edit. 
+Si possono gestire in json tutte le decodifiche degli Hot Link, comprese quelle degli Hot Link usati nei Body Edit e quelle più complesse perché risultato di una concatenazione tra stringhe. 
 
-## Descrizioni complesse: m_xxx = GetCompleteName()
+## Descrizioni complesse
 
 Non è più necessario definire un membro di documento "m_" solo per visualizzare la decodifica di un Hot Link. 
 Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescription_ dal documento “Ordine di Vendita" usato per visualizzare la descrizione del codice cliente. 
 
 1) Eliminiamo la definizione e gli usi del membro di classe _m_CustDescription_:
-
 
  ~~DataStr m_CustDescription;~~
 
@@ -138,7 +137,7 @@ Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescr
 TCustSupp* GetRecord () const;
 ```
 Aggiungiamo alla classe _TCustSupp _un nuovo membro di classe locale. 
-Il campo m_CustDescription deve essere valorizzato dalla stringa restituita dal metodo GetCompNameComplete della classe _HKLCustSupp_. Tale metodo a seconda del parametro in input restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe _TCustSupp_ due nuovi campi locali:
+Il campo "m_CustDescription" veniva valorizzato dalla stringa restituita dal metodo "GetCompNameComplete(BOOL bWithTaxCode)" della classe _HKLCustSupp_. Tale metodo a seconda del parametro in input restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe _TCustSupp_ due nuovi campi locali:
 
 ```
 DataStr l_CompNameComplete; 
@@ -168,7 +167,7 @@ void HKLCommonCustSupp::OnPrepareAuxData()
 }
 ```
 
-4) Infine abbiamo aggiunto in json la descrizione della decodifica dell'Hot Link. Al posto di indicare il campo locale "m_CustDescription", possiamo indicare il nome dell’Hot Link e il nome del nuovo campo aggiunto al SqlRecord:
+4) Infine abbiamo aggiunto in json la descrizione della decodifica dell'Hot Link. Al posto di indicare il campo locale "m_CustDescription", indichiamo il nome dell’Hot Link e il nome del campo aggiunto al SqlRecord:
 
 ```
 "binding" : 
@@ -177,3 +176,22 @@ void HKLCommonCustSupp::OnPrepareAuxData()
 }
 ```
 
+## Descrizioni di un Hot Link usato in un Body Edit
+
+Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. Vediamo qui un esempio della decodifica dell’Hot Link di tipo _HKLTAX _identificato dal nome _HKLTAXDetail_ usato nella griglia di Dettaglio del documento di vendita “Offerta Cliente”:
+1) Modifica del SqlRecord TCustQuotasDetail per la rimozione del campo locale 
+DataStr l_TaxCodeDescri;
+
+2) Conseguente rimozione di tutti gli usi di tale campo _l_TaxCodeDescri_ come ad esempio della seguente istruzione:
+
+```
+m_pDBTDetail->GetCurrent()->l_TaxCodeDescri = 
+GetHotLink<HKLTAX>(L"HKLTAXDetail")->GetRecord()->f_Description;
+
+```
+
+3) Modificare il file tbjson dove viene usato il campo TaxCodeDescri e sostituzione con la descrizione fornita dall’Hot Link corrispondente: 
+
+```
+"binding": { "datasource": "HKLTAXDetail.Description" }
+```
