@@ -13,7 +13,7 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 ## Rimozione dei file hrc e rc
 
 Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. I nomi dei file generati sono gli stessi dei vostri file hrc/rc. 
-Procedete ora alla sostituzione delle varie inclusioni dei file hrc con i loro corrispondenti hjson. 
+Procedete ora alla sostituzione delle varie inclusioni dei file ".hrc" con i loro corrispondenti ".hjson" in tutti i file con estensione ".h" e ".cpp". 
 
 ```Markdown
 // #include "UICollectionItems.hrc"
