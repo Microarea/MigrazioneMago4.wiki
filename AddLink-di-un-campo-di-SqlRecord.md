@@ -27,7 +27,7 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-Quando il DataObj è un campo di un SqlRecord la proprietà "datasource" va valorizzata "NomeDBT.NomeCampo" dove: 
+Quando il DataObj è un campo di un SqlRecord la proprietà "datasource" va valorizzata con la stringa: "NomeDBT.NomeCampo" dove: 
 * NomeDTB corrisponde al nome assegnato nel costruttore della propria classe che deriva da DBTMaster o DBTSlaveBuffered
     * Nel nostro esempio il nome del DBT è "DBTBoxes":
 ```
