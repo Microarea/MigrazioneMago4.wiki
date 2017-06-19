@@ -1,4 +1,4 @@
-Vediamo come descrivere in json un AddLink di un DataObj con Hot Link come il seguente:
+Vediamo come descrivere in json il seguente AddLink con Hot Link, preso come esempio dagli Ordini di Vendita di Mago.net:
 
 ```Markdown
 AddLink 
@@ -19,9 +19,9 @@ In formato tbjson, si traduce come segue:
             "buttonId" : 0,
             "datasource" : "SaleOrder.Payment",
             "hotLink" : {
-               "mustExistData" : true,
                "name" : "HKLPaymentTerms",
-               "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms"
+               "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms",
+               "mustExistData" : true
             }
          },
          "type" : "Combo",
@@ -36,44 +36,48 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-I tag json coinvolti nel binding dell'Hot Link sono racchiusi nel tag "binding". Concentriamoci quindi in questa sezione di codice:
+I tag json coinvolti nel binding dell'Hot Link sono racchiusi nel tag "hotLink" dentro il tag "binding". Concentriamoci ora sul tag "hotLink":
 
 ```Markdown
-
-"binding" : {
-     "buttonId" : 0,
-     "datasource" : "SaleOrder.Payment",
-     "hotLink" : {
-         "mustExistData" : true,
-         "name" : "HKLPaymentTerms",
-         "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms"
-      }
+"hotLink" : {
+     "name" : "HKLPaymentTerms",
+     "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms",
+     "mustExistData" : true
 }
 ```
+In Mago.net questa risorsa era associata all'istanza:
+```
+HKLPaymentTerms* m_pHKLPaymentTerms;
+```
+Una volta che avremo tradotto in json tutte le caratteristiche legate a questo Hot Link, potremo procedere con l'eliminazione della definizione e di tutti gli usi del puntatore m_pHKLPaymentTerms dal codice C++.  
+Nel tag "hotLink" aggiungiamo le seguenti informazioni che permetteranno al motore json di creare e gestire a basso livello il nostro Hot Link:
+* "name", stringa da noi scelta per identificare questa istanza di Hot Link. Noi abbiamo mantenuto il nome della variabile programmativa senza il prefisso "m_p". Nel nostro esempio assegniamo il nome "HKLPaymentTerms" visto che il nome del puntatore era "m_pHKLPaymentTerms".
+* "namespace", stringa corrispondente al namespace alla classe dell'Hot Link registrato nel file: ERP\PaymentTerms\ReferenceObjects\PaymentTerms.xml
 
-Come già visto nella sezione precedente, il binding di un campo di un SqlRecord ci porta ad aggiungere la descrizione json: 
+La descrizione json dell'Hot Link può essere ampliata con i seguenti attributi:
+* "mustExistData", tag non obbligatorio che sostituisce la chiamata al metodo MustExistData(BOOL bExist)
+* "enableAddOnFly", tag non obbligatorio che sostituisce la chiamata al metodo EnableAddOnFly(BOOL bEnable)
 
+Ampliamo la descrizione del tag "binding" per completare la descrizione json del nostro AddLink di partenza:
+
+```Markdown
+"binding" : {
+            "buttonId" : 0,
+            "datasource" : "SaleOrder.Payment",
+            "hotLink" : {
+               "name" : "HKLPaymentTerms",
+               "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms",
+               "mustExistData" : true
+            }
+         }
+```
+Come già visto nella sezione precedente, il binding di un campo di un SqlRecord si descrive nel tag "datasource" indicando il nome del DBT e il nome SQL del campo:
 ```
 "datasource" : "SaleOrder.Payment"
 ```
 
-HKLPaymentTerms* m_pHKLPaymentTerms;
-La descrizione dell'Hot Link viene così gestita nel tag "hotLink" dentro al quale possiamo inserire diverse tipi di informazioni. Partiamo dai tag obbligatori, senza i quali il motore json non riuscirebbe a creare l'istanza dell'Hot Link che andrebbe a sostituire quella gestita nel codice C++:
-* "name", stringa da noi scelta per identificare questa istanza di Hot Link. Noi abbiamo mantenuto il nome della variabile programmativa senza il prefisso "m_p", quindi se questo Hot Link corrisponde alla variabile "m_pHKLPaymentTerms", il nome da noi scelto è "HKLPaymentTerms"
-* "namespace", stringa corrispondente al namespace alla classe dell'Hot Link. Nel nostro caso inseriamo il namespace alla classe HKLPaymentTerms
+Il tag "buttonId" : 0 traduce l'opzione NO_BUTTON.
 
-
-"hotLink" : {
-         "mustExistData" : true,
-         "name" : "HKLPaymentTerms",
-         "namespace" : "ERP.PaymentTerms.Dbl.PaymentTerms"
-      }
-}
-
-In presenza di Hot Link
-Nel documento quando si esegue l’Attach dell’Hot Link, gli va assegnato un ulteriore parametro corrispondente al nome dell’Hot Link. Come Naming Convention seguiremo la regola di assegnare il nome del campo senza m_p. 
-Esempio: Attach(m_pHKLStorage, _T("HKLStorage"));
-Per il binding di un hot link, inserire per la proprieta’ DataSource il nome dell’hot link e il nome del campo .sql da mostrare a video.
 
 ## Campo descrittivo di un Hot Link
 Inserire per la proprietà DataSource il nome assegnato allo step precedente all'istanza dell’Hot Link e il campo descrittivo da usare.
