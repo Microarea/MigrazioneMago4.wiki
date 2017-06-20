@@ -6,7 +6,7 @@
 * Migrazione ai file json
     * [[Dal formato rc al json|Dal formato rc al json]]
     * [[Binding dei dati|Binding dei dati]] 
-          1. [[pippo|AddLink di un campo di SqlRecord]]
+               * Pippo
 * [[Outline documento|Outline documento]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
