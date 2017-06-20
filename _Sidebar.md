@@ -5,7 +5,7 @@
     * [[Modifiche al codice sorgente]]
 * Migrazione ai file json
     * [[Dal formato rc al json|Dal formato rc al json]]
-    * [[Binding dei dati|Binding dei dati]]
+    * [[Binding dei dati|Binding dei dati]] 
           * [[pippo|AddLink di un campo di SqlRecord]]
 * [[Outline documento|Outline documento]]
 * Revisione UX
