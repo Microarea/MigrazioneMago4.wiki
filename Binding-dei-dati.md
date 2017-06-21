@@ -49,7 +49,7 @@ AddLink
 
 In formato tbjson diventa:
 
-```Markdown
+```Json
  {
          "binding" : {
             "datasource" : "DBTBoxes.DataCreazione"
