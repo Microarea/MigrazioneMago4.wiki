@@ -120,7 +120,7 @@ Per poterla usare in json, l'abbiamo registrata nel file di interface che trovat
 
 La registrazione è stata fatta nel seguente modo:
  
-`C++
+```C++
 BEGIN_REGISTER_CONTROLS() 
 // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
@@ -134,7 +134,7 @@ BEGIN_REGISTER_CONTROLS()
 		)
 	END_CONTROLS_TYPE()
 END_REGISTER_CONTROLS()
-`
+```
 
 In `"TaskBuilder\Framework\TbGenlib\InterfaceMacros.h"` trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
 * REGISTER_EDIT_CONTROL
