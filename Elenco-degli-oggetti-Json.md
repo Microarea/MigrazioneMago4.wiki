@@ -1,8 +1,5 @@
+Qui di seguito sono elencati i tipi di oggetto che possono essere descritti in json:
 
-  
-
-
-In questa pagina viene fornito un dizionario di tutti i tipi di oggetto che sono supportati dal motore json.
 
 | type | 
 |    :--    |    
