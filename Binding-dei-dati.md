@@ -110,9 +110,10 @@ Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo 
 La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di control nel file: 
 `"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
-Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica nella sintassi json.
+Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica in sintassi json.
 
 Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registrarla in modo che possiate richiamarla nel codice json.
+
 Prendiamo come esempio la classe ```CAccDateEdit``` definita in:
 `"ERP\Accounting\Components\AccountingControls.h"`
 Per poterla usare in json, l'abbiamo registrata nel file di interface che trovate in:
@@ -124,7 +125,7 @@ La registrazione è stata fatta nel seguente modo:
 BEGIN_REGISTER_CONTROLS() 
 // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
-	// Qui registriamo tutte le classi che derivano dal tipo Date
+	// Qui registriamo tutte le classi che derivano da CDateEdit
 		REGISTER_EDIT_CONTROL
 		(
 			AccDateEdit, 
@@ -136,7 +137,9 @@ BEGIN_REGISTER_CONTROLS()
 END_REGISTER_CONTROLS()
 ```
 
-In `"TaskBuilder\Framework\TbGenlib\InterfaceMacros.h"` trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
+Come potete notare la registrazione avviene tramite l'uso di diverse macro definite in Task Builder. 
+Vi forniamo un elenco delle macro che possono servirvi per definire il tipo di control da registrare:
+
 * REGISTER_EDIT_CONTROL
 * REGISTER_STATIC_CONTROL
 * REGISTER_COMBODROPDOWN_CONTROL
@@ -145,6 +148,11 @@ In `"TaskBuilder\Framework\TbGenlib\InterfaceMacros.h"` trovate un elenco delle 
 * REGISTER_CHECKBN_CONTROL
 * REGISTER_PUSHBN_CONTROL
 * REGISTER_LISTBOX_CONTROL
+
+Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare una derivazione di CParsedEdit. 
+Il parametro in input di questa macro identifica il tipo di dato, nel nostro esempio è di tipo `DataType::Date`.
+
+
 
 
 # Non tutto si può descrivere in json
