@@ -108,22 +108,19 @@ Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo 
 "controlClass" : "DateEdit"
 ```
 La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di control nel file: 
-"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"
+`"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
 Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica nella sintassi json.
 
 Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registrarla in modo che possiate richiamarla nel codice json.
 Prendiamo come esempio la classe ```CAccDateEdit``` definita in:
-```
-"ERP\Accounting\Components\AccountingControls.h"
-```
+`"ERP\Accounting\Components\AccountingControls.h"`
 Per poterla usare in json, l'abbiamo registrata nel file di interface che trovate in:
-```
-"ERP\Accounting\Components\AccountingComponentsinterface.cpp"
-``` 
+`"ERP\Accounting\Components\AccountingComponentsinterface.cpp"` 
+
 La registrazione è stata fatta nel seguente modo:
  
-```C++
+`C++
 BEGIN_REGISTER_CONTROLS() 
 // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
@@ -137,7 +134,7 @@ BEGIN_REGISTER_CONTROLS()
 		)
 	END_CONTROLS_TYPE()
 END_REGISTER_CONTROLS()
-```
+`
 
 In `"TaskBuilder\Framework\TbGenlib\InterfaceMacros.h"` trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
 * REGISTER_EDIT_CONTROL
