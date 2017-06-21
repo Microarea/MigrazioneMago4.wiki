@@ -86,13 +86,13 @@ Il tag "type" pilota il tipo di oggetto grafico che il motore json deve creare.
 Nel nostro AddLink di esempio il dato è un campo modificabile dall'utente, per cui il tag lo valorizziamo come segue:
 
 ```Markdown
-    "type" : "Edit"
+"type" : "Edit"
 ```
 
 Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione di un Hot Link), il tag andrebbe valorizzato come segue:
 
 ```Markdown
-    "type" : "Label"
+"type" : "Label"
 ```
 
 Siccome gli oggetti grafici sono numerosi, vi proponiamo di visitare la seguente pagina per la visualizzazione di tutti i tipi supportati dal motore json:
@@ -100,7 +100,28 @@ Siccome gli oggetti grafici sono numerosi, vi proponiamo di visitare la seguente
 
 
 ## TAG "controlClass"
-Nel tag "controlClass" viene riportata l'informazione del tipo di control che deve essere creato.
+Il tag "controlClass" deve essere valorizzato per tutti gli oggetti di tipo _CParsedCtrl_ e permette di associare all'oggetto grafico il tipo di control che deve essere creato per ospitare il nostro DataObj.
+
+Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo valorizziamo come segue:
+
+```Markdown
+"controlClass" : "DateEdit"
+```
+La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di control nel file: 
+"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"
+
+Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica nella sintassi json.
+
+Nel caso in cui aveste definito una nuova classe, occorre effettuare una registrazione di tale classe in modo che possiate richiamarla nel file json.
+Prendiamo come esempio la classe CAccDateEdit definita in "ERP\Accounting\Components\AccountingControls.h" derivazione di CDateEdit. Questa classe è stata da noi registrata nel file "ERP\Accounting\Components\AccountingComponentsinterface.cpp" come segue:
+ 
+```Markdown
+BEGIN_REGISTER_CONTROLS() // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
+	BEGIN_CONTROLS_TYPE(DataType::Date) // Qui specifichiamo il tipo di dato associato alla nostra classe
+		REGISTER_EDIT_CONTROL(AccDateEdit, _T("Accounting Date Edit"), CAccDateEdit, FALSE)
+	END_CONTROLS_TYPE()
+END_REGISTER_CONTROLS()
+```
 
 todo: 
 * come si traduce in json 
