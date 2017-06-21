@@ -83,6 +83,9 @@ A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regol
 ## TAG "type"
 Nel tag "type" viene identificato il tipo di risorsa grafica.
 
+Questo tag pilota il tipo di oggetto grafico che il motore json deve creare. 
+Nel nostro AddLink di esempio, il tipo corrispondente è un "Edit" in quanto il DataObj che vogliamo disegnare è un dato modificabile.
+
 A questa pagina 
 [Elenco degli oggetti Json](https://github.com/Microarea/MigrazioneMago4/wiki/Elenco-degli-oggetti-Json)
 viene fornito un elenco dei tipi di risorsa descrivibile in json.
