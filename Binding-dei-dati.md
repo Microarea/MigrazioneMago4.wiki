@@ -11,7 +11,7 @@ Prenderemo come esempio un semplice documento dal nome "Boxes" il cui layout vie
   * la prima CTabDialog, che chiameremo "Collections", ha un body edit
   * la seconda CTabDialog, che chiameremo "Entries", anch'essa ha un body edit
 
-Il layout di questo documento si presenta in Mago4 come nella seguente immagine:
+Nella seguente immagine potete vedere come si presenta il documento in stile Mago.net con la piattaforma di Mago4:
 
 [[screenshots/BoxesNoOutline.png]]
 
@@ -36,7 +36,7 @@ Per iniziare questo lavoro si possono seguire due strade:
 
 # Binding dei dati
 
-Dobbiamo eliminare ogni singolo AddLink dal codice C++, per cui vediamo come descrivere in json un AddLink di un campo di SqlRecord come il seguente:
+Dobbiamo eliminare ogni singolo AddLink dal codice C++, per cui iniziamo a vedere come tradurre la seguente istruzione:
 
 ```Markdown
 AddLink
@@ -47,7 +47,7 @@ AddLink
 );
 ```
 
-In formato tbjson, si traduce come segue:
+In formato tbjson diventa:
 
 ```Markdown
  {
@@ -65,7 +65,7 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-Escludendo quei tag che traducono le proprietà già presenti nel formato rc, ci soffermeremo su quelli che ci permettono di eliminare da codice l'istruzione di AddLink:
+Escludendo quei tag che traducono le proprietà già presenti nel formato rc, ci soffermeremo sui seguenti tag che ci permettono di eliminare da codice l'istruzione di AddLink:
 * "binding"
 * "type"
 * "controlClass"
@@ -86,6 +86,89 @@ Nel tag "type" viene identificato il tipo di risorsa grafica.
 Qui viene fornito un elenco delle risorse grafiche disponibili:
 
 todo: vedi #define enum presente in TB
+
+| type | corrispondente in C++ |
+|    :--    |    --:    |
+|  View  |  testo 2  |
+|  Label  |  testo 2  |
+|  Button  |  testo 2  |
+|  PdfButton  |  testo 2  |
+|  BeButton  |  testo 2  |
+|  BeButtonRight  |  testo 2  |
+|  SaveFileButton  |  testo 2  |
+|  Image  |  testo 2  |
+|  Group  |  testo 2  |
+|  Radio  |  testo 2  |
+|  Check  |  testo 2  |
+|  Combo  |  testo 2  |
+|  Edit  |  testo 2  |
+|  Toolbar  |  testo 2  |
+|  ToolbarButton  |  testo 2  |
+|  Tabber  |  testo 2  |
+|  Tab  |  testo 2  |
+|  BodyEdit  |  testo 2  |
+|  Radar  |  testo 2  |
+|  HotLink  |  testo 2  |
+|  Table  |  testo 2  |
+|  ColTitle  |  testo 2  |
+|  Cell  |  testo 2  |
+|  List  |  testo 2  |
+|  CheckList  |  testo 2  |
+|  Tree  |  testo 2  |
+|  TreeNode  |  testo 2  |
+|  Menu  |  testo 2  |
+|  MenuItem  |  testo 2  |
+|  ListCtrl  |  testo 2  |
+|  ListCtrlItem  |  testo 2  |
+|  ListCtrlDetails  |  testo 2  |
+|  Spin  |  testo 2  |
+|  StatusBar  |  testo 2  |
+|  SbPane  |  testo 2  |
+|  MainMenu  |  testo 2  |
+|  AuxRadarToolbar  |  testo 2  |
+|  Frame  |  testo 2  |
+|  RadarFrame  |  testo 2  |
+|  PrintDialog  |  testo 2  |
+|  Dialog  |  testo 2  |
+|  PropertyDialog  |  testo 2  |
+|  GenericWndObj  |  testo 2  |
+|  RadarHeader  |  testo 2  |
+|  FileDialog  |  testo 2  |
+|  BETreeCell  |  testo 2  |
+|  MultiChart  |  testo 2  |
+|  TreeAdv  |  testo 2  |
+|  TreeNodeAdv  |  testo 2  |
+|  MailAddressEdit  |  testo 2  |
+|  WebLinkEdit  |  testo 2  |
+|  AddressEdit  |  testo 2  |
+|  TreeAdv  |  testo 2  |
+|  EasyBuilderToolbar  |  testo 2  |
+|  FloatingToolbar  |  testo 2  |
+|  MSCombo  |  testo 2  |
+|  UploadFileButton  |  testo 2  |
+|  ProgressBar  |  testo 2  |
+|  CaptionBar  |  testo 2  |
+|  RadioGroup  |  testo 2  |
+|  Panel  |  testo 2  |
+|  TabbedToolbar  |  testo 2  |
+|  NamespaceEdit  |  testo 2  |
+|  Constants  |  testo 2  |
+|  Tile  |  testo 2  |
+|  TileGroup  |  testo 2  |
+|  TileManager  |  testo 2  |
+|  TilePanel  |  testo 2  |
+|  LayoutContainer  |  testo 2  |
+|  HeaderStrip  |  testo 2  |
+|  PropertyGrid  |  testo 2  |
+|  PropertyGridItem  |  testo 2  |
+|  TreeBodyEdit  |  testo 2  |
+|  StatusTile  |  testo 2  |
+|  HotFilter  |  testo 2  |
+|  StatusTilePanel  |  testo 2  |
+|  Splitter  |  testo 2  |
+|  DockingPane  |  testo 2  |
+
+[Elenco dei tipi json][WndObjType]
 
 
 ## TAG "controlClass"
