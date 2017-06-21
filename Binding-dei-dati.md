@@ -38,7 +38,7 @@ Per iniziare questo lavoro si possono seguire due strade:
 
 Dobbiamo eliminare ogni singolo AddLink dal codice C++, per cui iniziamo a vedere come tradurre la seguente istruzione:
 
-```Markdown
+```C++
 AddLink
 (
 	IDC_BOXES_CREATION_DATE,
@@ -85,13 +85,13 @@ A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regol
 Il tag "type" pilota il tipo di oggetto grafico che il motore json deve creare. 
 Nel nostro AddLink di esempio il dato è un campo modificabile dall'utente, per cui il tag lo valorizziamo come segue:
 
-```Markdown
+```Json
 "type" : "Edit"
 ```
 
 Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione di un Hot Link), il tag andrebbe valorizzato come segue:
 
-```Markdown
+```Json
 "type" : "Label"
 ```
 
@@ -104,7 +104,7 @@ Il tag "controlClass" deve essere valorizzato per tutti gli oggetti di tipo _CPa
 
 Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo valorizziamo come segue:
 
-```Markdown
+```Json
 "controlClass" : "DateEdit"
 ```
 La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di control nel file: 
@@ -129,17 +129,17 @@ BEGIN_REGISTER_CONTROLS()
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
 	// Qui registriamo tutte le classi che derivano dal tipo Date
 		REGISTER_EDIT_CONTROL
-			(
-				AccDateEdit, 
-				_T("Accounting Date Edit"), 
-				CAccDateEdit, 
-				FALSE
-			)
+		(
+			AccDateEdit, 
+			_T("Accounting Date Edit"), 
+			CAccDateEdit, 
+			FALSE
+		)
 	END_CONTROLS_TYPE()
 END_REGISTER_CONTROLS()
 ```
 
-In "TaskBuilder\Framework\TbGenlib\InterfaceMacros.h" trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
+In `"TaskBuilder\Framework\TbGenlib\InterfaceMacros.h"` trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
 * REGISTER_EDIT_CONTROL
 * REGISTER_STATIC_CONTROL
 * REGISTER_COMBODROPDOWN_CONTROL
