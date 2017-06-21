@@ -113,12 +113,29 @@ La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di contro
 Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica nella sintassi json.
 
 Nel caso in cui aveste definito una nuova classe, occorre effettuare una registrazione di tale classe in modo che possiate richiamarla nel file json.
-Prendiamo come esempio la classe CAccDateEdit definita in "ERP\Accounting\Components\AccountingControls.h" derivazione di CDateEdit. Questa classe è stata da noi registrata nel file "ERP\Accounting\Components\AccountingComponentsinterface.cpp" come segue:
+Prendiamo come esempio la classe ``` _CAccDateEdit_  ``` definita in: 
+
+```
+"ERP\Accounting\Components\AccountingControls.h"
+```
+
+Questa classe deriva la classe CDateEdit di TaskBuilder. 
+Per poter richiamare questa classe in json, dobbiamo registrarla nel file di interface che troviamo nella cartella in cui viene definito questo tipo. Nel nostro caso, la registriamo in:
+```
+Questa classe è stata da noi registrata nel file "ERP\Accounting\Components\AccountingComponentsinterface.cpp"
+``` 
+come segue:
  
 ```Markdown
 BEGIN_REGISTER_CONTROLS() // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) // Qui specifichiamo il tipo di dato associato alla nostra classe
-		REGISTER_EDIT_CONTROL(AccDateEdit, _T("Accounting Date Edit"), CAccDateEdit, FALSE)
+		REGISTER_EDIT_CONTROL
+			(
+				AccDateEdit, 
+				_T("Accounting Date Edit"), 
+				CAccDateEdit, 
+				FALSE
+			)
 	END_CONTROLS_TYPE()
 END_REGISTER_CONTROLS()
 ```
