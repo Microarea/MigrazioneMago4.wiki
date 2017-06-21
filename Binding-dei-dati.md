@@ -83,21 +83,19 @@ A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regol
 ## TAG "type"
 
 Il tag "type" pilota il tipo di oggetto grafico che il motore json deve creare. 
-Nel nostro AddLink di esempio, il tipo json corrispondente è identificato dalla parola chiave "Edit" in quanto il DataObj che vogliamo disegnare è un campo modificabile dall'utente.
+Nel nostro AddLink di esempio il dato è un campo modificabile dall'utente, per cui il tag lo valorizziamo come segue:
 
 ```Markdown
     "type" : "Edit"
-}
 ```
 
 Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione di un Hot Link), il tag andrebbe valorizzato come segue:
 
 ```Markdown
     "type" : "Label"
-}
 ```
 
-Siccome gli oggetti grafici sono numerosi, vi rimandiamo alla seguente pagina per la visualizzazione di tutti i tipi supportati dal motore json:
+Siccome gli oggetti grafici sono numerosi, vi proponiamo di visitare la seguente pagina per la visualizzazione di tutti i tipi supportati dal motore json:
 [Elenco degli oggetti Json](https://github.com/Microarea/MigrazioneMago4/wiki/Elenco-degli-oggetti-Json)
 
 
