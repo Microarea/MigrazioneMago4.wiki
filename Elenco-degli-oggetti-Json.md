@@ -1,4 +1,4 @@
-Qui di seguito sono elencati i tipi di oggetto che possono essere descritti in json:
+Qui di seguito sono elencati i tipi di oggetto che possono essere descritti in json attraverso la valorizzazione del tag "type":
 
 
 | type | 
