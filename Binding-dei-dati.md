@@ -123,7 +123,7 @@ Per poterla usare in json, l'abbiamo registrata nel file di interface che trovat
 ``` 
 La registrazione è stata fatta nel seguente modo:
  
-```Python
+```C++
 BEGIN_REGISTER_CONTROLS() 
 // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
