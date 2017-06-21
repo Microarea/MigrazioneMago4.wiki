@@ -124,8 +124,10 @@ Per poterla usare in json, l'abbiamo registrata nel file di interface che trovat
 La registrazione è stata fatta nel seguente modo:
  
 ```Markdown
-BEGIN_REGISTER_CONTROLS() // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
-	BEGIN_CONTROLS_TYPE(DataType::Date) // Qui specifichiamo il tipo di dato associato alla nostra classe
+BEGIN_REGISTER_CONTROLS() 
+// Qui iniziamo a registrare le classi che derivano da CParsedCtrl
+	BEGIN_CONTROLS_TYPE(DataType::Date) 
+	// Qui specifichiamo il tipo di dato associato alla nostra classe
 		REGISTER_EDIT_CONTROL
 			(
 				AccDateEdit, 
