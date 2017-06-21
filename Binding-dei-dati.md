@@ -95,7 +95,8 @@ Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione d
 ```Markdown
     "type" : "Label"
 }
-``
+```
+
 Siccome gli oggetti grafici sono numerosi, vi rimandiamo alla seguente pagina per la visualizzazione di tutti i tipi supportati dal motore json:
 [Elenco degli oggetti Json](https://github.com/Microarea/MigrazioneMago4/wiki/Elenco-degli-oggetti-Json)
 
