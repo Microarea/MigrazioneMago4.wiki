@@ -127,7 +127,7 @@ La registrazione è stata fatta nel seguente modo:
 BEGIN_REGISTER_CONTROLS() 
 // Qui iniziamo a registrare le classi che derivano da CParsedCtrl
 	BEGIN_CONTROLS_TYPE(DataType::Date) 
-	// Qui specifichiamo il tipo di dato associato alla nostra classe
+	// Qui registriamo tutte le classi che derivano dal tipo Date
 		REGISTER_EDIT_CONTROL
 			(
 				AccDateEdit, 
@@ -139,9 +139,16 @@ BEGIN_REGISTER_CONTROLS()
 END_REGISTER_CONTROLS()
 ```
 
-todo: 
-* come si traduce in json 
-* come si registrano i control che non sono di TB
+In "TaskBuilder\Framework\TbGenlib\InterfaceMacros.h" trovate un elenco delle varie macro da usare per la registrazioni dei tipi:
+* REGISTER_EDIT_CONTROL
+* REGISTER_STATIC_CONTROL
+* REGISTER_COMBODROPDOWN_CONTROL
+* REGISTER_COMBODROPDOWNLIST_CONTROL
+* REGISTER_RADIOBN_CONTROL
+* REGISTER_CHECKBN_CONTROL
+* REGISTER_PUSHBN_CONTROL
+* REGISTER_LISTBOX_CONTROL
+
 
 # Non tutto si può descrivere in json
 
