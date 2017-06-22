@@ -48,7 +48,7 @@ DBTBoxCollections::DBTBoxCollections(CRuntimeClass* pClass, CAbstractFormDoc* pD
 }
 ```
 
-Una volta valorizzato il tag "datasource", tutte le colonne che inserirete nel vostro Body Edit erediteranno il nome del DBT. In questo modo non dovrete replicare il nome del DBT per tutte le colonne che volete visualizzare in griglia, basterà indicare il nome SQL del campo.
+Una volta valorizzato il tag "datasource", tutte le colonne che inserirete nel vostro Body Edit erediteranno il nome del DBT. In questo modo non dovrete replicare il nome del DBT per tutte le colonne che volete visualizzare in griglia, per loro basterà indicare il nome SQL del campo.
 
 Per aggiungere le colonne al Body Edit, dobbiamo definire il tag "items". 
 Questo tag corrisponde ad una lista di oggetti, infatti il suo contenuto deve essere racchiuso tra parentesi quadre []. Il contenuto di questa lista sarà la descrizione di tutti i DataObj che volete visualizzare come colonne di griglia.
