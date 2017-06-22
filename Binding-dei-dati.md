@@ -156,6 +156,19 @@ La definizione della classe DataType la trovate in `"TaskBuilder\Framework\TbGen
 
 Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che trovate alla pagina TODOMonica. 
 
+## TAG "activation"
+
+Il tag "activation" deve essere valorizzato con una condizione di tipo `bool` che definisce quando la risorsa grafica può essere creata. Di default il tag è valorizzato a true.
+In C++ eravamo abituati a nascondere la risorsa quando non era soddisfatta la condizione di visibilità. 
+Ora possiamo arricchire la descrizione json della risorsa aggiungendo il tag "activation" con associata la condizione di visibilità. Nel seguente esempio:
+
+```Json
+"activation" : "ERP.CreditLimit"
+```
+
+la risorsa verrà creata solo quando attivo il modulo "Credit Limit".
+
+Quando la condizione viene definita da una variabile programmativa, basterà registrarla come visto alla pagina per poterla richiamare in json. Vedi il seguente esempio:
 
 # Non tutto si può descrivere in json
 
