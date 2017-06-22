@@ -107,10 +107,12 @@ Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo 
 ```Json
 "controlClass" : "DateEdit"
 ```
-La piattaforma di Task Builder ha registrato i suoi tipi nel file: 
+Trovate tutte le registrazioni delle classi  da usare nel tag "controlClass" nel file: 
 `"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
-Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica in sintassi json.
+Per chi non avesse la visibilità di questo file, consigliamo di visitare la pagina 
+[Registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl)  
+in cui mettiamo a disposizione l'associazione tra le classi derivate da CParsedCtrl e il nome che le identifica nella sintassi json.
 
 Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registrarla in modo che possiate richiamarla nel codice json.
 
