@@ -111,7 +111,9 @@ Trovate tutte le registrazioni delle classi  da usare nel tag "controlClass" nel
 `"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
 Per chi non avesse la visibilità di questo file, consigliamo di visitare la pagina 
+
 [Registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl)  
+
 in cui mettiamo a disposizione l'associazione tra le classi derivate da CParsedCtrl e il nome che le identifica nella sintassi json.
 
 Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registrarla in modo che possiate richiamarla nel codice json.
