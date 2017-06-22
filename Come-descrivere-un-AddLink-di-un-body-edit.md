@@ -36,13 +36,15 @@ Quando si deve agganciare alla risorsa grafica un oggetto di tipo Body Edit, la 
     * Nel nostro esempio il nome del DBT è "DBTBoxCollections":
 ```
 //-----------------------------------------------------------------------------	
-DBTBoxCollections::DBTBoxCollections
-	(
-		CRuntimeClass*		pClass, 
-		CAbstractFormDoc*	pDocument
-	)
+DBTBoxCollections::DBTBoxCollections(CRuntimeClass* pClass, CAbstractFormDoc* pDocument)
 	:
-	DBTSlaveBuffered (pClass, pDocument, `_NS_DBT("DBTBoxCollections")`, ALLOW_EMPTY_BODY, CHECK_DUPLICATE_KEY)
+	DBTSlaveBuffered (
+                            pClass, 
+                            pDocument, 
+                            _NS_DBT("DBTBoxCollections"), 
+                            ALLOW_EMPTY_BODY, 
+                            CHECK_DUPLICATE_KEY
+                         )
 {
 }
 ```
