@@ -152,6 +152,8 @@ Vi forniamo un elenco delle macro che possono servirvi per la registrazione dell
 Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare una derivazione di CParsedEdit. 
 Il parametro in input di questa macro identifica il tipo di dato, nel nostro esempio è di tipo `DataType::Date`.
 
+In `"TaskBuilder\Framework\TbGeneric\DataObj.h"` potrete vedere la definizione della classe DataType.
+
 # Non tutto si può descrivere in json
 
 todo: parlare dei metodi virtuali di documento:
