@@ -33,6 +33,7 @@ Il passaggio al formato json ci permette di sfruttare un linguaggio sintatticame
 Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Json-Editor). Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
+CASE SENSITIVE
 
 # Binding dei dati
 
@@ -153,6 +154,9 @@ Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare
 Il parametro in input di questa macro identifica il tipo di dato, nel nostro esempio è di tipo `DataType::Date`.
 
 In `"TaskBuilder\Framework\TbGeneric\DataObj.h"` potrete vedere la definizione della classe DataType.
+
+LINK TO MONICA 
+
 
 # Non tutto si può descrivere in json
 
