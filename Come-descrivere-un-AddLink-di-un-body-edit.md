@@ -68,32 +68,32 @@ Nel nostro esempio, completeremo la descrizione del Body Edit vista in precedenz
               "datasource": "DBTBoxCollections"
            },
            "items": [
-           {
-                "type": "ColTitle",
-                "controlClass": "StringEdit",
-                "id": "IDC_BOX_COLLECTIONS_COLLECTION",
-                "text": "Collezione",
-                "name": "Collection",
-                "binding": {
-                        "datasource": "Collezione",
-                        "hotLink": "HKLCollections",
-                        "hotLinkNS": "Comics.Comics.Dbl.Collections",
-                        "mustExistData": true,
-                        "enableAddOnFly": false
-                            }
-           },
-           {
-                "type": "ColTitle",
-                "controlClass": "StringStatic",
-                "id": "IDC_BOX_COLLECTIONS_COLLECTION_DESCRI",
-                "text": "Descrizione Collezione",
-                "name": "CollectionDescription",
-                "binding": {
-                        "datasource": "HKLCollections.Collezione"
-                },
-                "chars": 64,
-                "rows": 2
-           }
-         ]
+           	{
+                	"type": "ColTitle",
+                	"controlClass": "StringEdit",
+                	"id": "IDC_BOX_COLLECTIONS_COLLECTION",
+                	"text": "Collezione",
+                	"name": "Collection",
+                	"binding": {
+                        	"datasource": "Collezione",
+                        	"hotLink": "HKLCollections",
+                        	"hotLinkNS": "Comics.Comics.Dbl.Collections",
+                        	"mustExistData": true,
+                        	"enableAddOnFly": false
+                        }
+           	},
+           	{
+                	"type": "ColTitle",
+                	"controlClass": "StringStatic",
+                	"id": "IDC_BOX_COLLECTIONS_COLLECTION_DESCRI",
+                	"text": "Descrizione Collezione",
+                	"name": "CollectionDescription",
+                	"binding": {
+                        	"datasource": "HKLCollections.Collezione"
+                	},
+                	"chars": 64,
+                	"rows": 2
+           	}
+           ]
  }
 ```
