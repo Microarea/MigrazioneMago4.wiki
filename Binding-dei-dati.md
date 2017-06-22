@@ -162,6 +162,7 @@ Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che tr
 La sintassi json è molto ricca ma certe cose rimangono ancora descritte nei file C++.
 
 Sono stati aggiunti nuovi metodi virtuali in cui spostare le istruzioni di codice non gestibili in json per poter eliminare per intero tutte le classi derivate da CTabDialog, CTileDialog e CTileGroup.
+
 I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CBusinessServiceProviderObj, CClientDoc:
 
 * Per chiamare dei metodi specifici sul controllo dopo la sua avvenuta creazione:
@@ -179,7 +180,7 @@ virtual void OnColumnInfoCreated(ColumnInfo* pColInfo);
 virtual void CustomizeBodyEdit(CBodyEdit* pBE);
 ```
 
-I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CClientDoc.
+I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CClientDoc:
 
 * Le istruzioni che prima gestivate nel metodo OnPrepareAuxData di una classe derivata da CTabDialog oppure CTileDialog, le potete spostare nel seguente metodo:
 ```C++
