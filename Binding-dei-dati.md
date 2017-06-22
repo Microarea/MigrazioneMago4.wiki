@@ -83,13 +83,13 @@ A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regol
 ## TAG "type"
 
 Il tag "type" pilota il tipo di oggetto grafico che il motore json deve creare. 
-Nel nostro AddLink di esempio il dato è un campo modificabile dall'utente, per cui il tag lo valorizziamo come segue:
+Nel nostro AddLink di esempio, il dato è un campo modificabile dall'utente, per cui il tag lo valorizziamo come segue usando il tipo "Edit":
 
 ```Json
 "type" : "Edit"
 ```
 
-Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione di un Hot Link), il tag andrebbe valorizzato come segue:
+Nel caso in cui il dato non fosse modificabile dall'utente (es. la descrizione di un Hot Link), il tag andrà valorizzato come segue usando il tipo "Label":
 
 ```Json
 "type" : "Label"
@@ -107,7 +107,7 @@ Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo 
 ```Json
 "controlClass" : "DateEdit"
 ```
-La piattaforma di Task Builder ha registrato tutti i tradizionali tipi di control nel file: 
+La piattaforma di Task Builder ha registrato i suoi tipi nel file: 
 `"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
 Per chi non avesse la visibilità del file, consigliamo di visitare la seguente pagina in cui mettiamo a disposizione l'associazione tra la classe programmativa del CParsedCtrl e il nome che la identifica in sintassi json.
@@ -116,7 +116,7 @@ Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registr
 
 Prendiamo come esempio la classe ```CAccDateEdit``` definita in:
 `"ERP\Accounting\Components\AccountingControls.h"`
-Per poterla usare in json, l'abbiamo registrata nel file di interface che trovate in:
+Per poterla usare in json, abbiamo dovuto registrarla nel file di interface che trovate in:
 `"ERP\Accounting\Components\AccountingComponentsinterface.cpp"` 
 
 La registrazione è stata fatta nel seguente modo:
@@ -137,8 +137,8 @@ BEGIN_REGISTER_CONTROLS()
 END_REGISTER_CONTROLS()
 ```
 
-Come potete notare la registrazione avviene tramite l'uso di diverse macro definite in Task Builder. 
-Vi forniamo un elenco delle macro che possono servirvi per definire il tipo di control da registrare:
+Come potete notare, la registrazione avviene tramite l'uso di diverse macro definite in Task Builder. 
+Vi forniamo un elenco delle macro che possono servirvi per la registrazione delle vostre classi:
 
 * REGISTER_EDIT_CONTROL
 * REGISTER_STATIC_CONTROL
@@ -151,9 +151,6 @@ Vi forniamo un elenco delle macro che possono servirvi per definire il tipo di c
 
 Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare una derivazione di CParsedEdit. 
 Il parametro in input di questa macro identifica il tipo di dato, nel nostro esempio è di tipo `DataType::Date`.
-
-
-
 
 # Non tutto si può descrivere in json
 
