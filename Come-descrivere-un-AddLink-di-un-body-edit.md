@@ -15,18 +15,18 @@ In formato tbjson, si traduce come segue:
 
 ```Json
 {
-      "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
-      "type": "BodyEdit",
-      "name": "BoxCollections",
-      "text": "Body Edit",
-      "controlClass": "BodyEdit",
-      "binding": {
-        "datasource": "DBTBoxCollections"
-      },
-      "x": 0,
-      "y": 0,
-      "width": 500,
-      "height": 116
+           "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
+           "type": "BodyEdit",
+           "text": "Body Edit",
+           "x": 0,
+           "y": 0,
+           "width": 500,
+           "height": 116,
+           "controlClass": "BodyEdit",
+           "name": "BoxCollections",
+           "binding": {
+              "datasource": "DBTBoxCollections"
+           }
 }
 ```
 
@@ -53,35 +53,49 @@ Una volta valorizzato il tag "datasource", tutte le colonne che inserirete nel v
 Per aggiungere le colonne al Body Edit, dobbiamo definire il tag "items". 
 Questo tag corrisponde ad una lista di oggetti, infatti il suo contenuto deve essere racchiuso tra parentesi quadre []. Il contenuto di questa lista sarà la descrizione di tutti i DataObj che volete visualizzare come colonne di griglia.
 
-Nel nostro esempio, completeremo la descrizione tbjson vista in precedenza aggiungendo il tag "items" con la lista delle colonne:
+Nel nostro esempio, completeremo la descrizione del Body Edit vista in precedenza aggiungendo il tag "items" con la lista delle colonne:
 
 ```Json
-"items": [
-        {
-          "type": "ColTitle",
-          "controlClass": "StringEdit",
-          "id": "IDC_BOX_COLLECTIONS_COLLECTION",
-          "text": "Collezione",
-          "name": "Collection",
-          "binding": {
-            "datasource": "Collezione",
-            "hotLink": "HKLCollections",
-            "hotLinkNS": "Comics.Comics.Dbl.Collections",
-            "mustExistData": true,
-            "enableAddOnFly": false
-          }
-        },
-        {
-          "type": "ColTitle",
-          "controlClass": "StringStatic",
-          "id": "IDC_BOX_COLLECTIONS_COLLECTION_DESCRI",
-          "text": "Descrizione Collezione",
-          "name": "CollectionDescription",
-          "binding": {
-            "datasource": "HKLCollections.Collezione"
-          },
-          "chars": 64,
-          "rows": 2
-        }
-]
+{
+           "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
+           "type": "BodyEdit",
+           "text": "Body Edit",
+           "x": 0,
+           "y": 0,
+           "width": 500,
+           "height": 116,
+           "controlClass": "BodyEdit",
+           "name": "BoxCollections",
+           "binding": {
+              "datasource": "DBTBoxCollections"
+           },
+           "items": [
+           {
+                "type": "ColTitle",
+                "controlClass": "StringEdit",
+                "id": "IDC_BOX_COLLECTIONS_COLLECTION",
+                "text": "Collezione",
+                "name": "Collection",
+                "binding": {
+                        "datasource": "Collezione",
+                        "hotLink": "HKLCollections",
+                        "hotLinkNS": "Comics.Comics.Dbl.Collections",
+                        "mustExistData": true,
+                        "enableAddOnFly": false
+                            }
+           },
+           {
+                "type": "ColTitle",
+                "controlClass": "StringStatic",
+                "id": "IDC_BOX_COLLECTIONS_COLLECTION_DESCRI",
+                "text": "Descrizione Collezione",
+                "name": "CollectionDescription",
+                "binding": {
+                        "datasource": "HKLCollections.Collezione"
+                },
+                "chars": 64,
+                "rows": 2
+           }
+           ]
+ }
 ```
