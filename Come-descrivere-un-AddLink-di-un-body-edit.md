@@ -1,6 +1,6 @@
 Vediamo come descrivere in json la seguente istruzione di AddLink di un Body Edit:
 
-```Markdown
+```C++
 AddLink
 (
 	IDC_BOX_COLLECTIONS_BODY_EDIT,
@@ -13,7 +13,7 @@ AddLink
 
 In formato tbjson, si traduce come segue:
 
-```Markdown
+```Json
 {
       "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
       "type": "BodyEdit",
