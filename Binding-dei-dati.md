@@ -161,12 +161,8 @@ Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che tr
 
 La sintassi json è molto ricca ma certe cose rimangono ancora descritte nei file C++.
 
-Sono stati aggiunti dei metodi virtuali nelle classi CAbstractFormDoc, CAbstractFormView, CBusinessServiceProviderObj, CClientDoc in cui spostare le istruzioni di codice non gestibili in json.
-Se state facendo il porting di un documento, potete scegliere di reimplementare questi metodi virtuali nelle classi CAbstractFormDoc o CAbstractFormView. 
-Se state facendo il porting di un client document, allora reimplementerete questi metodi nella classe CClientDoc.
-In caso di BSP, lavorerete nella classe CBusinessServiceProviderObj.
-
-Ecco qui un elenco di questi metodi con la relativa spiegazione di quando vanno reimplementati.
+Sono stati aggiunti nuovi metodi virtuali in cui spostare le istruzioni di codice non gestibili in json per poter eliminare per intero tutte le classi derivate da CTabDialog, CTileDialog e CTileGroup.
+I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CBusinessServiceProviderObj, CClientDoc:
 
 * Per chiamare dei metodi specifici sul controllo dopo la sua avvenuta creazione:
 ```C++
@@ -178,23 +174,24 @@ virtual void OnParsedControlCreated(CParsedCtrl* pCtrl);
 virtual void OnColumnInfoCreated(ColumnInfo* pColInfo);
 ```
 
-* Per l’inserimento di eventuali bottoni o personalizzazioni del body edit gestito nel tbjson
+* Per personalizzare un Body Edit o accedere alle sue toolbar di testa e\o di piede:
 ```C++
 virtual void CustomizeBodyEdit(CBodyEdit* pBE);
 ```
 
 I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CClientDoc.
 
-* Per spostare nel documento il contenuto della OnPrepareAuxData di una tile dialog:
+* Le istruzioni che prima gestivate nel metodo OnPrepareAuxData di una classe derivata da CTabDialog oppure CTileDialog, le potete spostare nel seguente metodo:
 ```C++
 virtual void OnPrepareAuxData(CTileDialog*);
 ```
 
-* Per spostare nel documento la gestione del titolo di una tile collassabile:
+* Per la gestione del titolo di una tile collassabile:
 ```C++
 virtual void OnUpdateTitle(CTileDialog*);
 ```
 
+* Per la gestione dei tooltip relativi ai bottoni inseriti nella toolbar di Body Edit:
 ```C++
 BOOL OnGetToolTipProperties(CBETooltipProperties* pTooltip);
 ```
