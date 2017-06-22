@@ -110,11 +110,7 @@ Nel nostro AddLink di esempio il dato è di tipo _CDateEdit_, per cui il tag lo 
 Trovate tutte le registrazioni delle classi  da usare nel tag "controlClass" nel file: 
 `"TaskBuilder\Framework\TbGenlib\TbGenlibInterface.cpp"`
 
-Per chi non avesse la visibilità di questo file, consigliamo di visitare la pagina 
-
-[Registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl)  
-
-in cui mettiamo a disposizione l'associazione tra le classi derivate da CParsedCtrl e il nome che le identifica nella sintassi json.
+Per chi non avesse la visibilità di questo file, consigliamo di visitare la pagina [registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl) in cui mettiamo a disposizione l'associazione tra le classi derivate da CParsedCtrl e il nome che le identifica nella sintassi json.
 
 Nel caso in cui aveste derivato una vostra classe da CParsedCtrl, dovete registrarla in modo che possiate richiamarla nel codice json.
 
@@ -163,9 +159,47 @@ Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che tr
 
 # Non tutto si può descrivere in json
 
-todo: parlare dei metodi virtuali di documento:
-* OnParsedControlCreated
-* ....
+La sintassi json è molto ricca ma certe cose non possono essere descritte in formato json e devono quindi rimanere nei file C++.
+
+Sono stati aggiunti dei metodi virtuali nelle classi CAbstractFormDoc, CBusinessServiceProviderObj, CClientDoc e
+CAbstractFormView in cui spostare le istruzioni di codice non gestibili in json.
+
+Ecco qui un elenco di questi metodi con la relativa spiegazione di quando vanno reimplementati.
+
+* Per evitare la creazione di un controllo o di una colonna:
+```C++
+virtual BOOL	CanCreateControl(UINT idc) { return TRUE; }
+```
+
+* Per chiamare dei metodi specifici sul controllo dopo la sua avvenuta creazione:
+```C++
+virtual void	OnParsedControlCreated(CParsedCtrl* pCtrl) {}
+```
+
+* Per chiamare dei metodi specifici sulla colonna dopo la sua avvenuta creazione:
+```C++
+virtual void	OnColumnInfoCreated(ColumnInfo* pColInfo) {}
+```
+
+* Per spostare nel documento il contenuto della OnPrepareAuxData di una tile dialog:
+```C++
+virtual void OnPrepareAuxData(CTileDialog*);
+```
+
+* Per spostare nel documento la gestione del titolo di una tile collassabile:
+```C++
+virtual void OnUpdateTitle(CTileDialog*){}
+```
+
+```C++
+BOOL	OnGetToolTipProperties(CBETooltipProperties* pTooltip) { return FALSE; }
+```
+
+* Per l’inserimento di eventuali bottoni o personalizzazioni del body edit gestito nel tbjson
+```C++
+virtual void	CustomizeBodyEdit	(CBodyEdit* pBE);
+```
+
 
 
 
