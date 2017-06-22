@@ -159,27 +159,31 @@ Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che tr
 
 # Non tutto si può descrivere in json
 
-La sintassi json è molto ricca ma certe cose non possono essere descritte in formato json e devono quindi rimanere nei file C++.
+La sintassi json è molto ricca ma certe cose rimangono ancora descritte nei file C++.
 
-Sono stati aggiunti dei metodi virtuali nelle classi CAbstractFormDoc, CBusinessServiceProviderObj, CClientDoc e
-CAbstractFormView in cui spostare le istruzioni di codice non gestibili in json.
+Sono stati aggiunti dei metodi virtuali nelle classi CAbstractFormDoc, CAbstractFormView, CBusinessServiceProviderObj, CClientDoc in cui spostare le istruzioni di codice non gestibili in json.
+Se state facendo il porting di un documento, potete scegliere di reimplementare questi metodi virtuali nelle classi CAbstractFormDoc o CAbstractFormView. 
+Se state facendo il porting di un client document, allora reimplementerete questi metodi nella classe CClientDoc.
+In caso di BSP, lavorerete nella classe CBusinessServiceProviderObj.
 
 Ecco qui un elenco di questi metodi con la relativa spiegazione di quando vanno reimplementati.
 
-* Per evitare la creazione di un controllo o di una colonna:
-```C++
-virtual BOOL	CanCreateControl(UINT idc) { return TRUE; }
-```
-
 * Per chiamare dei metodi specifici sul controllo dopo la sua avvenuta creazione:
 ```C++
-virtual void	OnParsedControlCreated(CParsedCtrl* pCtrl) {}
+virtual void OnParsedControlCreated(CParsedCtrl* pCtrl);
 ```
 
 * Per chiamare dei metodi specifici sulla colonna dopo la sua avvenuta creazione:
 ```C++
-virtual void	OnColumnInfoCreated(ColumnInfo* pColInfo) {}
+virtual void OnColumnInfoCreated(ColumnInfo* pColInfo);
 ```
+
+* Per l’inserimento di eventuali bottoni o personalizzazioni del body edit gestito nel tbjson
+```C++
+virtual void CustomizeBodyEdit(CBodyEdit* pBE);
+```
+
+I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CClientDoc.
 
 * Per spostare nel documento il contenuto della OnPrepareAuxData di una tile dialog:
 ```C++
@@ -188,16 +192,11 @@ virtual void OnPrepareAuxData(CTileDialog*);
 
 * Per spostare nel documento la gestione del titolo di una tile collassabile:
 ```C++
-virtual void OnUpdateTitle(CTileDialog*){}
+virtual void OnUpdateTitle(CTileDialog*);
 ```
 
 ```C++
-BOOL	OnGetToolTipProperties(CBETooltipProperties* pTooltip) { return FALSE; }
-```
-
-* Per l’inserimento di eventuali bottoni o personalizzazioni del body edit gestito nel tbjson
-```C++
-virtual void	CustomizeBodyEdit	(CBodyEdit* pBE);
+BOOL OnGetToolTipProperties(CBETooltipProperties* pTooltip);
 ```
 
 
