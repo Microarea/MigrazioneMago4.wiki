@@ -158,9 +158,12 @@ Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che tr
 
 ## TAG "activation"
 
-Il tag "activation" deve essere valorizzato con una condizione di tipo `bool` che definisce quando la risorsa grafica può essere creata. Di default il tag è valorizzato a true.
+Il tag "activation" deve essere valorizzato con una condizione di tipo `bool` che definisce quando la risorsa grafica può essere creata. 
+
+Di default il tag è valorizzato a true.
+
 In C++ eravamo abituati a nascondere la risorsa quando non era soddisfatta la condizione di visibilità. 
-Ora possiamo arricchire la descrizione json della risorsa aggiungendo il tag "activation" con associata la condizione di visibilità. Nel seguente esempio:
+Ora possiamo arricchire la descrizione json della risorsa definendo il tag "activation" con la condizione di visibilità. Nel seguente esempio:
 
 ```Json
 "activation" : "ERP.CreditLimit"
@@ -168,7 +171,13 @@ Ora possiamo arricchire la descrizione json della risorsa aggiungendo il tag "ac
 
 la risorsa verrà creata solo quando attivo il modulo "Credit Limit".
 
-Quando la condizione viene definita da una variabile programmativa, basterà registrarla come visto alla pagina per poterla richiamare in json. Vedi il seguente esempio:
+Quando la condizione è più complessa e\o viene gestita con l'uso di una variabile programmativa, basta registrare quest'ultima affinché la si possa usare nel json. Vedi le istruzioni fornite alla pagina [binding di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe) per vedere come si effetta la registrazione. 
+
+```Json
+"activation" : "bIsEnabled"
+```
+
+dove bIsEnabled corrisponde ad un membro di classe m_bIsEnabled registrato nel documento corrispondente con la macro DECLARE_VAR_JSON o DECLARE_VAR_JSON_WITH_PREFIX.
 
 # Non tutto si può descrivere in json
 
