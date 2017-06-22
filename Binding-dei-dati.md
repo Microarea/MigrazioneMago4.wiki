@@ -32,8 +32,7 @@ Il passaggio al formato json ci permette di sfruttare un linguaggio sintatticame
 
 Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
-2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Json-Editor). Oppure senza usare l'editor, si può lavorare direttamente sul codice json.
-CASE SENSITIVE
+2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Json-Editor). Oppure senza usare l'editor, si può lavorare direttamente sul codice json. Fate attenzione al fatto che il linguaggio json è case sensitive.
 
 # Binding dei dati
 
@@ -139,7 +138,7 @@ END_REGISTER_CONTROLS()
 ```
 
 Come potete notare, la registrazione avviene tramite l'uso di diverse macro definite in Task Builder. 
-Vi forniamo un elenco delle macro che possono servirvi per la registrazione delle vostre classi:
+In `TaskBuilder\Framework\TbGenlib\InterfaceMacros.h` trovate la dichiarazione delle seguenti macro che possono servirvi per la registrazione delle vostre classi:
 
 * REGISTER_EDIT_CONTROL
 * REGISTER_STATIC_CONTROL
@@ -150,12 +149,12 @@ Vi forniamo un elenco delle macro che possono servirvi per la registrazione dell
 * REGISTER_PUSHBN_CONTROL
 * REGISTER_LISTBOX_CONTROL
 
-Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare una derivazione di CParsedEdit. 
+Nel nostro esempio abbiamo usato la macro `REGISTER_EDIT_CONTROL` per registrare una classe derivata da CParsedEdit. 
 Il parametro in input di questa macro identifica il tipo di dato, nel nostro esempio è di tipo `DataType::Date`.
 
-In `"TaskBuilder\Framework\TbGeneric\DataObj.h"` potrete vedere la definizione della classe DataType.
+La definizione della classe DataType la trovate in `"TaskBuilder\Framework\TbGeneric\DataObj.h"`.
 
-LINK TO MONICA 
+Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che trovate alla pagina TODOMonica. 
 
 
 # Non tutto si può descrivere in json
