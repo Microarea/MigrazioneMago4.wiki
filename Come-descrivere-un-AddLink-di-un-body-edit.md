@@ -23,7 +23,6 @@ In formato tbjson, si traduce come segue:
       "binding": {
         "datasource": "DBTBoxCollections"
       },
-      "items": [],
       "x": 0,
       "y": 0,
       "width": 500,
@@ -47,4 +46,42 @@ DBTBoxCollections::DBTBoxCollections(CRuntimeClass* pClass, CAbstractFormDoc* pD
                          )
 {
 }
+```
+
+Una volta valorizzato il tag "datasource", tutte le colonne che inserirete nel vostro Body Edit erediteranno il nome del DBT. In questo modo non dovrete replicare il nome del DBT per tutte le colonne che volete visualizzare in griglia, basterà indicare il nome SQL del campo.
+
+Per aggiungere le colonne al Body Edit, dobbiamo definire il tag "items". 
+Questo tag corrisponde ad una lista di oggetti, infatti il suo contenuto deve essere racchiuso tra parentesi quadre []. Il contenuto di questa lista sarà la descrizione di tutti i DataObj che volete visualizzare come colonne di griglia.
+
+Nel nostro esempio, completeremo la descrizione tbjson vista in precedenza aggiungendo il tag "items" con la lista delle colonne:
+
+```Json
+"items": [
+        {
+          "type": "ColTitle",
+          "controlClass": "StringEdit",
+          "id": "IDC_BOX_COLLECTIONS_COLLECTION",
+          "text": "Collezione",
+          "name": "Collection",
+          "binding": {
+            "datasource": "Collezione",
+            "hotLink": "HKLCollections",
+            "hotLinkNS": "Comics.Comics.Dbl.Collections",
+            "mustExistData": true,
+            "enableAddOnFly": false
+          }
+        },
+        {
+          "type": "ColTitle",
+          "controlClass": "StringStatic",
+          "id": "IDC_BOX_COLLECTIONS_COLLECTION_DESCRI",
+          "text": "Descrizione Collezione",
+          "name": "CollectionDescription",
+          "binding": {
+            "datasource": "HKLCollections.Collezione"
+          },
+          "chars": 64,
+          "rows": 2
+        }
+]
 ```
