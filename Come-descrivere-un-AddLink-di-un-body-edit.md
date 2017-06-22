@@ -17,13 +17,12 @@ In formato tbjson, si traduce come segue:
 {
            "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
            "type": "BodyEdit",
-           "text": "Body Edit",
+           "name": "BoxCollections",
            "x": 0,
            "y": 0,
            "width": 500,
            "height": 116,
            "controlClass": "BodyEdit",
-           "name": "BoxCollections",
            "binding": {
               "datasource": "DBTBoxCollections"
            }
@@ -59,13 +58,12 @@ Nel nostro esempio, completeremo la descrizione del Body Edit vista in precedenz
 {
            "id": "IDC_BOX_COLLECTIONS_BODY_EDIT",
            "type": "BodyEdit",
-           "text": "Body Edit",
+           "name": "BoxCollections",
            "x": 0,
            "y": 0,
            "width": 500,
            "height": 116,
            "controlClass": "BodyEdit",
-           "name": "BoxCollections",
            "binding": {
               "datasource": "DBTBoxCollections"
            },
@@ -96,6 +94,6 @@ Nel nostro esempio, completeremo la descrizione del Body Edit vista in precedenz
                 "chars": 64,
                 "rows": 2
            }
-           ]
+         ]
  }
 ```
