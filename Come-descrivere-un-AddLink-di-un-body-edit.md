@@ -31,4 +31,18 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-         
+Quando si deve agganciare alla risorsa grafica un oggetto di tipo Body Edit, la proprietà "datasource" va valorizzata con la stringa: "NomeDBT" dove: 
+* NomeDTB corrisponde al nome assegnato nel costruttore della propria classe che deriva da DBTSlaveBuffered
+    * Nel nostro esempio il nome del DBT è "DBTBoxCollections":
+```
+//-----------------------------------------------------------------------------	
+DBTBoxCollections::DBTBoxCollections
+	(
+		CRuntimeClass*		pClass, 
+		CAbstractFormDoc*	pDocument
+	)
+	:
+	DBTSlaveBuffered (pClass, pDocument, `_NS_DBT("DBTBoxCollections")`, ALLOW_EMPTY_BODY, CHECK_DUPLICATE_KEY)
+{
+}
+```
