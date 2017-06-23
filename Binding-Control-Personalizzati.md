@@ -77,7 +77,9 @@ Il secondo passo  e' creare una Tile nella quale inserire il control:
 
 # Azioni sul Documento
 
+
 Ultimo passaggio re-implementare nel documento il metodo OnParsedControlCreated : 
+
 
 ```
 
