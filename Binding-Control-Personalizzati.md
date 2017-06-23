@@ -19,10 +19,10 @@ class TB_EXPORT CGanttCtrl : public CManagedParsedCtrl, public CGanttWrapper
  public:
        CGanttCtrl ();
 public:
-       virtual       BOOL OnCreateManaged       (DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID);
-       virtual BOOL OnEnableCtrlManaged  (BOOL bEnable = TRUE);
-       virtual HWND GetManagedHandle           ();
-       virtual void OnAfterAttachControl ();
+       virtual BOOL OnCreateManaged     (DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID);
+       virtual BOOL OnEnableCtrlManaged (BOOL bEnable = TRUE);
+       virtual HWND GetManagedHandle    ();
+       virtual void OnAfterAttachControl();
 protected:      
        //{{AFX_MSG(CParsedBitmap)
        afx_msg LRESULT OnGetControlDescription(WPARAM wParam, LPARAM lParam);
