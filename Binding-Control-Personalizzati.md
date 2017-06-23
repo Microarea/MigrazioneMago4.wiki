@@ -19,7 +19,8 @@ class TB_EXPORT CGanttCtrl : public CManagedParsedCtrl, public CGanttWrapper
  public:
        CGanttCtrl ();
 public:
-       virtual BOOL OnCreateManaged     (DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID);
+       virtual BOOL OnCreateManaged     (DWORD dwStyle, const RECT& rect, 
+                                         CWnd* pParentWnd, UINT nID);
        virtual BOOL OnEnableCtrlManaged (BOOL bEnable = TRUE);
        virtual HWND GetManagedHandle    ();
        virtual void OnAfterAttachControl();
