@@ -99,5 +99,6 @@ void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 ```
 
 
+[[screenshots/ExternalControl.png]]
 
 
