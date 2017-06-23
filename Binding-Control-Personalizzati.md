@@ -97,6 +97,7 @@ void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 }
 
 ```
+Ecco infine come apparira' la Tile:
 
 
 [[screenshots/ExternalControl.png]]
