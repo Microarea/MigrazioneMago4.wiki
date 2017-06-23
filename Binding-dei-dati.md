@@ -154,7 +154,7 @@ Il parametro in input di questa macro identifica il tipo di dato, nel nostro ese
 
 La definizione della classe DataType la trovate in `"TaskBuilder\Framework\TbGeneric\DataObj.h"`.
 
-Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che trovate alla pagina : [Binding di Control Esterni](https://github.com/Microarea/MigrazioneMago4/wiki/BindingControlEsterni). 
+Se invece usate dei control esterni, vi invitiamo a seguire le istruzioni che trovate alla pagina :[Binding di Control Esterni](https://github.com/Microarea/MigrazioneMago4/wiki/BindingControlEsterni). 
 
 ## TAG "activation"
 
