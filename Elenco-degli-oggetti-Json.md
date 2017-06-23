@@ -1,82 +1,60 @@
 Qui di seguito sono elencati i tipi di oggetto che possono essere descritti in json attraverso la valorizzazione del tag "type":
 
-
-| type | 
-|    :--    |    
-|  View   | 
-|  Label  | 
-|  Image  | 
-|  Group  | 
-|  Radio  | 
-|  Check  | 
-|  Combo  | 
-|  Edit  |  
-|  CheckList  |  
-|  MailAddressEdit  |  
-|  RadioGroup  |  
-|  NamespaceEdit  |  
-|  WebLinkEdit  |  
-|  AddressEdit  |  
-|  MultiChart  |  
-|  BodyEdit  |  
-|  ColTitle  |  
-|  TileManager  |  
-|  TileGroup  |  
-|  Tile  |  
-|  TilePanel  |  
-|  LayoutContainer  |  
-|  HeaderStrip  |  
-|  PropertyGrid  |  
-|  PropertyGridItem  |  
-|  StatusTile  |  
-|  HotFilter  |  
-|  StatusTilePanel  |  
-|  Splitter  |  
-|  DockingPane  |  
-|  Panel  |  
-|  Constants  |  
-|  Frame  |  
-|  RadarFrame  |  
-|  Radar  |  
-|  RadarHeader  |  
-|  TabbedToolbar  |  
-|  Toolbar  |  
-|  ToolbarButton  |  
-|  Menu  |  
-|  MenuItem  |  
-|  AuxRadarToolbar  |  
-|  EasyBuilderToolbar  |  
-|  TreeBodyEdit  |  
-|  Tree  |  
-|  TreeNode  |  
-|  TreeAdv  |  
-|  TreeNodeAdv  |  
-|  BETreeCell  |  
-|  Spin  |  
-|  ProgressBar  |  
-|  CaptionBar  |  
-|  StatusBar  |  
-|  Button  |  
-|  PdfButton  |  
-|  BeButton  |  
-|  BeButtonRight  |  
-|  SaveFileButton  |  
-|  UploadFileButton  |  
-|  Tabber  |  
-|  Tab  |  
-|  HotLink  |  
-|  Table  |  
-|  Cell  |  
-|  List  |  
-|  ListCtrl  |  
-|  ListCtrlItem  |  
-|  ListCtrlDetails  |  
-|  PrintDialog  |  
-|  Dialog  |  
-|  FileDialog  |  
-|  PropertyDialog  |  
-|  SbPane  |  
-|  MainMenu  |  
-|  GenericWndObj  |  
-|  FloatingToolbar  |  
-|  MSCombo  |  
+| type | descrizione |
+|    :--    |     :--  | 
+| Undefined  | Tipo indefinito | 
+| View  | Classi derivate da CAbstractFormView | 
+| Label  | LTEXT | 
+| Button  | PUSHBUTTON | 
+| Image  | ??? | 
+| Group  | | 
+| Radio  | | 
+| Check  | | 
+| Combo  | | 
+| Edit | | 
+| Toolbar | | 
+| ToolbarButton | | 
+| Tabber | | 
+| Tab | | 
+| BodyEdit | | 
+| ColTitle | | 
+| List | | 
+| CheckList | | 
+| Tree | | 
+| TreeNode | | 
+| Menu | | 
+| MenuItem | | 
+| ListCtrl | | 
+| ListCtrlItem | | 
+| ListCtrlDetails | | 
+| Spin | | 
+| StatusBar | | 
+| SbPane | | 
+| Frame | | 
+| Dialog | | 
+| PropertyDialog | | 
+| GenericWndObj | | 
+| TreeAdv | | 
+| ProgressBar | | 
+| CaptionBar | | 
+| RadioGroup | | 
+| Panel | | 
+| TabbedToolbar | | 
+| Constants | | 
+| Tile | | 
+| TileGroup | | 
+| TilePart | | 
+| TilePartStatic | | 
+| TilePartContent | | 
+| TileManager | | 
+| TilePanel | | 
+| LayoutContainer | | 
+| HeaderStrip | | 
+| PropertyGrid | | 
+| PropertyGridItem | | 
+| TreeBodyEdit | | 
+| StatusTile | | 
+| HotFilter | | 
+| StatusTilePanel | | 
+| Splitter | | 
+| DockingPane | | 
