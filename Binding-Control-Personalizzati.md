@@ -44,5 +44,39 @@ END_REGISTER_CONTROLS()
 
 ```
 
+Il secondo passo  e' creare una Tile nella quale inserire il control:
+```
+{
+  "id": "IDD_GANTT_GANTT",
+  "type": "Tile",
+  "exStyle": 262144,
+  "x": 0,
+  "y": 0,
+  "width": 451,
+  "height": 99,
+  "name": "MOGantt",
+  "text": "Work Gantt",
+  "size": "AutoFill",
+  "tileStyle": "Normal",
+  "collapsible": true,
+  "collapsed": true,
+  "items": [
+    {
+      "id": "IDC_GANTT_GANTT",
+      "type": "Button",
+      "controlClass": "MOGanttCtrl",
+      "x": 1,
+      "y": 1,
+      "width": 450,
+      "height": 97,
+      "ownerDraw": true
+    }
+  ]
+}
+```
+
+
+
+
 
 
