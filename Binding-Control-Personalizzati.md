@@ -86,6 +86,7 @@ Ultimo passaggio re-implementare nel documento il metodo OnParsedControlCreated 
 void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 {
 	UINT nIDC = (UINT)pCtrl->GetCtrlID();
+
 	if (nIDC == IDC_GANTT_GANTT)
 	{
 		m_pNewGantt = dynamic_cast<CGanttCtrl*>(pCtrl);
