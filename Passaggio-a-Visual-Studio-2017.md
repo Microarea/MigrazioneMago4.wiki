@@ -1,5 +1,5 @@
-## Impostazione delle cartelle di lavoro per Visual Studio 2015 
-Prima di migrare le solution dei sorgenti, dobbiamo preparare Visual Studio 2015 a lavorare con i giusti percorsi di compilazione. Chiudiamo tutte le istanze di Visual Studio 2015 e creiamo un file con estensione `.props` per ogni applicazione ([https://msdn.microsoft.com/it-it/library/669zx6zc.aspx](https://msdn.microsoft.com/it-it/library/669zx6zc.aspx)).  
+## Impostazione delle cartelle di lavoro per Visual Studio 2017
+Prima di migrare le solution dei sorgenti, dobbiamo preparare Visual Studio 2017 a lavorare con i giusti percorsi di compilazione. Chiudiamo tutte le istanze di Visual Studio 2017 e creiamo un file con estensione `.props` per ogni applicazione ([https://msdn.microsoft.com/it-it/library/669zx6zc.aspx](https://msdn.microsoft.com/it-it/library/669zx6zc.aspx)).  
 Per comodità possiamo utilizzare il file di proprietà di ERP come modello, quindi copiamo il file
 ````
 C:\dev4\Standard\Applications\ERP\ERP.props 
@@ -13,8 +13,8 @@ Con un editor di testo o xml, apriamo il file e nella sezione `<PropertyGroup>` 
 <MyApp>$(TBApps)\MyApp</MyApp>
 ````
 Salviamo e chiudiamo.
-## Migrazione delle Solution da VS 2010 a VS 2015 
-Le solution realizzate con Visual Studio 2010 non possono essere aperte con Visual Studio 2015: devono essere migrate. Aprendo una vecchia solution da Visual Studio 2015, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
+## Migrazione delle Solution da VS 2010 a VS 2017
+Le solution realizzate con Visual Studio 2010 non possono essere aperte con Visual Studio 2017: devono essere migrate. Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
 Apriamo la nostra solution ed eseguiamo l’operazione; vi consigliamo di mantenere l’opzione che esegue anche il backup dei file modificati.  
 Al termine controlliamo eventuali errori e avvertimenti forniti dalla finestra di riepilogo finale: i progetti devono essere tutti convertiti senza errori.
 
@@ -51,7 +51,7 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 
 >:information_source: **Nota per chi migra delle solutions precedenti alle versioni 3.x**: si deve verificare che la proprietà “Output Directory” (Configuration Properties | General) abbia il valore `$(TBAppsBin)\debug\` per la configurazione di debug e `$(TBAppsBin)\release\` per la configurazione di release.
 
->:information_source: **Nota per i progetti di installazione**: Visual Studio non supporta più i progetti di setup del Visual Studio 2010. Per questi progetti è necessario fare riferimento alla documentazione Microsoft su Microsoft Visual Studio 2015 Installer Projects [https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9](https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9).
+>:information_source: **Nota per i progetti di installazione**: Visual Studio non supporta più i progetti di setup del Visual Studio 2010. Per questi progetti è necessario fare riferimento alla documentazione Microsoft su Microsoft Visual Studio 2017 Installer Projects [https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9](https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9).
 
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
@@ -61,15 +61,15 @@ Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori d
 Se il codice non compila a causa di elementi inclusi da `ERP`, si può controllare se fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]].
 >:information_source: **Nota**: siccome è frequente che file inclusi non siano in realtà necessari, si può preventivamente verificare se eliminando la `#include` del file mancante la compilazione va a buon fine.
 
-### Sintassi deprecata nel Visual Studio 2015 	
-Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2015.	
+### Sintassi deprecata nel Visual Studio 2017	
+Alcuni errori potrebbero essere collegati alla deprecazione della sintassi tra il Visual Studio 2010 e il Visual Studio 2017.	
 Ad es. 
 ```
 CClasse c = CClasse ();
 ```
 *Soluzione*  
 
-Fare riferimento a: [Porting Visual Studio 2015 C++ Issues in Microsoft Documentation](https://msdn.microsoft.com/en-us/library/dn986839.aspx)
+Fare riferimento a: [Porting Visual Studio 2017 C++ Issues in Microsoft Documentation](https://msdn.microsoft.com/en-us/library/dn986839.aspx)
 
 ### errore C2504: 'CBCGPxxxxx': base class undefined
 I controlli BCGSoft sono le classi di base del TaskBuilder Studio. Devono essere inclusi in automatico dal file `stdafx.h` di TaskBuilder.  
