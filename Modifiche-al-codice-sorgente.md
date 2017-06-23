@@ -75,7 +75,7 @@ La classe `CTileManager` è usata in sostituzione, ed è di fatto derivata dall�
 
 Non ci sono interventi necessari se non si specificava il parametro `strTabMngRTName`, ossia ci si collegava al primo (spesso l'unico) Tab Manager della form.
 
-In caso contrario l'aggiunta si può effettuare solo indicando in un apposito file JSON di configurazione l'identificativo stringa del TileManager che si personalizza; questo argomento viene trattato nella sezione dedicata al [[Passaggio a .tbjson]].
+In caso contrario l'aggiunta si può effettuare solo indicando in un apposito file JSON di configurazione l'identificativo stringa del TileManager che si personalizza; questo argomento viene trattato nella sezione dedicata al passaggio al codice json.
 
 Tramite il parametro `nsSelectorImage` si può indicare il namespace dell’immagine da usare nella bottoniera verticale del tile manager, in questo modo:
 ````C++

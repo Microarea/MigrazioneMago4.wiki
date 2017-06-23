@@ -1,32 +1,29 @@
 ## Prima di iniziare
 
 In questa pagina presentiamo il passaggio dai file in formato rc al formato json. 
-Il nostro obiettivo è quello di abbandonare completamente l'uso del formato rc e quindi di rimuovere tutti i file con estensione hrc e rc in favore dei corrispondenti formati hjson e tbjson.
+Il nostro obiettivo è quello di rimuovere tutti i file con estensione hrc e rc in favore dei corrispondenti formati hjson e tbjson.
 
 ## Generazione dei file json
 
 Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE](https://github.com/Microarea/RC2Json-CE) che mette a vostra disposizione: 
-* la possibilità di scaricare i sorgenti del tool RC2Json per poter generare i file json a partire dai vostri rc. Avrete la possibilità di modificare il codice sorgente per poter adattare questo strumento alle vostre esigenze.
+* la possibilità di utilizzare un apposito strumento, da noi chiamato RC2Json, che in questa fase vi tornerà utile per la generazione dei file hjson e tbjson. Per chi fosse interessato a personalizzare questo strumento per adattarlo al meglio alle proprie esigenze, viene data la possibilità di scaricare il codice sorgente.
 * le linee guida sull'utilizzo dello strumento RC2Json 
-* una sezione wiki dedicata alla migrazione ai file con formato hjson e tbjson
-
+* una sezione wiki dedicata al passaggio al nuovo formato json
 
 ## Rimozione dei file hrc e rc
 
-Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. 
-Possiamo procedere alla modifica di tutte le inclusioni di file hrc con i loro corrispondenti hjson: sfruttiamo l'azione di *Replace All* per sostituire tutte le occorrenze di .hrc con .hjson. 
-
-L'obiettivo finale sarà quello di sostituire tutte le inclusioni ai file in formato hrc con i loro corrispondenti in hjson:
+Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. I nomi dei file generati sono gli stessi dei vostri file hrc/rc. 
+Procedete ora alla sostituzione delle varie inclusioni dei file con formato ".hrc" con i loro corrispondenti ".hjson".
 
 ```Markdown
 // #include "UICollectionItems.hrc"
 #include "UICollectionItems.hjson"
 ```
+Potete sfruttare l'azione di *Replace All* per sostituire tutte le occorrenze di ".hrc" con ".hjson" in tutti i file con estensione ".h" e ".cpp". 
 
-Possiamo infine commentare dai file .rc di progetto tutte le inclusioni ai file di risorse .rc
-
-Per esempio, modifichiamo il file 
-Comics\Documents\ComicsDocuments.rc e commentiamo tutte le sue inclusioni agli altri rc:
+Entrate in modifica dei vostri file .rc di progetto e commentate tutte le inclusioni agli altri file ".rc".
+Supponete di avere il file di progetto
+"Comics\Documents\ComicsDocuments.rc", commentate tutte le inclusioni agli altri rc come segue:
 
 ```
 ////////////////////////////////////////////////////////////////////////////////
@@ -41,7 +38,8 @@ Comics\Documents\ComicsDocuments.rc e commentiamo tutte le sue inclusioni agli a
 //#include "UICollectionItems.rc"
 ```
 
-## Il risultato
-Al termine di questa pagina il nostro verticale si presenta come prima con la differenza che al posto dei file rc, vengono ora usati i file json.
+Infine compilate ed eseguite il programma.
 
+## Il risultato
+Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file "rc" ma dai file json generati con lo strumento RC2Json. 
 
