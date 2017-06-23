@@ -19,10 +19,11 @@ class TB_EXPORT CGanttCtrl : public CManagedParsedCtrl, public CGanttWrapper
  public:
        CGanttCtrl ();
 public:
-       virtual       BOOL OnCreateManaged       (DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, UINT nID);
-       virtual BOOL OnEnableCtrlManaged  (BOOL bEnable = TRUE);
-       virtual HWND GetManagedHandle           ();
-       virtual void OnAfterAttachControl ();
+       virtual BOOL OnCreateManaged     (DWORD dwStyle, const RECT& rect, 
+                                         CWnd* pParentWnd, UINT nID);
+       virtual BOOL OnEnableCtrlManaged (BOOL bEnable = TRUE);
+       virtual HWND GetManagedHandle    ();
+       virtual void OnAfterAttachControl();
 protected:      
        //{{AFX_MSG(CParsedBitmap)
        afx_msg LRESULT OnGetControlDescription(WPARAM wParam, LPARAM lParam);
@@ -86,6 +87,7 @@ Ultimo passaggio re-implementare nel documento il metodo OnParsedControlCreated 
 void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 {
 	UINT nIDC = (UINT)pCtrl->GetCtrlID();
+
 	if (nIDC == IDC_GANTT_GANTT)
 	{
 		m_pNewGantt = dynamic_cast<CGanttCtrl*>(pCtrl);
@@ -95,7 +97,9 @@ void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 }
 
 ```
+Ecco infine come apparira' la Tile:
 
 
+[[screenshots/ExternalControl.png]]
 
 
