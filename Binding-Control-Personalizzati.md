@@ -80,6 +80,7 @@ Il secondo passo  e' creare una Tile nella quale inserire il control:
 Ultimo passaggio re-implementare nel documento il metodo OnParsedControlCreated : 
 
 ```
+
 void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 {
 	UINT nIDC = (UINT)pCtrl->GetCtrlID();
@@ -90,6 +91,7 @@ void BDGantt::OnParsedControlCreated(CParsedCtrl* pCtrl)
 		m_pNewGantt->AttachDocument(this);
 	}
 }
+
 ```
 
 
