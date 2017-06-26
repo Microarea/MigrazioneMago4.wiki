@@ -5,7 +5,6 @@ A questo punto del porting i file json generati non contengono nessun rifermento
 
 [[screenshots/EasyStudioJSonPrCtrl.png]]
 
-
 questa azione equivale all'aggiunta dell'attributo  "controlClass"
 
 [[screenshots/ClassType.png]]
