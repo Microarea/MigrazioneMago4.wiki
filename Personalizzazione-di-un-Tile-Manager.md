@@ -57,7 +57,7 @@ Descrivete in json la vostra Tab Dialog. Questo equivale a:
 * Create un nuovo file di formato tbjson in cui andremo a tradurre l'istruzione di _AddTabDialog_ appena commentata.
 Il nuovo file json lo inserite nella cartella in cui sono già presenti i json relativi alla Tab Dialog _CCollectionItemsTabDlg_.
 
-Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEMS.tbjson.
+Vediamo cosa deve contenere questo file che chiamiamo IDD_COLLECTION_ITEMS.tbjson.
 
 Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
 Nel nostro caso vogliamo personalizzare il tabber presente nell'anagrafica degli Articoli. 
@@ -83,11 +83,10 @@ Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi 
   "items": [
     {
       "type": "TileGroup", // tipo risorsa
-      "id": "IDD_TG_COLLECTION_ITEMS", // id della nuova risorsa json
-      "name": "Collections", // titolo del tile group
-      "hint": "Collections", // tooltip del tile group
-      "icon": "Image.Comics.Comics.Images.25x25.Collections.png", // immagine di riferimento
-      "layoutType": 4 /*VBOX*/, // modalità con cui verranno disposte le tile al suo interno
+      "id": "IDD_TG_COLLECTION_ITEMS", 
+      "hint": "Collections", 
+      "icon": "Image.Comics.Comics.Images.25x25.Collections.png",
+      "layoutType": 4 /*VBOX*/, 
       "width": 300,
       "height": 300
     }
@@ -118,3 +117,17 @@ Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto ne
     ]
 }
 ```
+
+* Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
+
+
+```xml
+<ClientForms>
+    <ClientForm name="D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS" server="IDD_ITEMS"/>
+</ClientForms>
+```
+
+Con questa registrazione, si definisce il collegamento tra:
+* il nuovo file tbjson creato contenente la descrizione della nostra personalizzazione
+* il file tbjson più esterno contenente la descrizione del layout del server document
+
