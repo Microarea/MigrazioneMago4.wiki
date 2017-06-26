@@ -197,7 +197,7 @@ I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFor
 virtual void OnParsedControlCreated(CParsedCtrl* pCtrl);
 ```
 
-Se nel codice C++ dopo l'istruzione di AddLink, abbiamo bisogno di eseguire delle specifiche operazioni sul Control, come si può vedere nel seguente esempio:
+Se nel codice C++ dopo l'istruzione di AddLink, abbiamo bisogno di eseguire delle specifiche operazioni sul control, come si può vedere nel seguente esempio:
 
 ```C++
 CFedStateRegEdit* pFSREdit = (CFedStateRegEdit*) AddLink 
@@ -217,8 +217,8 @@ void DCompany::OnParsedControlCreated(CParsedCtrl* pCtrl)
 {
        if (nIDC == IDC_COMPANY_FEDSTATEREG)
        {
-       	CFedStateRegEdit* pFSREdit = (CFedStateRegEdit*)pCtrl;
-       	pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
+              CFedStateRegEdit* pFSREdit = (CFedStateRegEdit*)pCtrl;
+              pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
        }
 }
 ```
