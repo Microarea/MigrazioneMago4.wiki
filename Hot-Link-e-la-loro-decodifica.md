@@ -155,16 +155,19 @@ Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescr
 ```
 TCustSupp* GetRecord () const;
 ```
-Aggiungiamo alla classe _TCustSupp_ un nuovo membro di classe locale. 
 
-Il campo "m_CustDescription" veniva valorizzato dal metodo "GetCompNameComplete(BOOL bWithTaxCode)" della classe _HKLCustSupp_. Tale metodo, a seconda del parametro passato in input, restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe _TCustSupp_ due nuovi campi locali:
+Il campo "m_CustDescription" veniva valorizzato dal metodo della classe _HKLCustSupp_:
+```
+GetCompNameComplete(BOOL bWithTaxCode)
+```
+Questo metodo, a seconda del parametro passato in input, restituisce la descrizione comprensiva di partita IVA o meno, per questo motivo aggiungeremo al SqlRecord _TCustSupp_ due nuovi campi:
 
 ```
 DataStr l_CompNameComplete; 
 DataStr l_CompNameCompleteWithTaxNumber;
 ```
 
-Li aggiungiamo nel metodo di _BindRecord_:
+Li gestiamo nel metodo di _BindRecord_:
 
 ```
 LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,LEN_DESCRI_MULTILINE); 
