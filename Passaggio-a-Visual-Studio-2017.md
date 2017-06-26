@@ -16,6 +16,9 @@ Salviamo e chiudiamo.
 ## Migrazione delle Solution da VS 2010 a VS 2017
 Le solution realizzate con Visual Studio 2010 non possono essere aperte con Visual Studio 2017: devono essere migrate. Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
 Apriamo la nostra solution ed eseguiamo l’operazione; vi consigliamo di mantenere l’opzione che esegue anche il backup dei file modificati.  
+
+[[screenshots/LoadingSolutionVS10.png]]
+
 Al termine controlliamo eventuali errori e avvertimenti forniti dalla finestra di riepilogo finale: i progetti devono essere tutti convertiti senza errori.
 
 > :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
@@ -39,6 +42,7 @@ Nel nuovo ambiente tutti i progetti devono essere modificati in alcune propriet�
 
 Configuration Properties | Setting Name | Value | Notes
 -------------------------|--------------|-------|------
+General              | Platform Toolset| Visual Studio 2015 (v140)
 C++, Language        | Treat WChar_t as Built In Type | Yes (/Zc:wchar_t)	
 C++, Command Line    | Additional Option Box | /Zm180	
 C++, Code Generation | Enable String Pooling | Yes (/GF) | Solo per i progetti mixed mode
