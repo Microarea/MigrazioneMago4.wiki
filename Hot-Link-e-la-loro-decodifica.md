@@ -97,6 +97,8 @@ GetHotLink<HKLPaymentTerms>(L"HKLPaymentTerms")
 
 Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
 
+Vi informiamo che non sarà più necessario chiamare il metodo di FindRecord per gli Hot Link. 
+La piattaforma si occuperà di aggiornare il record ogni volta che cambia il DataObj associato all'Hot Link.
 
 ## Decodifica dell'Hot Link
 
