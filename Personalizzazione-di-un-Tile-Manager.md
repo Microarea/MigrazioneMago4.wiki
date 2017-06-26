@@ -25,7 +25,7 @@ void CDCollectionItems::Customize()
 Fate attenzione che, a causa del porting a Mago4, non sono più garantite le corrispondenze dei namespace tra le risorse Mago.net e Mago4. 
 Di conseguenza potreste non visualizzare alcune vostre personalizzazioni solo perché il namespace del tabber è cambiato, come nell'esempio appena fornito. 
 
-Per visualizzare velocemente la vostra Tab Dialog prima di iniziare il porting, potreste semplicemente commentare il terzo parametro dell'istruzione AddTabDialog. 
+Per visualizzare velocemente la vostra Tab Dialog prima di iniziare il porting, potreste semplicemente commentare o rimuovere il terzo parametro dell'istruzione AddTabDialog che diventa:
 
 
 ```C++
@@ -48,7 +48,8 @@ In questo modo la Tab Dialog verrà visualizzata nel primo tabber che trova nel 
 Partendo dall'esempio illustrato nel paragrafo precedente, iniziamo a convertire il codice C++ in json.
 
 Descrivete in json la vostra Tab Dialog. Questo equivale a:
-* tradurre le istruzioni di AddLink del codice C++ in codice json come spiegato alla pagina (Binding dei dati)[https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati]
+* tradurre le istruzioni di AddLink del codice C++ in codice json come spiegato alla pagina 
+[Binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati)
 * promuovere la vostra Tab Dialog in una risorsa json di tipo "tile"
 
 * Una volta descritta in json la risorsa, rimuovete o commentate il codice C++ relativo all'inserimento della Tab Dialog _CCollectionItemsTabDlg_.
@@ -56,18 +57,18 @@ Descrivete in json la vostra Tab Dialog. Questo equivale a:
 * Create un nuovo file di formato tbjson in cui andremo a tradurre l'istruzione di _AddTabDialog_ appena commentata.
 Il nuovo file json lo inserite nella cartella in cui sono già presenti i json relativi alla Tab Dialog _CCollectionItemsTabDlg_.
 
-Vediamo cosa deve contenere questo file:
+Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEMS.tbjson:
 
-```Json
+```c++
 {
   "id": "IDC_ITM_TABDLG_MISC", // qui si definisce l'id della risorsa che si vuole personalizzare
   "items": [ // qui si definiscono le risorse che si vogliono aggiungere
     {
-      "type": "TileGroup", 
+      "type": "TileGroup", // tra le graffe inizio a descrivere la risorsa di tipo TileGroup
       "id": "IDD_TG_COLLECTION_ITEMS",
-      "items": [
-        {
-          "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG"
+      "items": [ // inserisco nel tile group una risorsa descritta in un file esterno
+        { 
+          "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG" 
         }
       ],
       "width": 300,
@@ -77,6 +78,18 @@ Vediamo cosa deve contenere questo file:
 }
 ```
 
+Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
+Nel nostro caso vogliamo personalizzare il tabber presente nell'anagrafica degli Articoli. 
+Cerchiamo nel file interface del modulo Items, la registrazione del nostro Server Document **DItems**:
 
+	
+```c++
+REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DItems, IDD_ITEMS)
+```
 
+Dalla seguente registrazione, sappiamo che nel file IDD_ITEMS troveremo la descrizione del layout dell'anagrafica articoli. Risaliamo all'id IDC_ITM_TABDLG_MISC del Tile Manager aprendo il file IDD_ITEMS_VIEW in cui viene descritta la "View".
+
+Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Tile Manager. 
+Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "TileManager" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "TileGroup". 
+A loro volta, le risorse di tipo "TileGroup" avranno anche loro un proprio tag "items" nel quale andremo a descrivere risorse di tipo "Tile".
 
