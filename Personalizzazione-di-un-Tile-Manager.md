@@ -57,20 +57,37 @@ Descrivete in json la vostra Tab Dialog. Questo equivale a:
 * Create un nuovo file di formato tbjson in cui andremo a tradurre l'istruzione di _AddTabDialog_ appena commentata.
 Il nuovo file json lo inserite nella cartella in cui sono già presenti i json relativi alla Tab Dialog _CCollectionItemsTabDlg_.
 
-Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEMS.tbjson:
+Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEMS.tbjson.
+
+Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
+Nel nostro caso vogliamo personalizzare il tabber presente nell'anagrafica degli Articoli. 
+Cerchiamo nel file interface del modulo Items, la registrazione del nostro Server Document **DItems**:
 
 ```c++
+REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DItems, IDD_ITEMS)
+```
+
+Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_ITEMS.tbjson descrive il layout dell'anagrafica articoli. 
+Il Tile Manager viene solitamente definito nel file json che descrive la "View", per cui apriamo il file IDD_ITEMS_VIEW.tbjson e recuperiamo l'id del tabber da personalizzare: 
+
+```
+"id": "IDC_ITM_TABDLG_MISC"
+```
+
+Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Tile Manager. 
+Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "TileManager" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "TileGroup". Quindi aggiungiamo le seguenti descrizioni: 
+
+```
 {
-  "id": "IDC_ITM_TABDLG_MISC", // qui si definisce l'id della risorsa che si vuole personalizzare
-  "items": [ // qui si definiscono le risorse che si vogliono aggiungere
+  "id": "IDC_ITM_TABDLG_MISC",
+  "items": [
     {
-      "type": "TileGroup", // tra le graffe inizio a descrivere la risorsa di tipo TileGroup
-      "id": "IDD_TG_COLLECTION_ITEMS",
-      "items": [ 
-        {  // inserisco nel tile group il riferimento ad un file esterno in cui descrivo la risorsa di tipo tile
-          "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG" 
-        }
-      ],
+      "type": "TileGroup", // tipo risorsa
+      "id": "IDD_TG_COLLECTION_ITEMS", // id della nuova risorsa json
+      "name": "Collections", // titolo del tile group
+      "hint": "Collections", // tooltip del tile group
+      "icon": "Image.Comics.Comics.Images.25x25.Collections.png", // immagine di riferimento
+      "layoutType": 4 /*VBOX*/, // modalità con cui verranno disposte le tile al suo interno
       "width": 300,
       "height": 300
     }
@@ -78,20 +95,26 @@ Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEM
 }
 ```
 
-Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
-Nel nostro caso vogliamo personalizzare il tabber presente nell'anagrafica degli Articoli. 
-Cerchiamo nel file interface del modulo Items, la registrazione del nostro Server Document **DItems**:
+Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto nel tabber degli Articoli. Per inserire la nostra Tab Dialog, dovremo aggiungere il tag "items" per riferirci al file json in cui abbiamo descritto la Tab Dialog _CCollectionItemsTabDlg_.
 
-	
+
 ```c++
-REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DItems, IDD_ITEMS)
+{
+  "id": "IDC_ITM_TABDLG_MISC",
+  "items": [
+    {
+      "type": "TileGroup",
+      "id": "IDD_TG_COLLECTION_ITEMS",
+      "name": "Collections",
+      "hint": "Collections",
+      "icon": "Image.Comics.Comics.Images.25x25.Collections.png",
+      "layoutType": 4 /*VBOX*/,
+      "width": 300,
+      "height": 300,
+      "items": [ 
+        {
+          "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG" 
+        }
+    ]
+}
 ```
-
-Dalla seguente registrazione, sappiamo che nel file IDD_ITEMS.tbjson troveremo la descrizione del layout dell'anagrafica articoli. Il Tile Manager viene solitamente aggiunto nel file json che descrive la "View", per cui apriamo il file IDD_ITEMS_VIEW e recuperiamo l'id assegnato al tabber.
-
-Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Tile Manager. 
-Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "TileManager" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "TileGroup". 
-A loro volta, le risorse di tipo "TileGroup" avranno anche loro un proprio tag "items" nel quale andremo a descrivere risorse di tipo "Tile".
-
-
-
