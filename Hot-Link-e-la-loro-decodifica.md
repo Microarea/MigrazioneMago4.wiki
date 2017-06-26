@@ -37,7 +37,7 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-I tag json coinvolti nel binding dell'Hot Link sono racchiusi nel tag "hotLink" dentro il tag "binding". Concentriamoci ora sul tag "hotLink":
+I tag json coinvolti nel binding dell'Hot Link sono racchiusi all'interno del tag "hotLink":
 
 ```Markdown
 "hotLink" : {
@@ -50,8 +50,9 @@ In Mago.net questa risorsa era associata all'istanza:
 ```
 HKLPaymentTerms* m_pHKLPaymentTerms;
 ```
-Una volta che avremo tradotto in json tutte le caratteristiche legate a questo Hot Link, potremo procedere con l'eliminazione della definizione e di tutti gli usi del puntatore m_pHKLPaymentTerms dal codice C++.  
-Nel tag "hotLink" aggiungiamo le seguenti informazioni che permetteranno al motore json di creare un'istanza del nostro Hot Link a basso livello:
+Il nostro obiettivo è quello di eliminare tutte le occorrenze del puntatore m_pHKLPaymentTerms. Quindi per fare funzionare tutto come prima, dobbiamo fornire al codice json tutte le informazioni necessarie affinché sia in grado di creare a basso livello lo stesso Hot Link.
+
+Nel tag "hotLink" aggiungiamo le seguenti informazioni:
 * "name", stringa da noi scelta per identificare questa istanza di Hot Link. Noi abbiamo mantenuto il nome della variabile programmativa senza il prefisso "m_p". Nel nostro esempio assegniamo il nome "HKLPaymentTerms" visto che il nome del puntatore era "m_pHKLPaymentTerms".
 * "namespace", stringa corrispondente al namespace alla classe dell'Hot Link registrato nel file: ERP\PaymentTerms\ReferenceObjects\PaymentTerms.xml
 
@@ -82,11 +83,26 @@ Come già visto nella sezione precedente, il binding di un campo di un SqlRecord
 "datasource" : "SaleOrder.Payment"
 ```
 
+A questo punto possiamo pulire il nostro codice eliminando le seguenti istruzioni perché tradotte in json:
+* m_pHKLPaymentTerms = new HKLPaymentTerms();
+* Attach(m_pHKLPaymentTerms); 
+* m_pHKLPaymentTerms->MustExistData(TRUE);
+* m_pHKLPaymentTerms->EnableAddOnFly(TRUE);
+
+Se vi rimangono nel codice particolari gestioni dell'Hot Link, potrete accedere all'istanza creata dal motore json con il seguente metodo:
+
+```C++
+GetHotLink<HKLPaymentTerms>(L"HKLPaymentTerms")
+```
+
+Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
+
+
 ## Decodifica dell'Hot Link
 
 Vediamo come descrivere in json il seguente AddLink per la visualizzazione della descrizione dell'Hot Link "HKLPaymentTerms":
 
-```Markdown
+```C++
 AddLink 
 (
 	IDC_SALESORDER_TST_PYMTTERMDESCRI, 		
@@ -127,37 +143,43 @@ Si possono gestire in json tutte le decodifiche degli Hot Link, comprese quelle 
 ## Descrizioni complesse m_xxx = GetCompleteName()
 
 Non è più necessario definire un membro di documento "m_" solo per visualizzare la decodifica di un Hot Link. 
+
 Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescription_ dal documento “Ordine di Vendita" usato per visualizzare la descrizione del codice cliente. 
 
 1) Eliminiamo la definizione e gli usi del membro di classe _m_CustDescription_:
 
  ~~DataStr m_CustDescription;~~
 
-2) Dobbiamo ora intervenire sulla classe _SqlRecord _collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo _HKLCustSupp _e il SqlRecord su cui si appoggia è _TCustSupp_. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
+2) Dobbiamo ora intervenire sulla classe SqlRecord collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo _HKLCustSupp_ e il SqlRecord su cui si appoggia è _TCustSupp_. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
 
 ```
 TCustSupp* GetRecord () const;
 ```
-Aggiungiamo alla classe _TCustSupp _un nuovo membro di classe locale. 
-Il campo "m_CustDescription" veniva valorizzato dalla stringa restituita dal metodo "GetCompNameComplete(BOOL bWithTaxCode)" della classe _HKLCustSupp_. Tale metodo a seconda del parametro in input restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe _TCustSupp_ due nuovi campi locali:
+
+Il campo "m_CustDescription" veniva valorizzato dal metodo della classe _HKLCustSupp_:
+```
+GetCompNameComplete(BOOL bWithTaxCode)
+```
+Questo metodo, a seconda del parametro passato in input, restituisce la descrizione comprensiva di partita IVA o meno, per questo motivo aggiungeremo al SqlRecord _TCustSupp_ due nuovi campi:
 
 ```
 DataStr l_CompNameComplete; 
 DataStr l_CompNameCompleteWithTaxNumber;
 ```
 
-Li aggiungiamo nel metodo di _BindRecord_:
+Li gestiamo nel metodo di _BindRecord_:
 
 ```
 LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,LEN_DESCRI_MULTILINE); 
 LOCAL_STR(_NS_FLD("CompNameCompleteWithTaxNumber"), l_ CompNameCompleteWithTaxNumber, LEN_DESCRI_MULTILINE);
 ```
 
-3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp _reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp _è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
+3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp_ reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp_ è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
 
 nel .h abbiamo aggiunto la dichiarazione del metodo da reimplementare
-
-virtual void	 OnPrepareAuxData	(); 
+```
+virtual void OnPrepareAuxData(); 
+```
 
 nel .cpp abbiamo definito i due nuovi campi locali per la memorizzare della descrizione completa con e senza partita IVA:
 
