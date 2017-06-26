@@ -172,13 +172,20 @@ In caso la condizione non fosse verificata, il control non viene creato e non ci
 
 In caso di condizioni più complesse si possono usare gli operatori logici di && oppure || per concatenare più espressioni tra loro.
 
-Se la condizione viene gestita in una variabile programmativa, basta seguire le istruzioni fornite alla pagina [binding di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe) per registrare la variabile e usarla nel proprio codice json. Nel seguente esempio, ipotizziamo di avere una variabile programmativa
+Se la condizione viene gestita in una variabile programmativa, basta seguire le istruzioni fornite alla pagina [binding di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe) per registrare la variabile e usarla nel proprio codice json. 
+Nel seguente esempio, ipotizziamo di avere un membro di classe m_bIsEnabled:
 
 ```C++
 DataStr m_bIsEnabled;
 ```
 
-Il membro di classe m_bIsEnabled deve essere registrato con la macro DECLARE_VAR_JSON o DECLARE_VAR_JSON_WITH_PREFIX a seconda del tipo di documento. Una volta registrata e valorizzata la variabile, questa può essere usata per valorizzare il tag nel seguente modo:
+Lo registriamo nel metodo di OnAttachData:
+
+```C++
+DECLARE_VAR_JSON(bIsEnable)
+```
+
+possiamo usare nel codice json per valorizzare il tag nel seguente modo:
 
 ```Json
 "activation" : "bIsEnabled"
