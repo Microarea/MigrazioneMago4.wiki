@@ -195,12 +195,15 @@ Possiamo infine aggiungere in json la descrizione della decodifica dell'Hot Link
 
 ## Descrizioni di un Hot Link usato in un Body Edit
 
-Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. Vediamo qui un esempio della decodifica dell’Hot Link di tipo _HKLTAX_ identificato dal nome _HKLTAXDetail_ usato in griglia di Dettaglio del documento di vendita “Offerta Cliente”:
+Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. 
 
-1) Modifichiamo il SqlRecord _TCustQuotasDetail_ ed eliminiamo il campo locale usato solo per la decodifica dell'Hot Link HKLTAXDetail:
+Mostriamo qui un esempio di decodifica di un Hot Link usato nelle righe del  documento di vendita “Offerta Cliente”. 
+L'hot link è di tipo _HKLTAX_ e viene identificato in json dal nome _HKLTAXDetail_. Per la decodifica basta seguire questi due passi: 
+
+1) modificare il SqlRecord _TCustQuotasDetail_ ed eliminare il campo locale usato solo per la decodifica dell'hot Link _HKLTAXDetail_:
  ~~DataStr l_TaxCodeDescri;~~
 
-2) Nel file json possiamo richiamare la decodifica dell'Hot Link tramite il nome dell'Hot Link e il campo SQL usato per la decodifica del dato: 
+2) Nel file json impostare la decodifica richiamando il nome dell'hot Link e il campo SQL che si vuole visualizzare:
 
 ```
 "binding": { "datasource": "HKLTAXDetail.Description" }
