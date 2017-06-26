@@ -162,22 +162,27 @@ Il tag "activation" deve essere valorizzato con una condizione di tipo `bool` ch
 
 Di default il tag è valorizzato a true.
 
-In C++ eravamo abituati a nascondere la risorsa quando non era soddisfatta la condizione di visibilità. 
-Ora possiamo arricchire la descrizione json della risorsa definendo il tag "activation" con la condizione di visibilità. Nel seguente esempio:
+Nel seguente esempio, la risorsa verrà creata solo se il modulo "CreditLimit" di ERP è abilitato:
 
 ```Json
 "activation" : "ERP.CreditLimit"
 ```
 
-la risorsa verrà creata solo quando attivo il modulo "Credit Limit".
+In caso la condizione non fosse verificata, il control non viene creato e non ci dovremo preoccupare di avere spazi vuoti nella nostra maschera.
 
-Quando la condizione è più complessa e\o viene gestita con l'uso di una variabile programmativa, basta registrare quest'ultima affinché la si possa usare nel json. Vedi le istruzioni fornite alla pagina [binding di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe) per vedere come si effetta la registrazione. 
+In caso di condizioni più complesse si possono usare gli operatori logici di && oppure || per concatenare più espressioni tra loro.
+
+Se la condizione viene gestita in una variabile programmativa, basta seguire le istruzioni fornite alla pagina [binding di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe) per registrare la variabile e usarla nel proprio codice json. Nel seguente esempio, ipotizziamo di avere una variabile programmativa
+
+```C++
+DataStr m_bIsEnabled;
+```
+
+Il membro di classe m_bIsEnabled deve essere registrato con la macro DECLARE_VAR_JSON o DECLARE_VAR_JSON_WITH_PREFIX a seconda del tipo di documento. Una volta registrata e valorizzata la variabile, questa può essere usata per valorizzare il tag nel seguente modo:
 
 ```Json
 "activation" : "bIsEnabled"
 ```
-
-dove bIsEnabled corrisponde ad un membro di classe m_bIsEnabled registrato nel documento corrispondente con la macro DECLARE_VAR_JSON o DECLARE_VAR_JSON_WITH_PREFIX.
 
 # Non tutto si può descrivere in json
 
@@ -187,15 +192,43 @@ Sono stati aggiunti nuovi metodi virtuali in cui spostare le istruzioni di codic
 
 I seguenti metodi sono stati aggiunti alle classi CAbstractFormDoc, CAbstractFormView, CBusinessServiceProviderObj, CClientDoc:
 
-* Per chiamare dei metodi specifici sul controllo dopo la sua avvenuta creazione:
+* Per chiamare dei metodi specifici dopo l'istruzione di AddLink, basta reimplementare questo metodo:
 ```C++
 virtual void OnParsedControlCreated(CParsedCtrl* pCtrl);
+```
+
+Se nel codice C++ dopo l'istruzione di AddLink, abbiamo bisogno di eseguire delle specifiche operazioni sul Control, come si può vedere nel seguente esempio:
+
+```C++
+CFedStateRegEdit* pFSREdit = (CFedStateRegEdit*) AddLink 
+(
+       IDC_COMPANY_FEDSTATEREG, 
+       RDC(GetCompany(),f_FedStateReg),
+       RUNTIME_CLASS(CFedStateRegEdit)
+);
+pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
+```
+
+una volta tradotta in json l'istruzione di AddLink, dovremo spostare tali istruzioni nel nuovo metodo:
+
+```C++
+//-----------------------------------------------------------------------------
+void DCompany::OnParsedControlCreated(CParsedCtrl* pCtrl)
+{
+       if (nIDC == IDC_COMPANY_FEDSTATEREG)
+       {
+       	CFedStateRegEdit* pFSREdit = (CFedStateRegEdit*)pCtrl;
+       	pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
+       }
+}
 ```
 
 * Per chiamare dei metodi specifici sulla colonna dopo la sua avvenuta creazione:
 ```C++
 virtual void OnColumnInfoCreated(ColumnInfo* pColInfo);
 ```
+
+Analogamente a quanto visto nel caso precedente, se abbiamo delle istruzioni eseguite dopo l'istruzione di AddColumn, le dovremo spostare in questo nuovo metodo.
 
 * Per personalizzare un Body Edit o accedere alle sue toolbar di testa e\o di piede:
 ```C++
