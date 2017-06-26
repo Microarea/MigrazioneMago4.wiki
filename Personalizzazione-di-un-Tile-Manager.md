@@ -17,7 +17,7 @@ void CDCollectionItems::Customize()
 	(
 		IDD_COLLECTION_ITEMS_TAB_DLG, 
 		RUNTIME_CLASS(CCollectionItemsTabDlg), 
-		_NS_TABMNG("ItemsTileManager") // todo: provate a commentare il namespace del tabber
+		_NS_TABMNG("ItemsTileManager")
 	);
 }
 ```
@@ -25,7 +25,22 @@ void CDCollectionItems::Customize()
 Fate attenzione che, a causa del porting a Mago4, non sono più garantite le corrispondenze dei namespace tra le risorse Mago.net e Mago4. 
 Di conseguenza potreste non visualizzare alcune vostre personalizzazioni solo perché il namespace del tabber è cambiato, come nell'esempio appena fornito. 
 
-Per visualizzare velocemente la vostra Tab Dialog prima di iniziare il porting, potreste semplicemente commentare il terzo parametro dell'istruzione AddTabDialog. In questo modo la Tab Dialog verrà visualizzata nel primo tabber che trova nel layout del server document.
+Per visualizzare velocemente la vostra Tab Dialog prima di iniziare il porting, potreste semplicemente commentare il terzo parametro dell'istruzione AddTabDialog. 
+
+
+```C++
+//-----------------------------------------------------------------------------
+void CDCollectionItems::Customize()
+{
+	AddTabDialog
+	(
+		IDD_COLLECTION_ITEMS_TAB_DLG, 
+		RUNTIME_CLASS(CCollectionItemsTabDlg)
+	);
+}
+```
+
+In questo modo la Tab Dialog verrà visualizzata nel primo tabber che trova nel layout del server document.
 
 
 # Come personalizzare un tabber in json
