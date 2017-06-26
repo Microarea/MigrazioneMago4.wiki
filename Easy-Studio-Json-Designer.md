@@ -9,6 +9,7 @@ questa azione equivale all'aggiunta dell'attributo  "controlClass"
 
 [[screenshots/ClassType.png]]
 
+Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma 
 
 
 
