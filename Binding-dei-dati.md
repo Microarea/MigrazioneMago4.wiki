@@ -193,7 +193,7 @@ possiamo usare nel codice json per valorizzare il tag nel seguente modo:
 
 ## Altri tag
 
-Alla pagina [Tag Json](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner-CorrespondancePropertyTagJson.ashx) trovate un elenco esteso di tutti gli altri tag json.
+Alla pagina [Correspondance between EasyStudio Properties and Json Tags](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner-CorrespondancePropertyTagJson.ashx) potete vedere un elenco dei tag json che potete usare a seconda della risorsa grafica che state descrivendo.
 
 # Non tutto si può descrivere in json
 
