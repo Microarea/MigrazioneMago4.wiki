@@ -143,19 +143,21 @@ Si possono gestire in json tutte le decodifiche degli Hot Link, comprese quelle 
 ## Descrizioni complesse m_xxx = GetCompleteName()
 
 Non è più necessario definire un membro di documento "m_" solo per visualizzare la decodifica di un Hot Link. 
+
 Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescription_ dal documento “Ordine di Vendita" usato per visualizzare la descrizione del codice cliente. 
 
 1) Eliminiamo la definizione e gli usi del membro di classe _m_CustDescription_:
 
  ~~DataStr m_CustDescription;~~
 
-2) Dobbiamo ora intervenire sulla classe SqlRecord collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo HKLCustSupp e il SqlRecord su cui si appoggia è TCustSupp. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
+2) Dobbiamo ora intervenire sulla classe SqlRecord collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo _HKLCustSupp_ e il SqlRecord su cui si appoggia è _TCustSupp_. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
 
 ```
 TCustSupp* GetRecord () const;
 ```
-Aggiungiamo alla classe TCustSupp un nuovo membro di classe locale. 
-Il campo "m_CustDescription" veniva valorizzato dalla stringa restituita dal metodo "GetCompNameComplete(BOOL bWithTaxCode)" della classe HKLCustSupp. Tale metodo a seconda del parametro in input restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe TCustSupp due nuovi campi locali:
+Aggiungiamo alla classe _TCustSupp_ un nuovo membro di classe locale. 
+
+Il campo "m_CustDescription" veniva valorizzato dal metodo "GetCompNameComplete(BOOL bWithTaxCode)" della classe _HKLCustSupp_. Tale metodo, a seconda del parametro passato in input, restituisce la descrizione comprensiva di partita IVA o meno, per cui aggiungiamo alla classe _TCustSupp_ due nuovi campi locali:
 
 ```
 DataStr l_CompNameComplete; 
@@ -169,11 +171,12 @@ LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,LEN_DESCRI_MULTILINE);
 LOCAL_STR(_NS_FLD("CompNameCompleteWithTaxNumber"), l_ CompNameCompleteWithTaxNumber, LEN_DESCRI_MULTILINE);
 ```
 
-3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp _reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp _è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
+3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp_ reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp_ è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
 
 nel .h abbiamo aggiunto la dichiarazione del metodo da reimplementare
-
-virtual void	 OnPrepareAuxData	(); 
+```
+virtual void OnPrepareAuxData(); 
+```
 
 nel .cpp abbiamo definito i due nuovi campi locali per la memorizzare della descrizione completa con e senza partita IVA:
 
