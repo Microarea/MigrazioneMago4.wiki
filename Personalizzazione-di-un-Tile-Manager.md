@@ -5,7 +5,7 @@ In questa pagina vi forniremo le istruzioni da seguire per migrare l'inserimento
 Il tabber in Mago.net corrispondeva ad un oggetto descritto in C++ del tipo CTabManager. 
 Invece ora il tabber è un oggetto descritto in json che contiene al suo interno uno o più Tile Group.
 
-Partiamo da questo esempio: abbiamo un Client Document definito in una classe C++ che chiamiamo _CDCollectionItems_ che aggiunge una Tab Dialog all'anagrafica degli Articoli di Mago. 
+Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++ _CDCollectionItems_ che aggiunge una Tab Dialog all'anagrafica degli Articoli di Mago. 
 
 In Mago.net la personalizzazione viene gestita in C++ nel metodo Customize del Client Document:
 
@@ -66,8 +66,8 @@ Vediamo cosa deve contenere questo file che abbiamo chiamato IDD_COLLECTION_ITEM
     {
       "type": "TileGroup", // tra le graffe inizio a descrivere la risorsa di tipo TileGroup
       "id": "IDD_TG_COLLECTION_ITEMS",
-      "items": [ // inserisco nel tile group una risorsa descritta in un file esterno
-        { 
+      "items": [ 
+        {  // inserisco nel tile group il riferimento ad un file esterno in cui descrivo la risorsa di tipo tile
           "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG" 
         }
       ],
@@ -87,9 +87,11 @@ Cerchiamo nel file interface del modulo Items, la registrazione del nostro Serve
 REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DItems, IDD_ITEMS)
 ```
 
-Dalla seguente registrazione, sappiamo che nel file IDD_ITEMS troveremo la descrizione del layout dell'anagrafica articoli. Risaliamo all'id IDC_ITM_TABDLG_MISC del Tile Manager aprendo il file IDD_ITEMS_VIEW in cui viene descritta la "View".
+Dalla seguente registrazione, sappiamo che nel file IDD_ITEMS.tbjson troveremo la descrizione del layout dell'anagrafica articoli. Il Tile Manager viene solitamente aggiunto nel file json che descrive la "View", per cui apriamo il file IDD_ITEMS_VIEW e recuperiamo l'id assegnato al tabber.
 
 Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Tile Manager. 
 Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "TileManager" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "TileGroup". 
 A loro volta, le risorse di tipo "TileGroup" avranno anche loro un proprio tag "items" nel quale andremo a descrivere risorse di tipo "Tile".
+
+
 
