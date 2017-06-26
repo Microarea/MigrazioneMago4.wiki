@@ -3,7 +3,7 @@
 In questa pagina vi forniremo le istruzioni da seguire per migrare l'inserimento di una Tab Dialog nel tabber di un documento di Mago.
 
 Il tabber in Mago.net corrispondeva ad un oggetto descritto in C++ del tipo CTabManager. 
-Invece ora il tabber è un oggetto descritto in json che contiene al suo interno uno o più Tile Group o Tab Dialog.
+Invece ora il tabber è un oggetto descritto in json che contiene al suo interno uno o più Tile Group.
 
 Partiamo da questo esempio: abbiamo un Client Document definito in una classe C++ che chiamiamo _CDCollectionItems_ che aggiunge una Tab Dialog all'anagrafica degli Articoli di Mago. 
 
