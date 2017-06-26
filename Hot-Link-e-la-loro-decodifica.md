@@ -83,11 +83,26 @@ Come già visto nella sezione precedente, il binding di un campo di un SqlRecord
 "datasource" : "SaleOrder.Payment"
 ```
 
+A questo punto possiamo pulire il nostro codice eliminando le seguenti istruzioni perché tradotte in json:
+* m_pHKLPaymentTerms = new HKLPaymentTerms();
+* Attach(m_pHKLPaymentTerms); 
+* m_pHKLPaymentTerms->MustExistData(TRUE);
+* m_pHKLPaymentTerms->EnableAddOnFly(TRUE);
+
+Se vi rimangono nel codice particolari gestioni dell'Hot Link, potrete accedere all'istanza creata dal motore json con il seguente metodo:
+
+```C++
+GetHotLink<HKLPaymentTerms>(L"HKLPaymentTerms")
+```
+
+Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
+
+
 ## Decodifica dell'Hot Link
 
 Vediamo come descrivere in json il seguente AddLink per la visualizzazione della descrizione dell'Hot Link "HKLPaymentTerms":
 
-```Markdown
+```C++
 AddLink 
 (
 	IDC_SALESORDER_TST_PYMTTERMDESCRI, 		
