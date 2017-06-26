@@ -211,7 +211,7 @@ pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
 
 una volta tradotta in json l'istruzione di AddLink, dovremo spostare tali istruzioni nel nuovo metodo:
 
-```C++
+``C++
 //-----------------------------------------------------------------------------
 void DCompany::OnParsedControlCreated(CParsedCtrl* pCtrl)
 {
@@ -221,7 +221,7 @@ void DCompany::OnParsedControlCreated(CParsedCtrl* pCtrl)
        	pFSREdit->BindFederalState(&GetCompany()->f_FederalState);
        }
 }
-```
+``
 
 * Per chiamare dei metodi specifici sulla colonna dopo la sua avvenuta creazione:
 ```C++
