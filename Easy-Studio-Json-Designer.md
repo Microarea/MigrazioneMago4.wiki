@@ -4,7 +4,7 @@ In questa pagina vediamo in come effetuare il binding dei dati utilizzando [Easy
 A questo punto del porting i file json generati non contengono nessun rifermento al binding del dato, il primo passo per arricchire e' la promozione del control 
 
 
-[(screenshots\EasyStudioJSonPromoteCtrl.png)]
+[[screenshots\EasyStudioJSonPromoteCtrl.png]]
 
 
 
