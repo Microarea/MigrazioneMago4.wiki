@@ -37,7 +37,7 @@ In formato tbjson, si traduce come segue:
 }
 ```
 
-I tag json coinvolti nel binding dell'Hot Link sono racchiusi nel tag "hotLink" dentro il tag "binding". Concentriamoci ora sul tag "hotLink":
+I tag json coinvolti nel binding dell'Hot Link sono racchiusi all'interno del tag "hotLink":
 
 ```Markdown
 "hotLink" : {
@@ -50,8 +50,9 @@ In Mago.net questa risorsa era associata all'istanza:
 ```
 HKLPaymentTerms* m_pHKLPaymentTerms;
 ```
-Una volta che avremo tradotto in json tutte le caratteristiche legate a questo Hot Link, potremo procedere con l'eliminazione della definizione e di tutti gli usi del puntatore m_pHKLPaymentTerms dal codice C++.  
-Nel tag "hotLink" aggiungiamo le seguenti informazioni che permetteranno al motore json di creare un'istanza del nostro Hot Link a basso livello:
+Il nostro obiettivo è quello di eliminare tutte le occorrenze del puntatore m_pHKLPaymentTerms. Quindi per fare funzionare tutto come prima, dobbiamo fornire al codice json tutte le informazioni necessarie affinché sia in grado di creare a basso livello lo stesso Hot Link.
+
+Nel tag "hotLink" aggiungiamo le seguenti informazioni:
 * "name", stringa da noi scelta per identificare questa istanza di Hot Link. Noi abbiamo mantenuto il nome della variabile programmativa senza il prefisso "m_p". Nel nostro esempio assegniamo il nome "HKLPaymentTerms" visto che il nome del puntatore era "m_pHKLPaymentTerms".
 * "namespace", stringa corrispondente al namespace alla classe dell'Hot Link registrato nel file: ERP\PaymentTerms\ReferenceObjects\PaymentTerms.xml
 
