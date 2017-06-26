@@ -123,7 +123,10 @@ Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto ne
 
 ```xml
 <ClientForms>
-    <ClientForm name="D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS" server="IDD_ITEMS"/>
+    <ClientForm 
+          name="D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS" 
+          server="IDD_ITEMS"
+    />
 </ClientForms>
 ```
 
