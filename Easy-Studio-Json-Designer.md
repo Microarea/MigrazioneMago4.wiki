@@ -5,12 +5,13 @@ Se abbiamo seguito i passi proposti in questa pagina [Migrazione da TB.net a TB 
 
 [[screenshots/EasyStudioJSonPrCtrl.png]]
 
-nel
-questa azione equivale all'aggiunta dell'attributo  "controlClass"
+nella sezione Code Editor infatti per il  controllo in esame non sono indicati elementi per il binding del dato, la promozioen inserisce l'attributo  "controlClass":
 
 [[screenshots/ClassType.png]]
 
-Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma 
+
+
+Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma,  
 
 
 
