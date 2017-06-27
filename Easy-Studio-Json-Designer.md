@@ -9,10 +9,15 @@ nella sezione Code Editor infatti per il  controllo in esame non sono indicati e
 
 [[screenshots/ClassType.png]]
 
-
-
 Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma,  
 
-
+````
+	AddLink
+	(
+		IDC_COLLECTIONS_COLLECTION,
+		RDC(pMasterRecord, f_Collection),
+		RUNTIME_CLASS(CStrEdit)
+	);
+````
 
 
