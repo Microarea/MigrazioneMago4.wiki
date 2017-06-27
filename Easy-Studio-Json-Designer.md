@@ -28,7 +28,7 @@ guardando nelle proprieta':
 
 [[screenshots/ClassType.png]]
 
-Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma, da Mago e infine registrati nel verticale (come indicato..@@TODO), filtrati in base alla compatibilita' con il tipo indicato dall'attributo  "type":
+Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma, da Mago e infine registrati nel verticale (come indicato [](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#tag-controlclass) ), filtrati in base alla compatibilita' con il tipo indicato dall'attributo  "type":
 
 
 [[screenshots/ClassTypeCombo.png]]
