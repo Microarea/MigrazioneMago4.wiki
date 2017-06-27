@@ -137,3 +137,19 @@ Nel tag "name" indichiamo il namespace del nuovo file json che descrive la nostr
 
 Nel tag "server" indichiamo l'ultimo token del namespace del file json che descrive il layout del server document.
 
+
+# Personalizzare un bottone dropdown di Toolbar
+
+Nel nostro esempio, abbiamo aggiunto da Client Document un bottone relativo ad un travaso chiamato "Carica Fumetti" al documento di vendita di Ricevuta Fiscale. 
+
+Con la revisione della UX di Mago4, tutti i travasi sono organizzati nel bottone di Toolbar "Carica" di tipo dropdown.
+Per seguire la filosofia di Mago4, potremmo quindi personalizzare il bottone "Carica" piuttosto che aggiungere un nuovo bottone alla toolbar. 
+
+Sono da seguire tutte le istruzioni descritte in dettaglio al paragrafo precedente. L'unica differenza la troviamo nel contenuto del file tbjson che descrive il tipo di personalizzazione da apportare al layout del server document. 
+
+Vediamo quindi come deve cambiare il contenuto del file IDD_COMICS_SEARCH_RECEIPT.tbjson:
+
+```
+
+```
+
