@@ -34,9 +34,9 @@ Partendo dall'esempio illustrato nel paragrafo precedente, iniziamo a convertire
 * Rimuovete o commentate le definizioni dei tooltip dei bottoni che il tool RC2Json ha riportato nel file hjson che sta insieme ai sorgenti. Nel nostro caso elimineremo il seguente codice:
 
 ``` C++
-//-----------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------
 //Strings:
-//-----------------------------------------------------------------------------------------------------
+//-------------------------------------------------------------------
 #ifdef _COMICS_COMICSDOCUMENTS_EXT
 static UINT IDS_ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED = 
        GET_IDS
