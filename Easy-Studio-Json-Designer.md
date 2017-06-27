@@ -1,11 +1,31 @@
 
 In questa pagina vediamo in come effetuare il binding dei dati utilizzando [EasyStudio designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx).
 
-Se abbiamo seguito i passi proposti in questa pagina [Migrazione da TB.net a TB Studio](https://github.com/Microarea/MigrazioneMago4/wiki) a questo punto del porting i file json generati non contengono nessun rifermento al binding del dato, il primo passo per arricchire e' la promozione del control :
+Se abbiamo seguito i passi proposti in questa pagina [Migrazione da TB.net a TB Studio](https://github.com/Microarea/MigrazioneMago4/wiki) a questo punto del porting i file json generati non contengono nessun rifermento al binding del dato, il primo passo per arricchire il file e' la promozione del control :
 
 [[screenshots/EasyStudioJSonPrCtrl.png]]
 
-nella sezione Code Editor infatti per il  controllo in esame non sono indicati elementi per il binding del dato, la promozione inserisce l'attributo  "controlClass":
+nella sezione Code Editor infatti per il  controllo in esame non sono indicati elementi per il binding del dato, la promozione inserisce l'attributo  "controlClass", per cui il file Json sara' il seguente:
+
+````{
+   "context" : "uicollections",
+   "height" : 220,
+   "id" : "IDD_COLLECTIONS",
+   "items" : [
+      {
+         "autoHScroll" : true,
+         "controlClass" : "StringEdit",
+         "height" : 12,
+         "id" : "IDC_COLLECTIONS_COLLECTION",
+         "type" : "Edit",
+         "width" : 93,
+         "x" : 7,
+         "y" : 19
+      }
+````
+
+
+
 
 [[screenshots/ClassType.png]]
 
