@@ -5,7 +5,7 @@ Se abbiamo seguito i passi proposti in questa pagina [Migrazione da TB.net a TB 
 
 [[screenshots/EasyStudioJSonPrCtrl.png]]
 
-nella sezione Code Editor infatti per il  controllo in esame non sono indicati elementi per il binding del dato, la promozioen inserisce l'attributo  "controlClass":
+nella sezione Code Editor infatti per il  controllo in esame non sono indicati elementi per il binding del dato, la promozione inserisce l'attributo  "controlClass":
 
 [[screenshots/ClassType.png]]
 
