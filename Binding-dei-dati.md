@@ -191,6 +191,10 @@ possiamo usare nel codice json per valorizzare il tag nel seguente modo:
 "activation" : "bIsEnabled"
 ```
 
+## Altri tag
+
+Alla pagina [Correspondance between EasyStudio Properties and Json Tags](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner-CorrespondancePropertyTagJson.ashx) potete vedere un elenco dei tag json che potete usare a seconda della risorsa grafica che state descrivendo.
+
 # Non tutto si può descrivere in json
 
 La sintassi json è molto ricca ma certe cose rimangono ancora descritte nei file C++.

@@ -97,6 +97,8 @@ GetHotLink<HKLPaymentTerms>(L"HKLPaymentTerms")
 
 Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
 
+Vi informiamo che non sarà più necessario chiamare il metodo di FindRecord per gli Hot Link. 
+La piattaforma si occuperà di aggiornare il record ogni volta che cambia il DataObj associato all'Hot Link.
 
 ## Decodifica dell'Hot Link
 
@@ -146,43 +148,35 @@ Non è più necessario definire un membro di documento "m_" solo per visualizzar
 
 Nel seguente esempio vedremo come abbiamo eliminato l'uso del campo _m_CustDescription_ dal documento “Ordine di Vendita" usato per visualizzare la descrizione del codice cliente. 
 
-1) Eliminiamo la definizione e gli usi del membro di classe _m_CustDescription_:
+Eliminiamo la definizione e gli usi del membro di classe _m_CustDescription_:
 
  ~~DataStr m_CustDescription;~~
 
-2) Dobbiamo ora intervenire sulla classe SqlRecord collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo _HKLCustSupp_ e il SqlRecord su cui si appoggia è _TCustSupp_. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
+Modifichiamo la classe SqlRecord collegata all’Hot Link. Nel nostro caso l’Hot Link è di tipo _HKLCustSupp_ e il SqlRecord su cui si appoggia è _TCustSupp_. In caso di dubbio sulla classe SqlRecord, verificare il tipo restituito dal metodo: 
 
 ```
 TCustSupp* GetRecord () const;
 ```
-
-Il campo "m_CustDescription" veniva valorizzato dal metodo della classe _HKLCustSupp_:
+Questa classe deve essere estesa perché dovrà contenere il nuovo campo contenente la decodifica dell'Hot Link. 
+Il campo "m_CustDescription" veniva valorizzato dal metodo:
 ```
-GetCompNameComplete(BOOL bWithTaxCode)
+HKLCustSupp::GetCompNameComplete(BOOL bWithTaxCode)
 ```
-Questo metodo, a seconda del parametro passato in input, restituisce la descrizione comprensiva di partita IVA o meno, per questo motivo aggiungeremo al SqlRecord _TCustSupp_ due nuovi campi:
+A seconda del parametro "bWithTaxCode" passato in input, il metodo restituisce la descrizione comprensiva di partita IVA o meno. Di conseguenza i campi da aggiungere al SqlRecord _TCustSupp_ saranno i seguenti:
 
 ```
 DataStr l_CompNameComplete; 
 DataStr l_CompNameCompleteWithTaxNumber;
 ```
 
-Li gestiamo nel metodo di _BindRecord_:
+Infine li gestiamo nel metodo di _BindRecord_:
 
 ```
 LOCAL_STR(_NS_FLD("CompNameComplete"), l_CompNameComplete,LEN_DESCRI_MULTILINE); 
 LOCAL_STR(_NS_FLD("CompNameCompleteWithTaxNumber"), l_ CompNameCompleteWithTaxNumber, LEN_DESCRI_MULTILINE);
 ```
 
-3) Ora possiamo modificare la classe dell’HotLink _HKLCustSupp_ reimplementando il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp_ è una derivazione di _HKLCommonCustSupp_, per cui abbiamo modificato la classe padre come segue:
-
-nel .h abbiamo aggiunto la dichiarazione del metodo da reimplementare
-```
-virtual void OnPrepareAuxData(); 
-```
-
-nel .cpp abbiamo definito i due nuovi campi locali per la memorizzare della descrizione completa con e senza partita IVA:
-
+Modifichiamo ora la classe dell’HotLink _HKLCustSupp_ per reimplementare il metodo virtuale _OnPrepareAuxData_. La classe _HKLCustSupp_ è una derivazione di _HKLCommonCustSupp_, per cui scegliamo di modificare la classe padre gestendo il metodo di OnPrepareAuxData() per valorizzare i due nuovi campi aggiunti al SqlRecord:
 ```
 void HKLCommonCustSupp::OnPrepareAuxData()
 {
@@ -190,8 +184,7 @@ void HKLCommonCustSupp::OnPrepareAuxData()
 	GetRecord()->l_CompNameCompleteWithTaxNumber = GetCompNameComplete(TRUE);
 }
 ```
-
-4) Infine abbiamo aggiunto in json la descrizione della decodifica dell'Hot Link. Al posto di indicare il campo locale "m_CustDescription", indichiamo il nome dell’Hot Link e il nome del campo aggiunto al SqlRecord:
+Possiamo infine aggiungere in json la descrizione della decodifica dell'Hot Link. Al posto di indicare il campo locale "m_CustDescription", indichiamo il nome dell’Hot Link e il nome del campo aggiunto al SqlRecord:
 
 ```
 "binding" : 
@@ -202,12 +195,15 @@ void HKLCommonCustSupp::OnPrepareAuxData()
 
 ## Descrizioni di un Hot Link usato in un Body Edit
 
-Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. Vediamo qui un esempio della decodifica dell’Hot Link di tipo _HKLTAX_ identificato dal nome _HKLTAXDetail_ usato in griglia di Dettaglio del documento di vendita “Offerta Cliente”:
+Gli Hot Link usati nei Body Edit non necessitano più di campi locali di SqlRecord per la loro decodifica. 
 
-1) Modifichiamo il SqlRecord _TCustQuotasDetail_ ed eliminiamo il campo locale usato solo per la decodifica dell'Hot Link HKLTAXDetail:
+Mostriamo qui un esempio di decodifica di un Hot Link usato nelle righe del  documento di vendita “Offerta Cliente”. 
+L'hot link è di tipo _HKLTAX_ e viene identificato in json dal nome _HKLTAXDetail_. Per la decodifica basta seguire questi due passi: 
+
+1) modificare il SqlRecord _TCustQuotasDetail_ ed eliminare il campo locale usato solo per la decodifica dell'hot Link _HKLTAXDetail_:
  ~~DataStr l_TaxCodeDescri;~~
 
-2) Nel file json possiamo richiamare la decodifica dell'Hot Link tramite il nome dell'Hot Link e il campo SQL usato per la decodifica del dato: 
+2) Nel file json impostare la decodifica richiamando il nome dell'hot Link e il campo SQL che si vuole visualizzare:
 
 ```
 "binding": { "datasource": "HKLTAXDetail.Description" }
