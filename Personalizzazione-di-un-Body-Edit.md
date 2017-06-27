@@ -6,6 +6,7 @@ Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++
 
 In Mago.net la personalizzazione viene gestita in C++ nel metodo CustomizeBodyEdit del Client Document:
 
+```c++
 //-----------------------------------------------------------------------------
 void CDSaleDocumentInventoryAccountingTransaction::CustomizeBodyEdit(CBodyEdit* pBE)
 {
@@ -26,6 +27,7 @@ void CDSaleDocumentInventoryAccountingTransaction::CustomizeBodyEdit(CBodyEdit* 
 	);
 	pColInfo->SetStatus(STATUS_HIDDEN | STATUS_GRAYED);
 }
+```
 
 
 # Come personalizzare l'oggetto Body Edit
@@ -84,19 +86,17 @@ Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi 
 
 * Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
 
-
 ```xml
-  <ClientForms>
-    <ClientForm 
-        name="D.Comics.Comics.CDMyClientDoc.IDD_COMICS_SEARCH_RECEIPT" 
-        server="IDD_SALE_DOCUMENT"/>
-  </ClientForms>
+<ClientForms>
+ <ClientForm 
+   name="D.ERP.InventoryAccounting.CDSaleDocumentInventoryAccountingTransaction.IDD_SALE_DOC_BE_RETAIL"
+   server="IDD_SALE_DOCUMENT" />
+</ClientForms>
 ```
 
 Con questa registrazione, si definisce il collegamento tra:
 * il nuovo file tbjson creato contenente la descrizione della nostra personalizzazione
 * il file tbjson più esterno contenente la descrizione del layout del server document
-
 
 Nel tag "name" indichiamo il namespace del nuovo file json che descrive la nostra personalizzazione.
 
