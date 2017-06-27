@@ -47,7 +47,13 @@ static UINT IDS_ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED =
 #endif
 ```
 
-* Create due nuovi file IDD_COMICS_SEARCH_RECEIPT.hjson e IDD_COMICS_SEARCH_RECEIPT.tbjson in cui andremo a tradurre l'istruzione di _AddButton_ appena commentata.
+* Create due nuovi file 
+
+IDD_COMICS_SEARCH_RECEIPT.hjson
+
+IDD_COMICS_SEARCH_RECEIPT.tbjson 
+
+in cui andremo a tradurre l'istruzione di _AddButton_ appena commentata.
 I nuovi file json li inserite nella cartella "JsonForms" all'interno della cartella relativa alla descrizione del vostro Client Document presente in ModuleObjects. Nel nostro verticale di esempio, i file li salviamo in: "Standard\Applications\Comics\Comics\ModuleObjects\CDComicsReceipt\JsonForms".
 
 Vediamo cosa deve contenere il file IDD_COMICS_SEARCH_RECEIPT.tbjson.
@@ -67,20 +73,20 @@ Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli ogget
 
 Nei file json relativi alle frame dei documenti di ERP troverete infatti il seguente tag a seconda del tipo documento:
 
-```
-"href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME"
-"href": "M.Framework.TbGes.TbGes.IDD_FINDER_FRAME"
-"href": "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME"
-"href": "M.Framework.TbGes.TbGes.IDD_BATCH_FRAME"
-"href": "M.Framework.TbGes.BSP.IDD_BSP_FRAME"
-"href": "M.Framework.TbGes.TBActivityDocument.IDD_TB_ACTIVITY_FRAME"
-```
+| href | descrizione |
+|    :--    |     :--  | 
+| "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME" |  Questo tipo di frame viene usata nei documenti che derivano da _CAbstractFormDoc_ | 
+| "M.Framework.TbGes.TbGes.IDD_FINDER_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CFinderDoc_ | 
+| "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CWizardFormDoc_ | 
+| "M.Framework.TbGes.TbGes.IDD_BATCH_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CAbstractFormDoc_ di tipo Batch Document| 
+| "M.Framework.TbGes.BSP.IDD_BSP_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CBusinessServiceProviderObj_ | 
+| "M.Framework.TbGes.TBActivityDocument.IDD_TB_ACTIVITY_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CTBActivityDocument_ | 
 
 All'interno di questi file, viene gestita da Task Builder la descrizione dell'oggetto Toolbar. Prendiamo come esempio il documento di vendita: il suo layout fa riferimento alla descrizione della frame IDD_MASTER_FRAME.
 
 La toolbar usata nella frame IDD_MASTER_FRAME è descritta nel file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR". A noi interessa recuperare il tag "id":
 
-```
+```json
 "id": "IDD_EXTDOC_TOOLBAR"
 ```
 
@@ -89,7 +95,7 @@ Una volta individuato l'id della risorsa da personalizzare, in questo caso IDD_E
 Usiamo il tag "items" per fornire la descrizione json degli elementi che vogliamo aggiungere alla Toolbar. 
 Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "Toolbar" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "ToolbarButton". Il contenuto del nostro file sarà il seguente: 
 
-```
+```json
 {
   "id": "ID_EXTDOC_TOOLBAR_MAIN",
   "items": [
