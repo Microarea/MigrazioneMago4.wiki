@@ -47,10 +47,10 @@ static UINT IDS_ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED =
 #endif
 ```
 
-* Create un nuovo file di formato tbjson e uno hjson in cui andremo a tradurre l'istruzione di _AddButton_ appena commentata.
-Il nuovo file json lo inserite nella cartella "JsonForms" all'interno della cartella relativa alla descrizione del vostro Client Document presente in ModuleObjects. Nel nostro verticale di esempio, il nuovo file json lo salviamo in: "Standard\Applications\Comics\Comics\ModuleObjects\CDComicsReceipt\JsonForms".
+* Create due nuovi file IDD_COMICS_SEARCH_RECEIPT.hjson e IDD_COMICS_SEARCH_RECEIPT.tbjson in cui andremo a tradurre l'istruzione di _AddButton_ appena commentata.
+I nuovi file json li inserite nella cartella "JsonForms" all'interno della cartella relativa alla descrizione del vostro Client Document presente in ModuleObjects. Nel nostro verticale di esempio, i file li salviamo in: "Standard\Applications\Comics\Comics\ModuleObjects\CDComicsReceipt\JsonForms".
 
-Vediamo cosa deve contenere questo file che chiamiamo IDD_COMICS_SEARCH_RECEIPT.tbjson.
+Vediamo cosa deve contenere il file IDD_COMICS_SEARCH_RECEIPT.tbjson.
 
 Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
 Nel nostro caso vogliamo personalizzare la toolbar presente nel documento di vendita "Ricevuta Fiscale".
@@ -117,6 +117,18 @@ Vediamo uno per uno i tag json:
 | hint | Contiene una stringa che verrà usata come tooltip del bottone. | 
 | type | Nel caso del bottone di Toolbar, questo tag viene valorizzato con la parola chiave "ToolbarButton". | 
 
+
+Il file IDD_COMICS_SEARCH_RECEIPT.hjson contiene la dichiarazione delle risorse coinvolte nel tbjson:
+
+```xml
+#pragma once
+#include <TbNameSolver\TBResourcesMap.h>
+#define IDD_COMICS_SEARCH_RECEIPT 
+        GET_IDD(IDD_COMICS_SEARCH_RECEIPT, D.Comics.Comics.CDComicsReceipt)
+#define ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED 
+        GET_ID(ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED)
+```
+
 * Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
 
 
@@ -143,13 +155,23 @@ Nel tag "server" indichiamo l'ultimo token del namespace del file json che descr
 Nel nostro esempio, abbiamo aggiunto da Client Document un bottone relativo ad un travaso chiamato "Carica Fumetti" al documento di vendita di Ricevuta Fiscale. 
 
 Con la revisione della UX di Mago4, tutti i travasi sono organizzati nel bottone di Toolbar "Carica" di tipo dropdown.
-Per seguire la filosofia di Mago4, potremmo quindi personalizzare il bottone "Carica" piuttosto che aggiungere un nuovo bottone alla toolbar. 
+Per seguire la filosofia di Mago4, potremmo quindi personalizzare il bottone "Carica" piuttosto che aggiungere un nuovo bottone alla toolbar. Vediamo qui di seguito come fare.
 
-Sono da seguire tutte le istruzioni descritte in dettaglio al paragrafo precedente. L'unica differenza la troviamo nel contenuto del file tbjson che descrive il tipo di personalizzazione da apportare al layout del server document. 
+Partiamo dalle istruzioni descritte in dettaglio al paragrafo precedente. L'unica sostanziale differenza la troviamo nel contenuto del file IDD_COMICS_SEARCH_RECEIPT.tbjson che descrive il tipo di personalizzazione da apportare al layout del server document. 
 
-Vediamo quindi come deve cambiare il contenuto del file IDD_COMICS_SEARCH_RECEIPT.tbjson:
+In questo caso andremo a personalizzare il bottone "Carica" identificato dall'id ID_INVOICE_DOC_LOAD_DOCUMENT. 
+
+Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Toolbar Button. Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "ToolbarButton" con attiva la seguente proprietà
 
 ```
+"isDropdown": true
+```
+
+quindi nel tag "items" dovremo definire uno o più oggetti di tipo "MenuItem". 
+
+Il contenuto del nostro file IDD_COMICS_SEARCH_RECEIPT.tbjson sarà il seguente:
+
+```json
 {
   "id": "ID_INVOICE_DOC_LOAD_DOCUMENT",
   "items": [
@@ -162,16 +184,3 @@ Vediamo quindi come deve cambiare il contenuto del file IDD_COMICS_SEARCH_RECEIP
   ]
 }
 ```
-
-In questo caso, non personalizziamo più la Toolbar ma il bottone "Carica" identificato dall'id ID_INVOICE_DOC_LOAD_DOCUMENT. 
-Siccome questa risorsa è di tipo "ToolbarButton" con attiva la seguente proprietà
-
-```
-"isDropdown": true
-```
-
-nel tag "items" andremo ad aggiungere una lista di risorse di tipo "MenuItem".
-Il tipo di risorsa "MenuItem" descrive le voci dei bottoni di tipo dropdown.
-
-
-
