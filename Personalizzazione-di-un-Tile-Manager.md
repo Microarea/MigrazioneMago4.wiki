@@ -134,3 +134,6 @@ Con questa registrazione, si definisce il collegamento tra:
 * il nuovo file tbjson creato contenente la descrizione della nostra personalizzazione
 * il file tbjson più esterno contenente la descrizione del layout del server document
 
+Nel tag "name" indichiamo il namespace del nuovo file json che descrive la nostra personalizzazione.
+
+Nel tag "server" indichiamo l'ultimo token del namespace del file json che descrive il layout del server document.
