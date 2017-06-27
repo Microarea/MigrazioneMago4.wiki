@@ -106,15 +106,16 @@ Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi 
 }
 ```
 Vediamo uno per uno i tag json:
+
 | tag| descrizione |
 |    :--    |     :--  | 
-| activation| Può contenere una condizione di tipo booleano oppure una funzione "Defined('myVar')" che stabilisce quando il bottone deve essere aggiunto alla Toolbar. Nel caso dei Client Document occorre usare la funzione "Defined('myVar')" dove myVar è una variabile di tipo _DataBool_ che viene dichiarata, valorizzata e registrata nel Client Document. | 
-| icon| Contiene una stringa relativa al namespace dell'immagine che si vuole assegnare al proprio bottone. | 
-| id| ID identificativo del proprio bottone. | 
-| name| Contiene una stringa che verrà usata per comporre il namespace del bottone. | 
-| text| Contiene una stringa che verrà usata come testo da visualizzare sul bottone. | 
-| hint| Contiene una stringa che verrà usata come tooltip del bottone. | 
-| type| Nel caso del bottone di Toolbar, questo tag viene valorizzato con la parola chiave "ToolbarButton". | 
+| activation | Può contenere una condizione di tipo booleano oppure una funzione "Defined('myVar')" che stabilisce quando il bottone deve essere aggiunto alla Toolbar. Nel caso dei Client Document occorre usare la funzione "Defined('myVar')" dove myVar è una variabile di tipo _DataBool_ che viene dichiarata, valorizzata e registrata nel Client Document. | 
+| icon | Contiene una stringa relativa al namespace dell'immagine che si vuole assegnare al proprio bottone. | 
+| id | ID identificativo del proprio bottone. | 
+| name | Contiene una stringa che verrà usata per comporre il namespace del bottone. | 
+| text | Contiene una stringa che verrà usata come testo da visualizzare sul bottone. | 
+| hint | Contiene una stringa che verrà usata come tooltip del bottone. | 
+| type | Nel caso del bottone di Toolbar, questo tag viene valorizzato con la parola chiave "ToolbarButton". | 
 
 * Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
 
@@ -130,4 +131,9 @@ Vediamo uno per uno i tag json:
 Con questa registrazione, si definisce il collegamento tra:
 * il nuovo file tbjson creato contenente la descrizione della nostra personalizzazione
 * il file tbjson più esterno contenente la descrizione del layout del server document
+
+
+Nel tag "name" indichiamo il namespace del nuovo file json che descrive la nostra personalizzazione.
+
+Nel tag "server" indichiamo l'ultimo token del namespace del file json che descrive il layout del server document.
 
