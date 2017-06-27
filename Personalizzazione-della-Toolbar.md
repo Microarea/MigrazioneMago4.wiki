@@ -68,7 +68,7 @@ REGISTER_MASTER_JSON_TEMPLATE (szDefaultViewMode, DReceipt, IDD_SALE_DOCUMENT)
 
 Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_SALE_DOCUMENT.tbjson descrive il layout della Ricevuta Fiscale. 
 
-Siccome il file IDD_SALE_DOCUMENT.tbjson descrive il layout di tutti i documenti di vendita, escluso il documento di Trasferimento tra depositi, dovremo ricordarci di usare il tag "activation" per abilitare la visibilità del bottone solo quando è attivo il Client Document. In altre parole, questo tag servirà a visualizzare il bottone solo nella Ricevuta Fiscale e non i tutti i documenti che usano il layout definito nel file IDD_SALE_DOCUMENT.tbjson.
+>:information_source: **Nota**: Siccome il file IDD_SALE_DOCUMENT.tbjson descrive il layout di tutti i documenti di vendita, escluso il documento di Trasferimento tra depositi, dovremo ricordarci di usare il tag "activation" per abilitare la visibilità del bottone solo quando è attivo il Client Document. In altre parole, questo tag servirà a visualizzare il bottone solo nella Ricevuta Fiscale e non i tutti i documenti che usano il layout definito nel file IDD_SALE_DOCUMENT.tbjson.
 
 La toolbar viene definita in json quando si descrive la risorsa di tipo "Frame".
 Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento alle risorse json di tipo "Frame" definite in Task Builder. Vi elenchiamo le principali qui di seguito:
