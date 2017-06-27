@@ -7,7 +7,7 @@
     * [[Dal formato rc al json|Dal formato rc al json]]
     * [[Binding dei dati|Binding dei dati]]
 * [[Outline documento|Outline documento]]
-* Come personalizzare ERP in Json
+* [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
     * [[Aggiungere un Tile Group|Personalizzazione di un Tile Manager]]
     * [[Aggiungere una Tile Dialog|Personalizzazione di un Tile Group]]
     * [[Aggiungere un bottone|Personalizzazione della Toolbar]]
