@@ -94,7 +94,7 @@ Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi 
 }
 ```
 
-Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto nel tabber degli Articoli. Per inserire la nostra Tab Dialog, dovremo aggiungere il tag "items" per riferirci al file json in cui abbiamo descritto la Tab Dialog _CCollectionItemsTabDlg_.
+Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto nel tabber degli Articoli. Per inserire la nostra Tab Dialog, dovremo aggiungere il tag "items" nella descrizione del Tile Group e aggiungere il riferimento al file json in cui abbiamo descritto la Tab Dialog _CCollectionItemsTabDlg_.
 
 
 ```c++
