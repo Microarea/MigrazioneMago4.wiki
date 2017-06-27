@@ -9,7 +9,6 @@ Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++
 In Mago.net la personalizzazione viene gestita in C++ nel metodo Customize del Client Document:
 
 ```C++
-//-------------------------------------------------------------
 void CDComicsReceipt::Customize()
 {
 	AddButton
@@ -62,8 +61,11 @@ REGISTER_MASTER_JSON_TEMPLATE (szDefaultViewMode, DReceipt, IDD_SALE_DOCUMENT)
 ```
 
 Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_SALE_DOCUMENT.tbjson descrive il layout della Ricevuta Fiscale.
+
 La toolbar viene aggiunta in json quando si descrive la risorsa di tipo "Frame".
-Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli oggetti "Frame" definiti da Task Builder. Infatti troverete il seguente tag a seconda del tipo di frame che si vuole usare:
+Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli oggetti "Frame" definiti in Task Builder. 
+
+Nei file json relativi alle frame dei documenti di ERP troverete infatti il seguente tag a seconda del tipo documento:
 
 ```
 "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME"
@@ -74,16 +76,12 @@ Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli ogget
 "href": "M.Framework.TbGes.TBActivityDocument.IDD_TB_ACTIVITY_FRAME"
 ```
 
-All'interno di questi file, definiti in Task Builder, si aggiunge il riferimento ad un oggetto Toolbar. Prendiamo come esempio il documento di vendita: il suo layout estende la descrizione della frame IDD_MASTER_FRAME.
+All'interno di questi file, viene gestita da Task Builder la descrizione dell'oggetto Toolbar. Prendiamo come esempio il documento di vendita: il suo layout fa riferimento alla descrizione della frame IDD_MASTER_FRAME.
 
-La toolbar usata nella frame IDD_MASTER_FRAME è definita in Task Builder nel seguente modo:
+La toolbar usata nella frame IDD_MASTER_FRAME è descritta nel file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR". A noi interessa recuperare il tag "id":
 
 ```
-"items": [
-	   {
-		"href": "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR"
-	   }
-	]
+"id": "IDD_EXTDOC_TOOLBAR"
 ```
 
 Una volta individuato l'id della risorsa da personalizzare, in questo caso IDD_EXTDOC_TOOLBAR, possiamo procedere con la descrizione del bottone che vogliamo aggiungervi attraverso il nostro Client Document.
@@ -101,15 +99,22 @@ Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi 
       "id": "ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED",
       "name": "RicercatoreFumettiDaConsegnare",
       "text": "Carica Fumetti",
+      "hint": "Carica Fumetti",
       "type": "ToolbarButton"
     }
   ]
 }
 ```
 Vediamo uno per uno i tag json:
-** activation
-** icon
-
+| tag| descrizione |
+|    :--    |     :--  | 
+| activation| Può contenere una condizione di tipo booleano oppure una funzione "Defined('myVar')" che stabilisce quando il bottone deve essere aggiunto alla Toolbar. Nel caso dei Client Document occorre usare la funzione "Defined('myVar')" dove myVar è una variabile di tipo _DataBool_ che viene dichiarata, valorizzata e registrata nel Client Document. | 
+| icon| Contiene una stringa relativa al namespace dell'immagine che si vuole assegnare al proprio bottone. | 
+| id| ID identificativo del proprio bottone. | 
+| name| Contiene una stringa che verrà usata per comporre il namespace del bottone. | 
+| text| Contiene una stringa che verrà usata come testo da visualizzare sul bottone. | 
+| hint| Contiene una stringa che verrà usata come tooltip del bottone. | 
+| type| Nel caso del bottone di Toolbar, questo tag viene valorizzato con la parola chiave "ToolbarButton". | 
 
 * Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
 
