@@ -2,108 +2,176 @@
 
 In questa pagina vi forniremo le istruzioni da seguire per migrare l'inserimento di un bottone nella toolbar di documento.
 
-La toolbar in Mago.net corrispondeva ad un oggetto descritto in C++ mentre adesso viene descritta in json.
+La toolbar in Mago.net corrisponde ad un oggetto descritto in C++ mentre adesso viene descritta in json come una risorsa di tipo "Toolbar".
 
-Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++ _CDCollectionItems_ che aggiunge un bottone alla toolbar anagrafica degli Articoli di Mago. 
+Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++ _CDComicsReceipt_ che aggiunge un bottone alla toolbar del documento di vendita di Ricevuta Fiscale di Mago. 
 
 In Mago.net la personalizzazione viene gestita in C++ nel metodo Customize del Client Document:
 
 ```C++
-//-----------------------------------------------------------------------------
-void CDCollectionItems::Customize()
+void CDComicsReceipt::Customize()
 {
-	AddButton(ID_COLLECTION_BUTTON, IMGSET_USER, _NS_TOOLBARBTN("Collections"));
+	AddButton
+	(
+		ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED, 
+		IMGSET_CREATE_DOCUMENT4, 
+		_NS_TOOLBARBTN("RicercatoreFumettiDaConsegnare")
+	);
 }
 ```
 
-# Come personalizzare un tabber in json
+Le immagini in Mago4 sono in formato "png", per cui dovrete convertire il loro formato.
+Se volete, potete cercare nella cartella "ERP\Core\Files\Images" un'immagine alternativa.
+
+
+# Come personalizzare la toolbar in json
 
 Partendo dall'esempio illustrato nel paragrafo precedente, iniziamo a convertire il codice C++ in json.
 
-Descrivete in json la vostra Tab Dialog. Questo equivale a:
-* tradurre le istruzioni di AddLink del codice C++ in codice json come spiegato alla pagina 
-[Binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati)
-* promuovere la vostra Tab Dialog in una risorsa json di tipo "tile"
+* Rimuovete o commentate il codice C++ relativo all'inserimento del bottone ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED.
 
-* Una volta descritta in json la risorsa, rimuovete o commentate il codice C++ relativo all'inserimento della Tab Dialog _CCollectionItemsTabDlg_.
+* Rimuovete o commentate le definizioni dei tooltip dei bottoni che il tool RC2Json ha riportato nel file hjson che sta insieme ai sorgenti. Nel nostro caso elimineremo il seguente codice:
 
-* Create un nuovo file di formato tbjson in cui andremo a tradurre l'istruzione di _AddTabDialog_ appena commentata.
-Il nuovo file json lo inserite nella cartella in cui sono già presenti i json relativi alla Tab Dialog _CCollectionItemsTabDlg_.
+``` C++
+//-------------------------------------------------------------------
+//Strings:
+//-------------------------------------------------------------------
+#ifdef _COMICS_COMICSDOCUMENTS_EXT
+static UINT IDS_ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED = 
+       GET_IDS
+       (
+              ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED, 
+              _TB_STRING("Carica Fumetti\nCarica Fumetti"), 
+              L"\\Comics\\Comics\\Documents\\UICDComicsReceipt.hjson"
+       );
+#endif
+```
 
-Vediamo cosa deve contenere questo file che chiamiamo IDD_COLLECTION_ITEMS.tbjson.
+* Create un nuovo file di formato tbjson e uno hjson in cui andremo a tradurre l'istruzione di _AddButton_ appena commentata.
+Il nuovo file json lo inserite nella cartella "JsonForms" all'interno della cartella relativa alla descrizione del vostro Client Document presente in ModuleObjects. Nel nostro verticale di esempio, il nuovo file json lo salviamo in: "Standard\Applications\Comics\Comics\ModuleObjects\CDComicsReceipt\JsonForms".
+
+Vediamo cosa deve contenere questo file che chiamiamo IDD_COMICS_SEARCH_RECEIPT.tbjson.
 
 Il file inizia definendo l'id della risorsa che si vuole personalizzare. 
-Nel nostro caso vogliamo personalizzare il tabber presente nell'anagrafica degli Articoli. 
-Cerchiamo nel file interface del modulo Items, la registrazione del nostro Server Document **DItems**:
+Nel nostro caso vogliamo personalizzare la toolbar presente nel documento di vendita "Ricevuta Fiscale".
+Cerchiamo nel file interface del modulo Sales, la registrazione del nostro Server Document **DReceipt**:
 
 ```c++
-REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DItems, IDD_ITEMS)
+REGISTER_MASTER_JSON_TEMPLATE (szDefaultViewMode, DReceipt, IDD_SALE_DOCUMENT)
 ```
 
-Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_ITEMS.tbjson descrive il layout dell'anagrafica articoli. 
-Il Tile Manager viene solitamente definito nel file json che descrive la "View", per cui apriamo il file IDD_ITEMS_VIEW.tbjson e recuperiamo l'id del tabber da personalizzare: 
+Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_SALE_DOCUMENT.tbjson descrive il layout della Ricevuta Fiscale.
+
+La toolbar viene aggiunta in json quando si descrive la risorsa di tipo "Frame".
+Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli oggetti "Frame" definiti in Task Builder. 
+
+Nei file json relativi alle frame dei documenti di ERP troverete infatti il seguente tag a seconda del tipo documento:
 
 ```
-"id": "IDC_ITM_TABDLG_MISC"
+"href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME"
+"href": "M.Framework.TbGes.TbGes.IDD_FINDER_FRAME"
+"href": "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME"
+"href": "M.Framework.TbGes.TbGes.IDD_BATCH_FRAME"
+"href": "M.Framework.TbGes.BSP.IDD_BSP_FRAME"
+"href": "M.Framework.TbGes.TBActivityDocument.IDD_TB_ACTIVITY_FRAME"
 ```
 
-Una volta definito l'id della risorsa da personalizzare, nel tag "items" dovremo fornire la descrizione json degli elementi che vogliamo aggiungere al Tile Manager. 
-Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "TileManager" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "TileGroup". Quindi aggiungiamo le seguenti descrizioni: 
+All'interno di questi file, viene gestita da Task Builder la descrizione dell'oggetto Toolbar. Prendiamo come esempio il documento di vendita: il suo layout fa riferimento alla descrizione della frame IDD_MASTER_FRAME.
+
+La toolbar usata nella frame IDD_MASTER_FRAME è descritta nel file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR". A noi interessa recuperare il tag "id":
+
+```
+"id": "IDD_EXTDOC_TOOLBAR"
+```
+
+Una volta individuato l'id della risorsa da personalizzare, in questo caso IDD_EXTDOC_TOOLBAR, possiamo procedere con la descrizione del bottone che vogliamo aggiungervi attraverso il nostro Client Document.
+
+Usiamo il tag "items" per fornire la descrizione json degli elementi che vogliamo aggiungere alla Toolbar. 
+Il tag "items" corrisponde ad una lista di elementi. Il tipo di questi elementi dipende dal tipo di risorsa su cui si lavora. In questo caso la risorsa è un oggetto di tipo "Toolbar" e quindi nel tag "items" dovremo definire uno o più oggetti di tipo "ToolbarButton". Il contenuto del nostro file sarà il seguente: 
 
 ```
 {
-  "id": "IDC_ITM_TABDLG_MISC",
+  "id": "ID_EXTDOC_TOOLBAR_MAIN",
   "items": [
     {
-      "type": "TileGroup", // tipo risorsa
-      "id": "IDD_TG_COLLECTION_ITEMS", 
-      "hint": "Collections", 
-      "icon": "Image.Comics.Comics.Images.25x25.Collections.png",
-      "layoutType": 4 /*VBOX*/, 
-      "width": 300,
-      "height": 300
+      "activation": "Defined('CDComicsbIsActive')",
+      "icon": "Image.ERP.Core.Images.25x25.LoadDocument.png",
+      "id": "ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED",
+      "name": "RicercatoreFumettiDaConsegnare",
+      "text": "Carica Fumetti",
+      "hint": "Carica Fumetti",
+      "type": "ToolbarButton"
     }
   ]
 }
 ```
+Vediamo uno per uno i tag json:
 
-Arrivati fino a qui, abbiamo semplicemente inserito un nuovo Tile Group vuoto nel tabber degli Articoli. Per inserire la nostra Tab Dialog, dovremo aggiungere il tag "items" per riferirci al file json in cui abbiamo descritto la Tab Dialog _CCollectionItemsTabDlg_.
-
-
-```c++
-{
-  "id": "IDC_ITM_TABDLG_MISC",
-  "items": [
-    {
-      "type": "TileGroup",
-      "id": "IDD_TG_COLLECTION_ITEMS",
-      "name": "Collections",
-      "hint": "Collections",
-      "icon": "Image.Comics.Comics.Images.25x25.Collections.png",
-      "layoutType": 4 /*VBOX*/,
-      "width": 300,
-      "height": 300,
-      "items": [ 
-        {
-          "href": "D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS_TAB_DLG" 
-        }
-    ]
-}
-```
+| tag| descrizione |
+|    :--    |     :--  | 
+| activation | Può contenere una condizione di tipo booleano oppure una funzione "Defined('myVar')" che stabilisce quando il bottone deve essere aggiunto alla Toolbar. Nel caso dei Client Document occorre usare la funzione "Defined('myVar')" dove myVar è una variabile di tipo _DataBool_ che viene dichiarata, valorizzata e registrata nel Client Document. | 
+| icon | Contiene una stringa relativa al namespace dell'immagine che si vuole assegnare al proprio bottone. | 
+| id | ID identificativo del proprio bottone. | 
+| name | Contiene una stringa che verrà usata per comporre il namespace del bottone. | 
+| text | Contiene una stringa che verrà usata come testo da visualizzare sul bottone. | 
+| hint | Contiene una stringa che verrà usata come tooltip del bottone. | 
+| type | Nel caso del bottone di Toolbar, questo tag viene valorizzato con la parola chiave "ToolbarButton". | 
 
 * Ora che abbiamo completato la descrizione json, dobbiamo registrare questa personalizzazione nel file ClientDocumentObjects.xml presente nella cartella ModuleObject:
 
 
 ```xml
-<ClientForms>
+  <ClientForms>
     <ClientForm 
-          name="D.Comics.Comics.CDCollectionItems.IDD_COLLECTION_ITEMS" 
-          server="IDD_ITEMS"
-    />
-</ClientForms>
+        name="D.Comics.Comics.CDComicsReceipt.IDD_COMICS_SEARCH_RECEIPT" 
+        server="IDD_SALE_DOCUMENT"/>
+  </ClientForms>
 ```
 
 Con questa registrazione, si definisce il collegamento tra:
 * il nuovo file tbjson creato contenente la descrizione della nostra personalizzazione
 * il file tbjson più esterno contenente la descrizione del layout del server document
+
+
+Nel tag "name" indichiamo il namespace del nuovo file json che descrive la nostra personalizzazione.
+
+Nel tag "server" indichiamo l'ultimo token del namespace del file json che descrive il layout del server document.
+
+
+# Personalizzare un bottone dropdown di Toolbar
+
+Nel nostro esempio, abbiamo aggiunto da Client Document un bottone relativo ad un travaso chiamato "Carica Fumetti" al documento di vendita di Ricevuta Fiscale. 
+
+Con la revisione della UX di Mago4, tutti i travasi sono organizzati nel bottone di Toolbar "Carica" di tipo dropdown.
+Per seguire la filosofia di Mago4, potremmo quindi personalizzare il bottone "Carica" piuttosto che aggiungere un nuovo bottone alla toolbar. 
+
+Sono da seguire tutte le istruzioni descritte in dettaglio al paragrafo precedente. L'unica differenza la troviamo nel contenuto del file tbjson che descrive il tipo di personalizzazione da apportare al layout del server document. 
+
+Vediamo quindi come deve cambiare il contenuto del file IDD_COMICS_SEARCH_RECEIPT.tbjson:
+
+```
+{
+  "id": "ID_INVOICE_DOC_LOAD_DOCUMENT",
+  "items": [
+    {
+      "activation": "Defined('CDComicsbIsActive')",
+      "id": "ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED",
+      "text": "Carica Fumetti",
+      "type": "MenuItem"
+    }
+  ]
+}
+```
+
+In questo caso, non personalizziamo più la Toolbar ma il bottone "Carica" identificato dall'id ID_INVOICE_DOC_LOAD_DOCUMENT. 
+Siccome questa risorsa è di tipo "ToolbarButton" con attiva la seguente proprietà
+
+```
+"isDropdown": true
+```
+
+nel tag "items" andremo ad aggiungere una lista di risorse di tipo "MenuItem".
+Il tipo di risorsa "MenuItem" descrive le voci dei bottoni di tipo dropdown.
+
+
 
