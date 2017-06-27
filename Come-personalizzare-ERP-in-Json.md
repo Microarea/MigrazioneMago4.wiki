@@ -20,4 +20,4 @@ Nel caso in cui la vostra personalizzazione riguardasse un sottoinsieme di una f
 
 La funzione "Defined('myVar')" prende in input una variabile myVar di tipo booleano che va dichiarata, valorizzata e registrata nel proprio Client Document. In questo modo, si è certi che la parte grafica descritta in json verrà caricata solo sul server document sul quale si è registrato il proprio Client Document e non su tutta la famiglia.
 
-Per un esempio pratico di questo caso, vedere la pagina (Personalizzazione della Toolbar)[https://github.com/Microarea/MigrazioneMago4/wiki/Personalizzazione-della-Toolbar#come-personalizzare-la-toolbar-in-json]
+Andare alla pagina [Personalizzazione della Toolbar](https://github.com/Microarea/MigrazioneMago4/wiki/Personalizzazione-della-Toolbar#come-personalizzare-la-toolbar-in-json) per vedere un esempio di applicazione di questo tag.
