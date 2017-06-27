@@ -5,6 +5,7 @@ Se abbiamo seguito i passi proposti in questa pagina [Migrazione da TB.net a TB 
 
 [[screenshots/EasyStudioJSonPrCtrl.png]]
 
+nel
 questa azione equivale all'aggiunta dell'attributo  "controlClass"
 
 [[screenshots/ClassType.png]]
