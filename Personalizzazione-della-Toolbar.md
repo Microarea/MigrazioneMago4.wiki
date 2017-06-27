@@ -68,19 +68,17 @@ REGISTER_MASTER_JSON_TEMPLATE (szDefaultViewMode, DReceipt, IDD_SALE_DOCUMENT)
 
 Dalla seguente registrazione, capiamo dal terzo parametro della macro REGISTER_MASTER_JSON_TEMPLATE che il file IDD_SALE_DOCUMENT.tbjson descrive il layout della Ricevuta Fiscale.
 
-La toolbar viene aggiunta in json quando si descrive la risorsa di tipo "Frame".
-Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento agli oggetti "Frame" definiti in Task Builder. 
-
-Nei file json relativi alle frame dei documenti di ERP troverete infatti il seguente tag a seconda del tipo documento:
+La toolbar viene definita in json quando si descrive la risorsa di tipo "Frame".
+Nei documenti di ERP, nella maggior parte dei casi, si fa riferimento alle risorse json di tipo "Frame" definite in Task Builder. Vi elenchiamo le principali qui di seguito:
 
 | href | descrizione |
 |    :--    |     :--  | 
-| "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME" |  Questo tipo di frame viene usata nei documenti che derivano da _CAbstractFormDoc_ | 
-| "M.Framework.TbGes.TbGes.IDD_FINDER_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CFinderDoc_ | 
-| "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CWizardFormDoc_ | 
-| "M.Framework.TbGes.TbGes.IDD_BATCH_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CAbstractFormDoc_ di tipo Batch Document| 
-| "M.Framework.TbGes.BSP.IDD_BSP_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CBusinessServiceProviderObj_ | 
-| "M.Framework.TbGes.TBActivityDocument.IDD_TB_ACTIVITY_FRAME" | Questo tipo di frame viene usata nei documenti che derivano da _CTBActivityDocument_ | 
+| IDD_MASTER_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ | 
+| IDD_BATCH_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ di tipo Batch Document | 
+| IDD_WIZARD_FRAME | frame usata nelle derivazioni da _CWizardFormDoc_ | 
+| IDD_FINDER_FRAME | frame usata nelle derivazioni da _CFinderDoc_ | 
+| IDD_BSP_FRAME | frame usata nelle derivazioni da _CBusinessServiceProviderObj_ | 
+| IDD_TB_ACTIVITY_FRAME | frame usata nelle derivazioni da _CTBActivityDocument_ | 
 
 All'interno di questi file, viene gestita da Task Builder la descrizione dell'oggetto Toolbar. Prendiamo come esempio il documento di vendita: il suo layout fa riferimento alla descrizione della frame IDD_MASTER_FRAME.
 
