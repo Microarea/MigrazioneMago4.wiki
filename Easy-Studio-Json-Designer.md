@@ -31,7 +31,7 @@ guardando nelle proprieta':
 Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma, da Mago e infine registrati nel verticale (come indicato..@@TODO), filtrati in base alla compatibilita' con il tipo indicato dall'attributo  "type":
 
 
-[[screenshots/ControlFamilies.png]]
+[[screenshots/ClassTypeCombo.png]]
 
 
 Nel sorgente l'AddLink da sostituire e'la seeguente quindi la scelta della class type sara' "String Edit"
