@@ -9,7 +9,7 @@ Partiamo da questo esempio: abbiamo un Client Document definito nella classe C++
 In Mago.net la personalizzazione viene gestita in C++ nel metodo Customize del Client Document:
 
 ```C++
-//-----------------------------------------------------------------------------
+//-------------------------------------------------------------
 void CDComicsReceipt::Customize()
 {
 	AddButton
