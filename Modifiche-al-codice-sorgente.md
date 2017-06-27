@@ -1,5 +1,5 @@
 Nonostante la solution dell’applicazione abbia compilato correttamente, suggeriamo di applicare subito alcune modifiche al proprio codice allo scopo di supportare alcune nuove funzionalità.  
-TaskBuilder Studio e Mago4 implementano alcune nuove caratteristiche e ne hanno modificate alcune altre, analizzaimo in dettaglio le principali.
+TaskBuilder Studio e Mago4 implementano alcune nuove caratteristiche e ne hanno modificate alcune altre, analizziamo in dettaglio le principali.
 
 ## TBGuid obbligatorio sulle tabelle di tipo master
 Diventa ora indispensabile avere un campo univoco, detto `TBGuid`, in ogni tabella di tipo master. La gestione di tale campo è completamente demandata al framework una volta che si registra una tabella come master. Una tabella è master quando su di essa sarà definito un `DBTMaster` con o senza dei `DBTSlave` o `DBTSlaveBuffered`. Per indicare che una tabella è master è necessario utilizzare l’attributo `mastertable = ’true’` nel suo corrispondente nodo di definizione contentuo nel file `DatabaseObjects.xml` del modulo di appartenenza.
