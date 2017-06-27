@@ -150,6 +150,28 @@ Sono da seguire tutte le istruzioni descritte in dettaglio al paragrafo preceden
 Vediamo quindi come deve cambiare il contenuto del file IDD_COMICS_SEARCH_RECEIPT.tbjson:
 
 ```
+{
+  "id": "ID_INVOICE_DOC_LOAD_DOCUMENT",
+  "items": [
+    {
+      "activation": "Defined('CDComicsbIsActive')",
+      "id": "ID_RECLASS_BTN_RESEARCH_COMICS_TO_BE_DELIVERED",
+      "text": "Carica Fumetti",
+      "type": "MenuItem"
+    }
+  ]
+}
+```
+
+In questo caso, non personalizziamo più la Toolbar ma il bottone "Carica" identificato dall'id ID_INVOICE_DOC_LOAD_DOCUMENT. 
+Siccome questa risorsa è di tipo "ToolbarButton" con attiva la seguente proprietà
 
 ```
+"isDropdown": true
+```
+
+nel tag "items" andremo ad aggiungere una lista di risorse di tipo "MenuItem".
+Il tipo di risorsa "MenuItem" descrive le voci dei bottoni di tipo dropdown.
+
+
 
