@@ -27,7 +27,7 @@ Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sosti
 Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostituire la classe che derivava da CWizardFormView
 
 
-```Json
+```
 {
   "id": "IDD_MY_WIZARD_VIEW",
   "type": 1, //View
@@ -52,7 +52,7 @@ Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostitu
 
 Creare un file IDD_WIZARD_TAB_DIALOG.tbjson che descrive la Wizard Tab Dialog e andrà a sostituire la classe che prima derivava da CWizardTabDialog. Nel layout della Wizard Tab Dialog ora aggiungiamo il Tile Group e non facciamo più gli AddLink ai campi.
 
-```Json
+```
 {
   "id": "IDD_WIZARD_TAB_DIALOG",
   "type": 66, //View
@@ -80,7 +80,7 @@ Creare un file IDD_WIZARD_TAB_DIALOG.tbjson che descrive la Wizard Tab Dialog e 
 Creare un file IDD_TILE_DIALOG.tbjson che descrive la Tile Dialog che andrà inserita nel Tile Group contenuto nella Wizard Tab Dialog descritta in json al passo precedente.
 
 
-```Json
+```
 {
   "id": "IDD_TILE_DIALOG",
   "type": "Tile",
