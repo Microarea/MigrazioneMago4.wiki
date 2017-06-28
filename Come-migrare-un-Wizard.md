@@ -2,7 +2,7 @@
 
 1) La classe del documento che prima derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_
 2) Il layout è definito interamente in json
-3) Registrare nel file interface il documento collegato al relativo file json
+3) Cambiare la registrazione del documento nel file di interface
 
 Vediamo nel dettaglio i passi 2 e 3.
 
