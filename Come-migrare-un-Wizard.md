@@ -4,9 +4,9 @@
 2) Il layout è definito interamente in json
 3) Registrare nel file interface il documento collegato al relativo file json
 
-Vediamo nel dettaglio questi passi.
+Vediamo nel dettaglio i passi 2 e 3.
 
-# Il layout è definito interamente in json
+## Come organizzare i file json
 
 Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima derivava da CWizardBatchFrame
 
