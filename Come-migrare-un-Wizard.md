@@ -10,7 +10,7 @@ Vediamo nel dettaglio i passi 2 e 3.
 
 Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima derivava da CWizardBatchFrame
 
-```Json
+```
 {
   "href": "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME",
   "wizard": true,
