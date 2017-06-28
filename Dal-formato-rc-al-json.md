@@ -10,6 +10,32 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 * le linee guida sull'utilizzo dello strumento RC2Json 
 * una sezione wiki dedicata al passaggio al nuovo formato json
 
+Il tool RC2Json può essere eseguito da Command Line oppure da Visual Studio. 
+
+### Da Prompt dei comandi
+
+Da Prompt dei comandi, posizionarsi nella cartella con l'eseguibile RC2Json-CE.
+
+Eseguire il comando: RC2Json-CE /rc [path della propria solution]
+
+Per esempio: 
+```
+RC2Json-CE /rc C:\Development\Standard\Applications\Comics
+```
+
+inserire immagine
+
+### Da Visual Studio
+
+Aprire e compilare la solution RC2Json-CE da Visual Studio.
+
+Aggiungere i seguenti parametri di esecuzione per la generazione dei file json:
+* /rc
+* path della vostra solution, per esempio: C:\Development\Standard\Applications\Comics
+
+inserire immagine
+
+
 ## Rimozione dei file hrc e rc
 
 Una volta eseguito il tool RC2Json, troverete tanti nuovi file hjson/tbjson quanti sono i file hrc/rc del vostro progetto. I nomi dei file generati sono gli stessi dei vostri file hrc/rc. 
