@@ -1,9 +1,14 @@
 # Migrazione Wizard
 
-* La classe del documento che prima derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_
-* Il layout è definito interamente in json
+1) La classe del documento che prima derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_
+2) Il layout è definito interamente in json
+3) Registrare nel file interface il documento collegato al relativo file json
 
-Creare un file IDD_XXX_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima derivava da CWizardBatchFrame
+Vediamo nel dettaglio questi passi.
+
+# Il layout è definito interamente in json
+
+Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima derivava da CWizardBatchFrame
 
 ```Json
 {
@@ -19,12 +24,12 @@ Creare un file IDD_XXX_FRAME.tbjson che descrive la frame e andrà a sostituire 
 }
 ```
 
-Creare un file IDD_XXX_VIEW.tbjson che descrive la view e andrà a sostituire la classe che derivava da CWizardFormView
+Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostituire la classe che derivava da CWizardFormView
 
 
 ```Json
 {
-  "id": "IDD_XXX_VIEW",
+  "id": "IDD_MY_WIZARD_VIEW",
   "type": 1, //View
   "text": "Benvenuti nel wizard",
   "name": "MyName",
@@ -94,4 +99,17 @@ Creare un file IDD_TILE_DIALOG.tbjson che descrive la Tile Dialog che andrà ins
    }
   ]
 }
+```
+
+## Registrazione documento 
+	
+Modificare la registrazione del proprio documento fatta nel file interface. Non vanno più indicate le classi C++ che descrivono il layout di View e Frame perché non esistono più. Al suo posto dovrà essere indicato il nome del file json che descrive l'intero layout di documento.
+ 
+```c++	
+REGISTER_MASTER_JSON_TEMPLATE
+(
+    szDefaultViewMode,
+    BDMyWizard,
+    IDD_MY_WIZARD_FRAME
+)
 ```
