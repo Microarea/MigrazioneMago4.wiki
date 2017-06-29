@@ -1,6 +1,8 @@
-In questa pagina vediamo come effetuare il binding dei dati utilizzando [EasyStudio designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx).
+In questa pagina vediamo come effetuare il binding dei dati utilizzando EasyStudio Designer.
 
-Se abbiamo seguito i passi proposti alla pagina [dal formato rc al json](https://github.com/Microarea/MigrazioneMago4/wiki/Dal-formato-rc-al-json), a questo punto del porting, i file json generati non contengono nessun rifermento al binding del dato.
+Alla pagina [EasyStudio designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx) troverete le istruzioni necessarie per l’installazione e l’uso di questo strumento.
+
+Se siamo arrivati fino a qui seguendo le istruzioni fornite nelle pagine precedenti, a questo punto del porting, i file json generati non contengono nessun rifermento al binding del dato.
 
 ## Promozione di un Control 
 
