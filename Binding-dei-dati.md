@@ -35,6 +35,12 @@ Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Easy-Studio-Json-Designer). Oppure senza usare l'editor, si può lavorare direttamente sul codice json. Fate attenzione al fatto che il linguaggio json è case sensitive.
 
+Se scegliete la prima strada, lo strumento M4Controls-CE vi proporrà un primo aggiornamento dei file tbjson con i tag relativi al binding dei dati. Dopo averlo usato, dovrete confrontare il risultato proposto dal tool con il vostro codice C++. 
+
+Se scegliete la seconda strada, avete modo di visualizzare ogni maschera attraverso l'editor Json. Con l'editor potrete estendere i vostri file json riportando tutte le proprietà definite nel codice C++. 
+
+Indipendentemente dalla strada che sceglierete di seguire, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le proprietà definite in C++.
+
 # Binding dei dati
 
 Dobbiamo eliminare ogni singolo AddLink dal codice C++, per cui iniziamo a vedere come tradurre la seguente istruzione:
