@@ -35,7 +35,8 @@ Nel nostro esempio, scriveremo i seguenti parametri:
 ```
 /rc C:\Development\Standard\Applications\Comics
 ```
-inserire immagine
+
+[[screenshots/rc2jsonParametri.png]]
 
 
 ## Rimozione dei file hrc e rc
