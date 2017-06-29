@@ -15,23 +15,26 @@ Supponiamo che il nostro verticale di nome "Comics" sia salvato in "C:\Developme
 
 ### Da Prompt dei comandi
 
-* Aprire il Prompt dei comandi e posizionarsi nella cartella con l'eseguibile RC2Json-CE.
-* Eseguire il comando: RC2Json-CE /rc [path della propria solution]
+1) Aprire il Prompt dei comandi
+2) Posizionarsi nella cartella in cui avete salvato l'eseguibile RC2Json-CE
+3) Eseguire il comando: RC2Json-CE /rc [path della propria solution]
 
 Nel nostro esempio, scriveremo il seguente comando:
 ```
 RC2Json-CE /rc C:\Development\Standard\Applications\Comics
 ```
 
-inserire immagine
-
 ### Da Visual Studio
 
 1) Aprire e compilare la solution RC2Json-CE da Visual Studio
 2) Aggiungere i seguenti parametri di esecuzione per la generazione dei file json:
-   1) /rc
-   1) path della vostra solution
+   * /rc
+   * path della vostra solution
 
+Nel nostro esempio, scriveremo i seguenti parametri:
+```
+/rc C:\Development\Standard\Applications\Comics
+```
 inserire immagine
 
 
