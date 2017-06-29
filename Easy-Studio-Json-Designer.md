@@ -24,25 +24,30 @@ Nella sezione "Code Editor", sul generico control in esame, non sono indicati el
      }
 ````
 
-Le stesse informazioni sono riportate nel pannello laterale delle Proprietà:
-guardando nelle proprieta':
+Queste informazioni sono anche consultabili dal pannello laterale delle Proprietà:
 
 [[screenshots/ClassType.png]]
 
-Nel menu' a tendina e' possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma, da Mago e infine registrati nel verticale (come indicato [qui](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#tag-controlclass) ), filtrati in base alla compatibilita' con il tipo indicato dall'attributo  "type":
+Nel menù a tendina "Class Type" è possibile scegliere una delle possibili classi di controlli offerte dalla piattaforma e da Mago, filtrati in base alla compatibilità con il tipo indicato nell'attributo "type". 
 
 [[screenshots/ClassTypeCombo.png]]
 
-Nel sorgente l'AddLink da sostituire e' la seguente quindi la scelta della class type sara' "String Edit"
+Potrete vedere anche i vostri controlli una volta che li avrete registrati, come spiegato alla pagina [Binding dei dati\Control Class](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#tag-controlclass).
+
+Prendiamo come esempio la seguente istruzione di AddLink:
 
 ````
-	AddLink
-	(
-		IDC_COLLECTIONS_COLLECTION,
-		RDC(pMasterRecord, f_Collection),
-		RUNTIME_CLASS(CStrEdit)
-	);
+AddLink
+(
+	IDC_COLLECTIONS_COLLECTION,
+	RDC(pMasterRecord, f_Collection),
+	RUNTIME_CLASS(CStrEdit)
+);
+````
+Siccome nell'istruzione di AddLink si assegna il tipo "CStrEdit", il tag json "controlClass" dovrà essere valorizzato con il nome con cui Task Builder ha registrato tale classe. In questo caso:
+
+````
+"controlClass" : "StringEdit"
 ````
 
- Procedendo con lo stesso metodo, si prosegue con gli altri controlli.
-
+Alla pagina [Registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl) troverete tutte le registrazioni delle classi che derivano da CParsedCtrl messe a disposizione da Task Builder.
