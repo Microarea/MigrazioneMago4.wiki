@@ -36,7 +36,7 @@ Nel nostro esempio, scriveremo i seguenti parametri:
 /rc C:\Development\Standard\Applications\Comics
 ```
 
-[[screenshots/rc2jsonParametri.png]]
+[[screenshots/rc2jsonParametri.PNG]]
 
 
 ## Rimozione dei file hrc e rc
