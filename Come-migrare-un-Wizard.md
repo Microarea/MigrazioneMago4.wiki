@@ -1,12 +1,17 @@
-# Migrazione Wizard
+# Prima di iniziare
 
-1) La classe del documento che prima derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_
-2) Il layout è definito interamente in json
-3) Cambiare la registrazione del documento nel file di interface
+In questa pagina verranno descritti i passi da seguire per descrivere in json il layout di un documento di tipo Wizard.
 
-Vediamo nel dettaglio i passi 2 e 3.
+In sostanza quello che andrà fatto si riassume in questi due passi:
+1) Traduzione in formato tbjson delle classi che derivano da
+      1) _CWizardBatchFrame_
+      1) _CWizardFormView_
+      1) _CWizardTabDialog_
+2) Nella registrazione del documento, cambiare il riferimento alle classi C++ che descrivono il layout di Frame e View. Al loro posto, indicare il nome del file tbjson che descrive l'intero layout di documento.
 
-## Come organizzare i file json
+>:information_source: **Nota**: Se la classe del vostro Wizard derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_.
+
+# Come descrivere il layout in json
 
 Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima deriva da _CWizardBatchFrame_. Il contenuto del file sarà il seguente:
 
@@ -101,7 +106,7 @@ Creare un file IDD_TILE_DIALOG.tbjson che descrive la Tile Dialog che andrà ins
 }
 ```
 
-## Registrazione documento 
+# Registrazione documento 
 	
 Modificare la registrazione del proprio documento fatta nel file interface. 
 
