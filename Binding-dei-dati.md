@@ -1,7 +1,8 @@
 # Prima di iniziare
-In questa pagina presentiamo i vari step da seguire per riuscire ad eliminare tutto il codice inserito nei metodi:
-* BuildDataControlLinks
-* Customize
+In questa pagina presentiamo i vari step da seguire per eliminare le classi C++ che descrivono il layout dei nostri documenti.
+
+Il nostro obbiettivo è quello di descrivere il layout di un documento interamente nei file tbjson.
+Vedremo qui di seguito come tradurre in json le istruzioni di AddLink e AddColumn. 
 
 # Primi passi nel codice json
 
