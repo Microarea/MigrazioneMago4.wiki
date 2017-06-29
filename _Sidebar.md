@@ -7,7 +7,7 @@
     * [[Dal formato rc al json|Dal formato rc al json]]
     * [[Binding dei dati|Binding dei dati]]
 * [[Outline documento|Outline documento]]
-* Come migrare i documenti
+* [[Come migrare i documenti|Come migrare i documenti]]
 * [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
