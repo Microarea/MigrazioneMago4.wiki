@@ -11,14 +11,14 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 * una sezione wiki dedicata al passaggio al nuovo formato json
 
 Il tool RC2Json può essere eseguito da Command Line oppure da Visual Studio. 
+Supponiamo che il nostro verticale di nome "Comics" sia salvato in "C:\Development\Standard\Applications\Comics".
 
 ### Da Prompt dei comandi
 
-Da Prompt dei comandi, posizionarsi nella cartella con l'eseguibile RC2Json-CE.
+* Aprire il Prompt dei comandi e posizionarsi nella cartella con l'eseguibile RC2Json-CE.
+* Eseguire il comando: RC2Json-CE /rc [path della propria solution]
 
-Eseguire il comando: RC2Json-CE /rc [path della propria solution]
-
-Per esempio: 
+Nel nostro esempio, scriveremo il seguente comando:
 ```
 RC2Json-CE /rc C:\Development\Standard\Applications\Comics
 ```
@@ -27,11 +27,10 @@ inserire immagine
 
 ### Da Visual Studio
 
-Aprire e compilare la solution RC2Json-CE da Visual Studio.
-
-Aggiungere i seguenti parametri di esecuzione per la generazione dei file json:
-* /rc
-* path della vostra solution, per esempio: C:\Development\Standard\Applications\Comics
+1) Aprire e compilare la solution RC2Json-CE da Visual Studio
+2) Aggiungere i seguenti parametri di esecuzione per la generazione dei file json:
+   1) /rc
+   1) path della vostra solution
 
 inserire immagine
 
