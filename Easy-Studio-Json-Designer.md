@@ -51,3 +51,20 @@ Siccome nell'istruzione di AddLink si assegna il tipo "CStrEdit", il tag json "c
 ````
 
 Alla pagina [Registrazioni delle classi CParsedCtrl](https://github.com/Microarea/MigrazioneMago4/wiki/Registrazioni-delle-classi-CParsedCtrl) troverete tutte le registrazioni delle classi che derivano da CParsedCtrl messe a disposizione da Task Builder.
+
+
+Proseguiamo con l'inserimento del DataObj da assegnare alla risorsa. Il binding dei dati in json viene gestito nel tag "datasource".
+
+Per valorizzare correttamente il tag "datasource", dobbiamo distinguere il binding dei dati SQL dai membri di classe. 
+Alla pagina [Binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#tag-binding) troverete maggiori dettagli a riguardo.
+
+
+Nel nostro esempio, il DataObj è un campo SQL gestito nel DBTMaster del documento.
+Per cui dovremo recuperare il nome del DBT e il nome SQL del campo. Nel nostro esempio saranno:
+* DBTCollections
+* Collezione
+
+Sempre dal pannello laterale delle Proprietà, possiamo assegnare il DataObj alla risorsa, come è illustrato nella seguente immagine:
+
+[[screenshots/BindSqlField.png]]
+
