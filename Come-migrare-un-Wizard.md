@@ -4,9 +4,9 @@ In questa pagina verranno descritti i passi da seguire per descrivere in json il
 
 In sostanza quello che andrà fatto si riassume in questi due passi:
 1) Traduzione in formato tbjson delle classi che derivano da
-      1) _CWizardBatchFrame_
-      1) _CWizardFormView_
-      1) _CWizardTabDialog_
+      * _CWizardBatchFrame_
+      * _CWizardFormView_
+      * _CWizardTabDialog_
 2) Nella registrazione del documento, cambiare il riferimento alle classi C++ che descrivono il layout di Frame e View. Al loro posto, indicare il nome del file tbjson che descrive l'intero layout di documento.
 
 >:information_source: **Nota**: Se la classe del vostro Wizard derivava da _CAbstractFormDoc_, dovrà ora derivare da _CWizardFormDoc_.
