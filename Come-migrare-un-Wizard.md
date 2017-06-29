@@ -8,36 +8,36 @@ Vediamo nel dettaglio i passi 2 e 3.
 
 ## Come organizzare i file json
 
-Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima derivava da CWizardBatchFrame
+Creare un file IDD_MY_WIZARD_FRAME.tbjson che descrive la frame e andrà a sostituire la classe che prima deriva da _CWizardBatchFrame_. Il contenuto del file sarà il seguente:
 
 ```
 {
   "href": "M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME",
   "wizard": true,
   "stepper": true,
-  "name": "SaslFatturazioneWizardFrame",
+  "name": "NameFrame",
   "items": [
     {
-      "href": "IDD_SASLFATTURAZIONE_WIZARD"
+      "href": "IDD_MY_WIZARD_VIEW"
     }
   ]
 }
 ```
 
-Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostituire la classe che derivava da CWizardFormView
+Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostituire la classe che deriva da _CWizardFormView_. Il contenuto del file sarà il seguente:
 
 
 ```
 {
   "id": "IDD_MY_WIZARD_VIEW",
-  "type": 1, //View
+  "type": "View",
   "text": "Benvenuti nel wizard",
   "name": "MyName",
   "child": true,
   "items": [
     {
       "id": "IDC_WIZARD_TAB",
-      "type": 16, //Tabber
+      "type": "Tabber",
       "name": "TabberName",
       "wizard": true,
       "items": [
@@ -50,12 +50,12 @@ Creare un file IDD_MY_WIZARD_VIEW.tbjson che descrive la view e andrà a sostitu
 }
 ```
 
-Creare un file IDD_WIZARD_TAB_DIALOG.tbjson che descrive la Wizard Tab Dialog e andrà a sostituire la classe che prima derivava da CWizardTabDialog. Nel layout della Wizard Tab Dialog ora aggiungiamo il Tile Group e non facciamo più gli AddLink ai campi.
+Creare un file IDD_WIZARD_TAB_DIALOG.tbjson che descrive la Wizard Tab Dialog e andrà a sostituire la classe che prima derivava da _CWizardTabDialog_. Nel layout della Wizard Tab Dialog ora aggiungiamo il Tile Group e non facciamo più gli AddLink ai campi. Il contenuto del file sarà il seguente:
 
 ```
 {
   "id": "IDD_WIZARD_TAB_DIALOG",
-  "type": 66, //View
+  "type": "View",
   "name": "MyName",
   "text": "MyText",
   "items": [
@@ -103,7 +103,9 @@ Creare un file IDD_TILE_DIALOG.tbjson che descrive la Tile Dialog che andrà ins
 
 ## Registrazione documento 
 	
-Modificare la registrazione del proprio documento fatta nel file interface. Non vanno più indicate le classi C++ che descrivono il layout di View e Frame perché non esistono più. Al suo posto dovrà essere indicato il nome del file json che descrive l'intero layout di documento.
+Modificare la registrazione del proprio documento fatta nel file interface. 
+
+Non vanno più indicate le classi C++ che descrivono il layout di View e Frame perché non le usiamo più. Al suo posto dovrà essere indicato il nome del file json che descrive l'intero layout di documento.
  
 ```c++	
 REGISTER_MASTER_JSON_TEMPLATE
