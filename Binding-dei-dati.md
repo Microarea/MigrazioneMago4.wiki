@@ -35,11 +35,11 @@ Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Easy-Studio-Json-Designer). Oppure senza usare l'editor, si può lavorare direttamente sul codice json. Fate attenzione al fatto che il linguaggio json è case sensitive.
 
-Se scegliete la prima strada, lo strumento M4Controls-CE vi proporrà un primo aggiornamento dei file tbjson con i tag relativi al binding dei dati. Dopo averlo usato, dovrete confrontare il risultato proposto dal tool con il vostro codice C++. 
+Se scegliete la prima strada, vuol dire che la prima passata per aggiornare i file json con le istruzioni definite in C++ la demandate al tool M4Controls-CE. 
 
-Se scegliete la seconda strada, avete modo di visualizzare ogni maschera attraverso l'editor Json. Con l'editor potrete estendere i vostri file sfruttando un'interfaccia grafica che vi permette di visualizzare la maschera e cambiarne le proprietà.
+Una volta usato questo tool, potrete sfruttare l'editor Json per eventuali correzioni o aggiunte. 
 
-Indipendentemente dalla strada che sceglierete di seguire, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le proprietà definite in C++.
+Indipendentemente da come deciderete di lavorare sui vostri file json, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le proprietà definite in C++.
 
 # Binding dei dati
 
