@@ -80,18 +80,3 @@ Sempre dal pannello laterale delle Proprietà, possiamo assegnare il DataObj all
 
 [[screenshots/BindSqlField.png]]
 
-
-Nel caso il DataObj fosse un membro di classe, per poter gestire il suo Binding, dovremo registrare il campo nel documento per assegnare un nome con il quale identificarlo dal codice json.
-
-Assumiamo di aver registrato il campo: Data Str m_ImageBox:
-
-```
-//-----------------------------------------------------------------------------
-BOOL DBoxes::OnAttachData()
-{
-      DECLARE_VAR_JSON(ImageBox);
-      return TRUE;
-}
-```
-
-
