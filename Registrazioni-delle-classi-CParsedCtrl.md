@@ -1,6 +1,6 @@
 Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CParsedCtrl_ e i nomi con le quali sono richiamabili nei file di formato tbjson.
 
-## DataType::String:
+## DataType::String
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -30,7 +30,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CRadioCombo | RadioCombo | 
 
 
-## DataType::Integer:
+## DataType::Integer
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -44,7 +44,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CIntListBox | IntListBox | 
 | CParsedStateImage | ParsedStateImage | 
 
-## DataType::Long:
+## DataType::Long
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -55,7 +55,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CLongStatic | LongStatic | 
 | CLongListBox | LongListBox | 
 
-## DataType::Date:
+## DataType::Date
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -65,14 +65,14 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CDateCombo | DateComboDropDownList | 
 | CDateStatic | DateStatic | 
 
-## DataType::ElapsedTime:
+## DataType::ElapsedTime
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
 | CElapsedTimeEdit | ElapsedTimeEdit | 
 | CElapsedTimeStatic | ElapsedTimeStatic | 
 
-## DataType::Double:
+## DataType::Double
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -84,7 +84,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CTBLinearGaugeCtrl | TBLinearGaugeCtrl | 
 | CTBCircularGaugeCtrl | TBCircularGaugeCtrl | 
 
-## DataType::Money:
+## DataType::Money
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -93,7 +93,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CMoneyCombo | MoneyComboDropDownList | 
 | CMoneyStatic | MoneyStatic |
 
-## DataType::Quantity:
+## DataType::Quantity
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  | 
@@ -102,7 +102,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CQuantityCombo | QuantityComboDropDownList | 
 | CQuantityStatic | QuantityStatic | 
 
-## DataType::DateTime:
+## DataType::DateTime
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  | 
@@ -110,14 +110,14 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CDateTimeStatic | DateTimeStatic | 
 | CDateListBox | DateListBox | 
 
-## DataType::Time:
+## DataType::Time
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  | 
 | CTimeEdit | TimeEdit | 
 | CTimeStatic | TimeStatic | 
 
-## DataType::Percent:
+## DataType::Percent
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  | 
@@ -126,7 +126,7 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CPercCombo | PercentComboDropDownList | 
 | CPercStatic | PercentStatic | 
 
-## DataType::Bool:
+## DataType::Bool
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -140,14 +140,14 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CBoolListBox | BoolListBox | 
 | CBoolCheckListBox | BoolCheckListBox | 
 
-## DataType::Guid:
+## DataType::Guid
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
 | CGuidEdit | UUidEdit | 
 | CGuidStatic | UUidStatic | 
 
-## DataType::Enum:
+## DataType::Enum
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
@@ -156,14 +156,14 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CEnumListBox | EnumListBox | 
 | CEnumButton | EnumButton |
  
-## DataType::Text:
+## DataType::Text
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
 | CTextEdit | TextEdit | 
 | CTextStatic | TextStatic | 
 
-## DataType::Array:
+## DataType::Array
 
 | Classe derivata da CParsedCtrl  | Nome json|
 |    :--    |     :--  |
