@@ -146,14 +146,26 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 |    :--    |     :--  |
 | CGuidEdit | UUidEdit | 
 | CGuidStatic | UUidStatic | 
-| **DataType::Enum** |
+
+## Classi che si basano sul tipo di dato **Enum**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CEnumCombo | EnumCombo | 
 | CEnumStatic | EnumStatic | 
 | CEnumListBox | EnumListBox | 
 | CEnumButton | EnumButton |
  
-| **DataType::Text** |
+## Classi che si basano sul tipo di dato **Text**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CTextEdit | TextEdit | 
 | CTextStatic | TextStatic | 
-| **DataType::Array** |
+
+## Classi che si basano sul tipo di dato **Array**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CParsedCheckListBox | ParsedCheckListBox | 
+
