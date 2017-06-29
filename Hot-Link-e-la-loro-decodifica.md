@@ -100,6 +100,9 @@ Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e 
 Vi informiamo che non sarà più necessario chiamare il metodo di FindRecord per gli Hot Link. 
 La piattaforma si occuperà di aggiornare il record ogni volta che cambia il DataObj associato all'Hot Link.
 
+>:information_source: **Nota**: gli Hot Link sono oggetti puramente visuali. Tutti gli usi di Hot Link per funzioni di Business Logic vanno cambiati. Al posto degli Hot Link in questi casi dovrete usare i Table Reader. 
+
+
 ## Decodifica dell'Hot Link
 
 Vediamo come descrivere in json il seguente AddLink per la visualizzazione della descrizione dell'Hot Link "HKLPaymentTerms":
