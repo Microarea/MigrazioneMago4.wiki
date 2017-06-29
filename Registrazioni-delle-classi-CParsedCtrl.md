@@ -65,10 +65,17 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CDateCombo | DateComboDropDownList | 
 | CDateStatic | DateStatic | 
 
-| **DataType::ElapsedTime** |
+## Classi che si basano sul tipo di dato **ElapsedTime**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CElapsedTimeEdit | ElapsedTimeEdit | 
 | CElapsedTimeStatic | ElapsedTimeStatic | 
-| **DataType::Double** |
+
+## Classi che si basano sul tipo di dato **Double**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CDoubleEdit | DoubleEdit | 
 | CDoubleCombo | DoubleComboDropDown | 
 | CDoubleCombo | DoubleComboDropDownList | 
@@ -76,29 +83,53 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CDoubleListBox | DoubleListBox | 
 | CTBLinearGaugeCtrl | TBLinearGaugeCtrl | 
 | CTBCircularGaugeCtrl | TBCircularGaugeCtrl | 
-| **DataType::Money** |
+
+## Classi che si basano sul tipo di dato **Money**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CMoneyEdit | MoneyEdit | 
 | CMoneyCombo | MoneyComboDropDown | 
 | CMoneyCombo | MoneyComboDropDownList | 
-| CMoneyStatic | MoneyStatic | 
-| **DataType::Quantity** |
+| CMoneyStatic | MoneyStatic |
+
+## Classi che si basano sul tipo di dato **Quantity**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  | 
 | CQuantityEdit | QuantityEdit | 
 | CQuantityCombo | QuantityComboDropDown | 
 | CQuantityCombo | QuantityComboDropDownList | 
 | CQuantityStatic | QuantityStatic | 
-| **DataType::DateTime** |
+
+## Classi che si basano sul tipo di dato **DateTime**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  | 
 | CDateTimeEdit | DateTimeEdit | 
 | CDateTimeStatic | DateTimeStatic | 
 | CDateListBox | DateListBox | 
-| **DataType::Time** |
+
+## Classi che si basano sul tipo di dato **Time**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  | 
 | CTimeEdit | TimeEdit | 
 | CTimeStatic | TimeStatic | 
-| **DataType::Percent** |
+
+## Classi che si basano sul tipo di dato **Percent**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  | 
 | CPercEdit | PercentEdit | 
 | CPercCombo | PercentComboDropDown | 
 | CPercCombo | PercentComboDropDownList | 
 | CPercStatic | PercentStatic | 
-| **DataType::Bool** |
+
+## Classi che si basano sul tipo di dato **Bool**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CBoolEdit | BoolEdit | 
 | CPushButton | Button | 
 | CBoolButton | RadioButton | 
@@ -108,14 +139,19 @@ Qui di seguito sono elencate le corrispondenze tra le classi che derivano da _CP
 | CBoolStatic | BoolStatic | 
 | CBoolListBox | BoolListBox | 
 | CBoolCheckListBox | BoolCheckListBox | 
-| **DataType::Guid** |
+
+## Classi che si basano sul tipo di dato **Guid**:
+
+| Classe derivata da CParsedCtrl  | Nome json|
+|    :--    |     :--  |
 | CGuidEdit | UUidEdit | 
 | CGuidStatic | UUidStatic | 
 | **DataType::Enum** |
 | CEnumCombo | EnumCombo | 
 | CEnumStatic | EnumStatic | 
 | CEnumListBox | EnumListBox | 
-| CEnumButton | EnumButton | 
+| CEnumButton | EnumButton |
+ 
 | **DataType::Text** |
 | CTextEdit | TextEdit | 
 | CTextStatic | TextStatic | 
