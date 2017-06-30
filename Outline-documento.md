@@ -168,16 +168,5 @@ REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
 Una volta effettuate tutte le operazioni indicate in questa pagina, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
 
 
->:information_source: **Nota**: In genere nei sorgenti ERP utilizziamo le seguenti naming convention:
-* ````IDD_<NomeDocumento>: per descrivere il contenitore principale;````
-* ````IDD_<NomeDocumento>_VIEW: per la descrizione della View````;
-* ````IDD_<NomeDocumento> _TOOLBAR: per indicare gli oggetti Toolbar````;
-* ````IDD_TG_<NomeDocumento> : per indicare gli oggetti Tile Group````;
-* ````IDD_TD_<NomeDocumento> : per indicare gli oggetti Tile Dialog````;
-
-
-
-
-
 
 
