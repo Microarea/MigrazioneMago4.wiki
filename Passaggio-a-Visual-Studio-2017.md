@@ -157,9 +157,11 @@ virtual BOOL OnCustomizeTabbedToolBar(CTBTabbedToolbar* pTabbedBar );
 
 In questo caso la compilazione non vi segnalerà nessun errore. 
 
-Tenete presente che queste istruzioni andranno tradotte in json, per cui ora le commentate per andare avanti con la compilazione.
+Tenete presente che in ogni caso queste istruzioni andranno tradotte in json. 
 
-Vedremo come tradurre queste istruzioni in json quando arriverete alla pagina [Outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento).
+Per non perdere tempo a risolvere errori di compilazione su oggetti C++ che dovranno poi essere tradotti in json, vi consigliamo quindi di commentare il problema in modo da riprenderlo a tempo debito.
+
+Vedremo più avanti come tradurre queste istruzioni in json, nello specifico quando arriverete alla pagina [Outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento).
 
 ## Compilazione della solution
 Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare la solution dell’applicazione con successo.
