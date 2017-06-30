@@ -8,17 +8,22 @@ Non sarà più necessario dichiarare ed implementare nei verticali, classi C++ c
 Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso l’uso di EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
 Potete seguire tutte tutti le istruzioni necessarie per l’installazione e l’uso del tool, nella seguente pagina: http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx.
 
-L’esempio è stato realizzato partendo da una applicazione realizzata in Taskbuilder.net, per la quale sono stati eseguiti i primi 2 passaggi indicati nella sezione “Come effettuare la migrazione”, nella documentazione “Migrazione da TB.net a TB Studio” (https://github.com/Microarea/MigrazioneMago4/wiki ), in realtà i passi che seguono possono essere applicati in generale per la creazione di un nuovo documento realizzato con TB Studio.
+Torniamo all'esempio descritto alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#primi-passi-nel-codice-json).
 
-Il documento che useremo è Boxes, realizzato con Taskbuilder.net, la sua struttura è formata dai seguenti elementi:  
-* IDD_BOXES che conteneva tutti i dati di testa del documento ed un tabber;
-* IDD_BOX_COLLECTIONS (scheda collezioni), IDD_BOX_ENTRIES (scheda movimenti) che sono relative a due tabdialog, agganciate al tabber.
+Se siete arrivati fino a qui, avrete tradotto in json tutte le istruzioni contenute nelle classi _CTabDialog_, _CTileDialog_ e _CBodyEdit_.
 
-Questo è l’aspetto del documento prima di effettuare le modifiche:
+Il documento Boxes si presenta ancora con lo stesso layout di Mago.net:
 
 [[screenshots/BoxesNoOutline.png]]
 
-La struttura finale dell’interfaccia sarà descritta da un insieme di file json, nidificati attraverso l'utilizzo del tag href, nel seguente modo:
+Ora passiamo a tradurre in json le classi relative alla View, Toolbar e Frame.
+
+Iniziamo ad analizzare quali solo gli elementi grafici che costituiscono la View di documento.
+Il layout della View dovrà contenere:
+* un Tile Group per contenere una o più Tile Dialog con i dati di testa
+* un Tile Manager per contenere uno o più Tile Group che a loro volta conterranno una o più Tile Dialog con i dati delle ex Tab Dialog 
+
+Nella seguente figura viene illustrato, sotto forma di tree, la composizione della nostra View:
 
 [[screenshots/StrutturaView.png]]
 
