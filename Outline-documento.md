@@ -164,22 +164,8 @@ La macro REGISTER_MASTER_TEMPLATE viene sostituita dalla macro **REGISTER_MASTER
 REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
 ````
 
-Ora modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
-
-Ancora un ultimo passo cambiare la registrazione del documento nell’interface e includere il file Comics\Comics\Documents\UIBoxes.hjson:
-
-````
-BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
-REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
-REGISTER_BKGROUND_TEMPLATE	(szBackgroundViewMode,	DBoxes)
-END_DOCUMENT()
-````
-
-A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
-
-Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]]
-
-
+# Conclusione
+Una volta effettuate tutte le operazioni indicate in questa pagina, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
 
 
 >:information_source: **Nota**: In genere nei sorgenti ERP utilizziamo le seguenti naming convention:
