@@ -148,6 +148,8 @@ Il codice json prodotto è il seguente:
 
 A questo punto la descrizione del layout del documento Boxes è conclusa.
 
+Possiamo controllare le nostre classi C++ di View e Frame e verificare di aver tradotto tutte le istruzioni in json. Dopodiché possiamo procedere con l'eliminazione delle suddette.
+
 ## Registrazione del documento 
 
 L'ultimo passo consiste nel cambiare la registrazione del documento Boxes nel file interface.
