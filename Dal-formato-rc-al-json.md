@@ -72,3 +72,4 @@ Infine compilate ed eseguite il programma.
 ## Il risultato
 Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file "rc" ma dai file json generati con lo strumento RC2Json. 
 
+Potreste a questo punto eliminare i vostri file con formato rc e hrc.
