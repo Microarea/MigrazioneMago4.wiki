@@ -137,15 +137,29 @@ Gli IDs di TaskBuilder Studio **non** hanno cambiato nome. Questo errore probabi
 Controllare i nomi degli identificatori (ID e IDC) nei sorgenti nelle cartelle di ERP. Fare attenzione che i file di UI dei documenti di vendita e di acquisto di ERP sono stati divisi e rinominati.  
 Si può controllare se quanto manca fa parte dell'elenco riportato in [[Elementi di ERP rinominati o eliminati]]. 
 
-### GetMasterFrame()->GetMasterToolbar()
-Alcuni errori sono correlati al cambiamento della gestione delle toolbar. I metodi non esistono più. (vd. sezione sulle barre degli strumenti in [[Modifiche al codice sorgente]]).
+### GetMasterFrame()->GetMasterToolbar() e CreateAuxToolBar()
 
-*Soluzione*  
+Passando alla libreria di controlli _BCGSoft_, la barra degli strumenti ha perso la sua derivazione dalla classe CToolbar di MFC ed è diventata un controllo particolare chiamato `CBCGPTabbedToolbar` contenente tabs e `CBCGPToolbar` (toolbar a tab). La visualizzazione delle tab è comandata dal tasto Switch.  
 
-Sostituire la chiamata con 
-````
-GetMasterFrame()->GetTabbedToolBar()->FindToolbar(szToolbarNameMain).
-````
+TaskBuilder Studio crea in automatico una `CBCGPTabbedToolbar` e 3 toolbar in 3 tab: `Main` (la ex `PrimaryToolbar`), `Aux` e `Tools` (la ex `AuxToolbar`).
+ 
+Se avete problemi di compilazione perché nel vostro codice usate la classe _CTaskBuilderToolBar_, vi suggeriamo di commentare i riferimenti a _m_pAuxToolBar_ e le istruzioni contenute in:
+
+```
+virtual BOOL CreateAuxToolBar();
+```
+
+Questo metodo viene al momento tenuto in vita per una questione di retro compatibilità. Per chi aveva già iniziato il processo di migrazione a Mago4, ha avuto modo di scoprire che questo metodo era stato sostituito dal seguente:
+
+```
+virtual BOOL OnCustomizeTabbedToolBar(CTBTabbedToolbar* pTabbedBar );
+```
+
+In questo caso la compilazione non vi segnalerà nessun errore. 
+
+Tenete presente che queste istruzioni andranno tradotte in json, per cui ora le commentate per andare avanti con la compilazione.
+
+Vedremo come tradurre queste istruzioni in json quando arriverete alla pagina [Outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento).
 
 ## Compilazione della solution
 Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare la solution dell’applicazione con successo.
