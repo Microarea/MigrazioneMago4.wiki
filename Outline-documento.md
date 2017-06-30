@@ -51,7 +51,8 @@ Creiamo una nuova risorsa di tipo "Tile Standard" che chiameremo IDD_TD_BOXES.
 [[screenshots/NewTile.png]]
 
 Torniamo al pannello "Forms Explorer" e selezioniamo il nodo IDD_BOXES.
-Con il tasto destro del mouse questa volta selezioniamo la voce "Open in new Window".
+Con il tasto destro del mouse questa volta selezioniamo la voce "Open in new Window" per aprire la risorsa in una nuova istanza di EasyStudio Designer.
+
 Ora che abbiamo aperte entrambe le maschere, possiamo selezionare tutti i control da IDD_BOXES e spostarli in IDD_TD_BOXES.
 
 A questo punto cancelliamo la risorsa IDD_BOXES dal pannello "Forms Explorer". Basta selezionare il nodo IDD_BOXES e selezionare la voce "Delete" dal tasto destro del mouse.
@@ -70,7 +71,7 @@ Posizionarsi sul nodo IDD_BOXES_VIEW e con il tasto destro del mouse selezionare
 
 Selezionare la risorsa appena creata, con il tasto destro del mouse selezionare la voce "Properties" e spostarsi sul pannello laterale di destra "Properties" per impostare l'id al Tile Group "IDC_TG_HEADER_BOXES".
 
-Ritornare sul pannello "Doc Outline" e fare click sul bottone "Refresh" della toolbar.
+Ritornare sul pannello "Doc Outline" e fare click sul bottone "Refresh" della toolbar per aggiornare l'id della risorsa appena modificata.
 
 Selezionare il nodo "IDC_TG_HEADER_BOXES" relativo al Tile Group, con il tasto destro del mouse selezionare la voce "Add" e scegliere "Href from File System" per aggiungere il riferimento alla tile dialog IDD_TD_BOXES descritta precedentemente.
 
@@ -122,14 +123,14 @@ Questo perché il nostro documento Boxes usava la classe CMasterFrame.
 [[screenshots/NewFrameFromHRef.png]]
 
 La risorsa di tipo Frame contiene la descrizione degli oggetti Toolbar e View.
-Ecco perché questo file viene chiamato contenitore, perché collega tutti file finora creati.
-
-Aggiungiamo il riferimento alla descrizione della nostra View. 
+Ecco perché questo file viene chiamato contenitore, perché collega tutti i file finora creati.
 
 Per facilità di lettura abbiamo descritto la View nel file esterno IDD_BOXES_VIEW.
-Aggiungiamo quindi il riferimento a questo file. Dal nodo IDD_BOXES_VIEW, con il tasto destro del mouse selezionare la voce "Add", scegliere "HRef from File System" ed infine selezionare il file IDD_BOXES_VIEW.
+Aggiungiamo quindi il riferimento a questo file. 
 
-Avremo così ottenuto il seguente codice json:
+Dal pannello "Doc Outline", selezionare il nodo IDD_BOXES_VIEW: con il tasto destro del mouse selezionare la voce "Add", scegliere "HRef from File System" e selezionare il file IDD_BOXES_VIEW.
+
+Il codice json prodotto è il seguente:
 
 ````json
 {
@@ -145,7 +146,7 @@ Avremo così ottenuto il seguente codice json:
 }
 ````
 
-A questo punto la descrizione in json del layout del documento Boxes è conclusa.
+A questo punto la descrizione del layout del documento Boxes è conclusa.
 
 ## Registrazione del documento 
 
