@@ -44,8 +44,7 @@ In Mago4 la View non deve contenere AddLink di campi ma solo risorse di tipo Til
 
 Per questo motivo dobbiamo creare una nuova risorsa di tipo Tile Dialog in cui spostare i campi presenti nell'attuale versione della View.
 
-Facciamo quindi un click con il tasto destro del mouse sul nodo Boxes e selezioniamo la voce Add.
-
+Dal pannello laterale “Form Explorer", selezioniamo il nodo Boxes e con il tasto destro del mouse selezioniamo la voce "Add".
 Creiamo una nuova risorsa di tipo "Tile Standard" che chiameremo IDD_TD_BOXES.
 
 [[screenshots/NewTile.png]]
