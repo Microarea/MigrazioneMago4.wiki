@@ -1,3 +1,7 @@
+Le solution realizzate con Visual Studio 2010 e 2015 non possono essere aperte con Visual Studio 2017: devono essere migrate. 
+
+Proponiamo di seguito i passaggi da seguire nel caso in cui si provenga da verticali realizzati con Visual Studio 2010 e con Visual Visual studio 2015.
+
 ## Impostazione delle cartelle di lavoro per Visual Studio 2017
 Prima di migrare le solution dei sorgenti, dobbiamo preparare Visual Studio 2017 a lavorare con i giusti percorsi di compilazione. Chiudiamo tutte le istanze di Visual Studio 2017 e creiamo un file con estensione `.props` per ogni applicazione ([https://msdn.microsoft.com/it-it/library/669zx6zc.aspx](https://msdn.microsoft.com/it-it/library/669zx6zc.aspx)).  
 Per comodità possiamo utilizzare il file di proprietà di ERP come modello, quindi copiamo il file
@@ -13,8 +17,9 @@ Con un editor di testo o xml, apriamo il file e nella sezione `<PropertyGroup>` 
 <MyApp>$(TBApps)\MyApp</MyApp>
 ````
 Salviamo e chiudiamo.
+
 ## Migrazione delle Solution da VS 2010 a VS 2017
-Le solution realizzate con Visual Studio 2010 non possono essere aperte con Visual Studio 2017: devono essere migrate. Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
+Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
 Apriamo la nostra solution ed eseguiamo l’operazione; vi consigliamo di mantenere l’opzione che esegue anche il backup dei file modificati.  
 
 [[screenshots/LoadingSolutionVS10.png]]
@@ -169,4 +174,15 @@ Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare l
 Prima di proseguire suggeriamo di applicare subito alcune modifiche al proprio codice allo scopo di supportare alcune nuove funzionalità.
 
 Proseguiamo quindi con [[Modifiche al codice sorgente]]. 
+
+## Migrazione delle Solution da VS 2015 a VS 2017
+
+In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
+
+[[screenshots/VS2015VS2017.png]]
+
+In questo caso si sceglie di non effettuare l'Upgrade dei Platfom tool, una volta aperta la solution e' necessario modificare 
+
+
+
 
