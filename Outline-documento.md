@@ -161,19 +161,20 @@ Ricordiamoci di aggiungere nel file hjson che sta insieme ai sorgenti, le inclus
 ## Definizione della risorsa di tipo "Frame"
 
 Generiamo infine l'ultimo file json che racchiuderà tutti gli elementi grafici che compongono il layout.
+
 Il nostro documento usa la classe C++ _CMasterFrame_. Questa è stata definita in json dalla piattaforma di Task Builder.
 Per questo motivo non dovremo creare una nuova risorsa di tipo "Frame" ma basterà fare riferimento a quella già definita da TaskBuilder. 
 
 Qui di seguito trovate l'elenco delle risorse di tipo "Frame" che potete usare:
 
-| href | descrizione |
+| href | Quale classe sostituisce|
 |    :--    |     :--  | 
-| IDD_MASTER_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ | 
-| IDD_BATCH_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ di tipo Batch Document | 
-| IDD_WIZARD_FRAME | frame usata nelle derivazioni da _CWizardFormDoc_ | 
-| IDD_FINDER_FRAME | frame usata nelle derivazioni da _CFinderDoc_ | 
-| IDD_BSP_FRAME | frame usata nelle derivazioni da _CBusinessServiceProviderObj_ | 
-| IDD_TB_ACTIVITY_FRAME | frame usata nelle derivazioni da _CTBActivityDocument_ | 
+| M.Framework.TbGes.TbGes.IDD_MASTER_FRAME | _CAbstractFormDoc_ | 
+| M.Framework.TbGes.TbGes.IDD_BATCH_FRAME | Batch Document | 
+| M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME | _CWizardFormDoc_ | 
+| M.Framework.TbGes.TbGes.IDD_FINDER_FRAME | _CFinderDoc_ | 
+| M.Framework.TbGes.BSP.IDD_BSP_FRAME | _CBusinessServiceProviderObj_ | 
+| M.Framework.TbGes.TbActivityDocument.IDD_TB_ACTIVITY_FRAME | _CTBActivityDocument_ | 
 
 Ci posizioniamo nel pannello laterale “Form Explorer" e creiamo una nuova risorsa per la descrizione della nostra Frame:  
 * selezioniamo il nodo Boxes 
@@ -207,6 +208,38 @@ Aggiungiamo quindi il riferimento alla risorsa View "IDD_BOXES_VIEW", questa vol
 Nel nostro esempio, il documento Boxes non aggiungeva alcun bottone alla toolbar predefinita. Per cui la descrizione del layout del documento Boxes è conclusa.
 
 Possiamo controllare le nostre classi C++ di View e Frame e verificare di aver tradotto tutte le istruzioni in json. Dopodiché possiamo procedere con l'eliminazione delle suddette.
+
+
+## Personalizzazione della Toolbar
+
+La Toolbar è una risorsa json che viene descritta come risorsa figlia dell'oggetto "Frame".
+
+Analizziamo il caso in cui usiamo come risorsa "Frame", la risorsa json corrispondente alla classe _CMasterFrame_ definita in Task Builder nel file "IDD_MASTER_FRAME". 
+All'interno di questo file si fa riferimento al file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR" per la descrizione dell'oggetto Toolbar.
+
+La Toolbar dei documenti viene identificata dall'id "IDD_EXTDOC_TOOLBAR" ed è di tipo "TabbedToolbar".
+
+La TabbedToolbar qui viene organizzata usando due Toolbar:
+* la prima chiamata "Main", identificata dall'id "ID_EXTDOC_TOOLBAR_MAIN"
+* la seconda chiamata "Tools, identificata dall'id "ID_EXTDOC_TOOLBAR_TOOLS"
+
+Se vogliamo personalizzare la Toolbar perché abbiamo bisogno di aggiungere dei nostri bottoni, dobbiamo prima decidere in quale di queste due toolbar vogliamo posizionare il nostro bottone.
+
+Una volta stabilito in quale toolbar vogliamo inserire il nostro bottone, non basterà altro che riferirci all'id che la identifica.
+
+Per esempio, se vogliamo aggiungere un bottone alla toolbar "Main", in json dovremo estendere la descrizione della risorsa identificata da "ID_EXTDOC_TOOLBAR_MAIN":
+
+````JSON
+{
+    "id" : "ID_EXTDOC_TOOLBAR_MAIN",
+    "items" : [
+       {
+         // Qui descrivo il bottone in json
+       }
+    ] 
+}
+````
+
 
 ## Registrazione del documento 
 
