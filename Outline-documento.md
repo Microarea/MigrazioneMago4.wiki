@@ -260,6 +260,10 @@ Supponiamo di voler aggiungere un bottone alla toolbar principale, in json non d
 
 Ma nulla ci vieta di aggiungere una terza Tabbed Toolbar! In questo caso dovremo personalizzare l'oggetto json identificato dall'id "IDD_EXTDOC_TOOLBAR" ed aggiungere un elemento di tipo "TabbedToolbar".
 
+Ma quando non mi riferisco ad un oggetto Frame già definito in Task Builder?
+
+In questo caso, nella descrizione della Frame andrà indicata la descrizione di un nuovo oggetto di tipo "TabbedToolbar" contenente uno o più oggetti di tipo "Toolbar" che riempiremo con elementi di tipo "ToolbarButton". 
+
 ## Registrazione del documento 
 
 L'ultimo passo consiste nel cambiare la registrazione del documento Boxes nel file interface.
