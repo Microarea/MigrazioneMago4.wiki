@@ -179,7 +179,7 @@ Proseguiamo quindi con [[Modifiche al codice sorgente]].
 
 In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
 
-[[screenshots/VS2015VS2017.png]]
+[[screenshots/SolutionVS2015.png]]
 
 In questo caso si sceglie di non effettuare l'Upgrade dei Platfom tool, una volta aperta la solution e' necessario modificare 
 
