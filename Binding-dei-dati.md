@@ -1,7 +1,7 @@
 # Prima di iniziare
 In questa pagina presentiamo i vari step da seguire per eliminare le classi C++ che descrivono il layout dei nostri documenti.
 
-Il nostro obbiettivo è quello di descrivere il layout di un documento interamente nei file tbjson.
+Il nostro obiettivo è quello di descrivere il layout di un documento interamente nei file tbjson.
 Vedremo qui di seguito come tradurre in json le istruzioni di AddLink e AddColumn. 
 
 # Primi passi nel codice json
@@ -34,6 +34,12 @@ Il passaggio al formato json ci permette di sfruttare un linguaggio sintatticame
 Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Easy-Studio-Json-Designer). Oppure senza usare l'editor, si può lavorare direttamente sul codice json. Fate attenzione al fatto che il linguaggio json è case sensitive.
+
+Se scegliete la prima strada, vuol dire che la prima passata per aggiornare i file json con le istruzioni definite in C++ la demandate al tool M4Controls-CE. 
+
+Una volta usato questo tool, potrete sfruttare l'editor Json per eventuali correzioni o aggiunte. 
+
+Indipendentemente da come deciderete di lavorare sui vostri file json, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le proprietà definite in C++.
 
 # Binding dei dati
 

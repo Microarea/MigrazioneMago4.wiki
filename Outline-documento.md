@@ -1,83 +1,141 @@
-In questo passo della migrazione completiamo la descrizione del layout grafico dei nostri documenti
-introducendo l’uso di un "contenitore", un file tbjson, che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+# Prima di iniziare
 
-Non sarà più necessario dichiarare ed implementare nei verticali, classi C++ che gestiscono gli elementi grafici descritti dai file json, infatti l’ultimo passaggio sarà l’eliminazione dai file Ui<MioDocmuneto>* della dichiarazione ed implementazione delle View, Toolbar, TabDialog, Tabber, ecc.
+In questo passo della migrazione completiamo la descrizione del layout grafico dei nostri documenti.
+Ora che abbiamo definito in json le Tile Dialog, è arrivato il momento di descrivere le risorse di tipo frame, toolbar e view.
+
+Nella seguente immagine si può vedere come evolve la descrizione del layout da TaskBuilder.net a TaskBuilder4 2.x: il layout che prima veniva descritto in classi C++ nei file UI*.h \ UI*.cpp e *.rc\*.hrc, ora è interamente descritto nei file *.tbjson \ *.hjson.
 
 [[screenshots/DescrizioneLayout.PNG]]
 
-Quello che vedremo in questa pagina è un esempio di creazione della struttura dell’interfaccia di un documento attraverso l’uso di EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
-Potete seguire tutte tutti le istruzioni necessarie per l’installazione e l’uso del tool, nella seguente pagina: http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx.
+Per completare la definizione del layout useremo EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
+Alla pagina [EasyStudio Designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx) trovate le istruzioni per l’installazione e l’uso del tool.
 
-L’esempio è stato realizzato partendo da una applicazione realizzata in Taskbuilder.net, per la quale sono stati eseguiti i primi 2 passaggi indicati nella sezione “Come effettuare la migrazione”, nella documentazione “Migrazione da TB.net a TB Studio” (https://github.com/Microarea/MigrazioneMago4/wiki ), in realtà i passi che seguono possono essere applicati in generale per la creazione di un nuovo documento realizzato con TB Studio.
+Nel corso di questa pagina faremo riferimento al layout del documento Boxes descritto alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#primi-passi-nel-codice-json).
 
-Il documento che useremo è Boxes, realizzato con Taskbuilder.net, la sua struttura è formata dai seguenti elementi:  
-* IDD_BOXES che conteneva tutti i dati di testa del documento ed un tabber;
-* IDD_BOX_COLLECTIONS (scheda collezioni), IDD_BOX_ENTRIES (scheda movimenti) che sono relative a due tabdialog, agganciate al tabber.
+## Descrizione della View 
 
-Questo è l’aspetto del documento prima di effettuare le modifiche:
+Se siete arrivati fino a qui, avrete tradotto in json tutte le istruzioni contenute nelle classi _CTabDialog_, _CTileDialog_ e _CBodyEdit_.
+
+Il documento Boxes si presenta ancora con lo stesso layout di Mago.net:
 
 [[screenshots/BoxesNoOutline.png]]
 
-La struttura finale dell’interfaccia sarà descritta da un insieme di file json, nidificati attraverso l'utilizzo del tag href, nel seguente modo:
+Iniziamo ad analizzare quali saranno gli elementi grafici che costituiranno la View del nostro documento.
+Il layout dovrà contenere:
+* un Tile Group che andrà a contenere una o più Tile Dialog con i dati di testa
+* un Tile Manager che andrà a contenere uno o più Tile Group
+
+La risorsa Tile Manager nasce per contenere elementi di tipo Tile Group che sono di fatto contenitori di Tile Dialog. 
+Essendo la classe _CTileManager_ una derivazione della classe _CTabManager_, supporta ancora l'inserimento degli oggetti _CTabDialog_.
+
+Nella seguente figura viene illustrato, sotto forma di tree, la composizione finale della nostra View:
 
 [[screenshots/StrutturaView.png]]
 
-È importante evidenziare che in questo esempio abbiamo scelto di suddividere la descrizione della interfaccia in tanti file, uno per ogni TileDialog (IDD_BOX_COLLECTIONS, IDD_BOX_ENTRIES), uno per il TileManager (IDD_BOXES_TABBER) uno per la View (IDD_BOXES_VIEW), in realtà questo non è obbligatorio, si potrebbe utilizzare un unico file all’interno del quale al posto di un elenco di referenze ad altri file descrittivi, ci sarebbe la descrizione dell’intera interfaccia.
+Vediamo qui di seguito come abbiamo fatto a produrre questa struttura.
 
-Aprite Easy Studio Designer e Posizionatevi nel pannello destro e cercate nell’albero della finestra “Form Explorer” la vostra applicazione.
+Apriamo Easy Studio Designer e ci posizioniamo nel pannello laterale “Form Explorer”.
+Selezioniamo il nome della cartella contenente i file json del nostro documento Boxes:
 
 [[screenshots/Inizio.png]]
 
-Nella nostra struttura IDD_BOXES è associato alla View principale di documento:
+I file che vediamo descrivono le risorse già presenti in Mago.net.
 
-````
-//-----------------------------------------------------------------------------
-IMPLEMENT_DYNCREATE(CBoxesView, CMasterFormView)
+In Mago.net il file IDD_BOXES è associato alla View principale di documento e contiene gli AddLink dei campi di testa.
+In Mago4 la View non deve contenere AddLink di campi ma solo risorse di tipo Tile Group e Tile Manager.
 
-//-----------------------------------------------------------------------------
-BEGIN_MESSAGE_MAP(CBoxesView, CMasterFormView)
-	//{{AFX_MSG_MAP(CBoxesView)
-	//}}AFX_MSG_MAP
-END_MESSAGE_MAP()
+Per questo motivo dobbiamo creare una nuova risorsa di tipo Tile Dialog in cui spostare i campi presenti nell'attuale versione della View.
 
-//-----------------------------------------------------------------------------
-CBoxesView::CBoxesView()
-	:
-	CMasterFormView(_NS_VIEW("CBoxesView"), IDD_BOXES)
-{}
-````
+### Creazione di una risorsa di tipo Tile Dialog
 
-Come anticipato abbiamo effettuato parte della migrazione utilizzando il tool M4Controls-CE (https://github.com/Microarea/M4Controls-CE), il tool converte IDD_BOXES che era di tipo  View , in Tile, quando,  come nel nostro caso, la View conteneva nella BuildDataControlLinks() degli addlink, nel nostro caso ci sono gli AddLink dei dati di testa.
+Ci posizioniamo nel pannello laterale “Form Explorer" e seguiamo queste semplici istruzioni:  
+* selezioniamo il nodo Boxes 
+* con il tasto destro del mouse selezioniamo la voce "Add"
 
-Il primo passo, per pulizia, sarà la creazione di una Tile (IDD_TD_BOXES) che conterrà tutti dati di testa, alla creazione selezioniamo come tipo “Tile_Standard”, nella seguente pagina c’è un esempio di creazione di una Form passo passo :  http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner-YourFirstJsonForm.ashx :
+Si aprirà una maschera in cui ci vengono richieste le informazioni relative al nome e al tipo di risorsa da creare:
+* nel campo "Form name" va indicato l'id da assegnare alla nuova risorsa
+* nel campo "new" va indicato il tipo di risorsa json da generare
+* il campo "from HRef" si usa invece quando si vuole estendere la definizione di una risorsa già definita in un altro file json
+
+Nel nostro caso, creiamo una nuova risorsa di tipo "Tile Standard" a cui assegniamo come id "IDD_TD_BOXES".
 
 [[screenshots/NewTile.png]]
 
-Spostiamo gli elementi grafici di testa nella Tile nuova ed infine possiamo eliminare la Tile di partenza, in genere nei sorgenti del nostro ERP utilizziamo la seguenti naming  convention:
+Per spostare i campi dalla risorsa "IDD_BOXES" a quella aperta appena creata "IDD_TD_BOXES", occorre avere entrambe le maschere aperte.
 
-* ````IDD_<NomeDocumento>: per descrivere il contenitore principale;````
-* ````IDD_<NomeDocumento>_VIEW: per la descrizione della View````;
-* ````IDD_<NomeDocumento> _TOOLBAR: per indicare gli oggetti Toolbar````;
-* ````IDD_TG_<NomeDocumento> : per indicare gli oggetti Tile Group````;
-* ````IDD_TD_<NomeDocumento> : per indicare gli oggetti Tile Dialog````;
+### Apertura di un'altra istanza di EasyStudio Designer
 
-Creiamo la View il procedimento è lo stesso citato poco sopra per la una nuova Tile, scegliendo il nome e selezioniamo come tipo “View”:
+Dal pannello "Forms Explorer":
+* selezionare la maschera che si vuole aprire in un'altra istanza di EasyStudio Designer. Nel nostro caso ci posizioniamo sul nodo IDD_BOXES.
+* con il tasto destro del mouse, selezionare la voce "Open in new Window"
+
+Ora che abbiamo aperte entrambe le maschere, possiamo selezionare tutti i control da "IDD_BOXES", copiarli o tagliarli per poi incollarli in "IDD_TD_BOXES".
+
+La risorsa "IDD_BOXES" può essere eliminata perché il suo tipo non può essere promosso a View.
+
+### Eliminazione di una risorsa json
+
+Dal pannello "Forms Explorer":
+* selezionare la risorsa da eliminare, nel nostro caso ci posizioniamo sul nodo IDD_BOXES
+* con il tasto destro del mouse, selezionare la voce "Delete"
+
+La risorsa viene eliminata dal File System.
+
+### Generazione della risorsa "View"
+
+Procediamo con la generazione della risorsa di tipo "View" a cui assegneremo come id "IDD_BOXES_VIEW".
 
 [[screenshots/NewView.png]]
 
-Inseriamo nella View un Tile Group che contiene la Tile di testa IDD_TD_BOXES:
+La gestione degli elementi grafici di una risorsa "View" viene demandata al pannello laterale di sinistra "Doc Outline".
+Da qui potremo aggiungere gli elementi grafici di tipo Tile Manager e Tile Group.
+
+### Inserimento di un Tile Group nella risorsa "View"
+
+Dal pannello "Doc Outline":
+* selezionare il nodo relativo alla propria risorsa "View", nel nostro caso su "IDD_BOXES_VIEW"
+* con il tasto destro del mouse selezionare la voce "Add new Tile Group"
+* assegnare alla nuova risorsa un proprio id, nel nostro caso "IDC_TG_HEADER_BOXES"
+* usare il bottone "Refresh" presente nella toolbar del pannello "Doc Outline" per aggiornare i dati
+
+>:information_source: **Nota**: per assegnare un proprio id alla risorsa Tile Group: selezionare la risorsa appena creata, con il tasto destro del mouse selezionare la voce "Properties" e spostarsi sul pannello laterale di destra "Properties". Ricordarsi di usare il bottone "Refresh" della toolbar per aggiornare l'id della risorsa appena modificata.
 
 [[screenshots/AddTileGroup.PNG]]
 
-Nel pannello delle proprietà impostiamo il nome al Tile Group IDC_TG_HEADER_BOXES, e adesso aggiungiamo la Tile creata poco sopra:
+### Come popolare un Tile Group
+
+Il Tile Group viene popolato da risorse di tipo Tile Dialog. Quest'ultime possono essere descritte nello stesso file in cui viene descritta la "View" oppure in file esterni. Noi preferiamo descrivere le risorse Tile Dialog in file esterni per facilitare la lettura della struttura che si sta dando alla View. 
+
+Inoltre a questo punto avremo già definito tutte le Tile Dialog in file esterni, per cui è arrivato il momento di inserirle nella risorsa View. Vediamo quindi come fare.
+
+Dal pannello "Doc Outline":
+* selezionare il nodo corrispondente ad un oggetto di tipo Tile Group, nel nostro caso "IDC_TG_HEADER_BOXES"
+* con il tasto destro del mouse, selezionare la voce "Add" 
+* scegliere "Tile from File System" per aggiungere il riferimento ad una risorsa Tile Dialog, nel nostro caso sarà identificata da IDD_TD_BOXES
 
 [[screenshots/AddTileFromFileSystem.PNG]]
 
-Nel riquadro code dell’editor apparirà la reference alla Tile:
 
-[[screenshots/AddTileToTileGroupCodeEditor.png]]
+Procediamo con la descrizione della View. Dobbiamo inserire la risorsa Tile Manager.
 
-Ora non resta che inserire Selettore, in TaskBuilder.Net usavamo una derivazione di  CTabManager:
+### Inserimento di un Tile Manager nella risorsa "View"
+
+Dal pannello "Doc Outline":
+* selezionare il nodo relativo alla propria risorsa "View", nel nostro caso su "IDD_BOXES_VIEW"
+* con il tasto destro del mouse, selezionare la voce "Add" 
+* scegliere "New Tile Manager" 
+
+Il Tile Manager contiene oggetti di tipo Tile Group. Per popolarlo di nuovi Tile Group, basterà ripetere quanto descritto in precedenza nella sotto sezione "Inserimento di un Tile Group nella risorsa "View"" ma questa volta posizionandoci sul nodo del Tile Manager.
+
+Popoliamo il Tile Manager con due nuovi Tile Group. 
+
+[[screenshots/AddTileGrpInTileMng.PNG]]
+
+I due nuovi Tile Group li chiamiamo:
+* IDC_TG_COLLECTION a cui aggiungiamo il riferimento alla tile dialog descritta nel file IDD_BOX_COLLECTIONS
+* IDC_TG_ENTRIES a cui aggiungiamo il riferimento alla tile dialog descritta nel file IDD_BOX_ENTRIES
+
+Con queste azioni stiamo traducendo le seguenti istruzioni C++ che potremo quindi rimuovere dal nostro codice:
 
 ````
 //==============================================================================
@@ -90,66 +148,157 @@ void CBoxesTabber::Customize()
 	AddDialog(RUNTIME_CLASS(CBoxCollectionsTabDlg),	IDD_BOX_COLLECTIONS); 
 	AddDialog(RUNTIME_CLASS(CBoxEntriesTabDlg),	IDD_BOX_ENTRIES);
 }
-
 ````
-In TaskBuilder4 utilizziamo CTileManager, quindi provvediamo all’inserimento:
 
-[[screenshots/AddTileGrpInTileMng.PNG]]
+Una volta arrivati fino a qui, abbiamo descritto il layout della View.
 
-Ed infine abbiamo inserito le due Tile agganciate alle due schede, abbiamo ottenuto la descrizione delle View completa in json:
+In questa pagina abbiamo creato le seguenti nuove risorse tbjson e hjson:
+* IDD_BOXES_VIEW
+* IDD_TD_BOXES
 
-[[screenshots/StrutturaView.png]]
+Ricordiamoci di aggiungere nel file hjson che sta insieme ai sorgenti, le inclusioni ai rispettivi file hjson.
 
-Passiamo ora alla definizione del contenitore, inseriamo il nome dell’elemento, si può scegliere a questo punto se generare un contenitore nuovo ( scegliendo nella sezione Type new ) oppure se si desidera estenderne una già definita in TaskBuilder.
+## Definizione della risorsa di tipo "Frame"
 
-Nell’interface del progetto:
-````
-BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
-  REGISTER_MASTER_TEMPLATE   (szDefaultViewMode,	 DBoxes, CMasterFrame,	CBoxesView)
-  REGISTER_BKGROUND_TEMPLATE (szBackgroundViewMode,DBoxes)
-END_DOCUMENT ()
-````
-Per il documento DBoxes era stata scelta la classe CMasterFrame quindi alla creazione selezioniamo IDD_MASTER_FRAME:
+Generiamo infine l'ultimo file json che racchiuderà tutti gli elementi grafici che compongono il layout.
+
+Il nostro documento usa la classe C++ _CMasterFrame_. Questa è stata definita in json dalla piattaforma di Task Builder.
+Per questo motivo non dovremo creare una nuova risorsa di tipo "Frame" ma basterà fare riferimento a quella già definita da TaskBuilder. 
+
+Qui di seguito trovate l'elenco delle risorse di tipo "Frame" che potete usare:
+
+| href | Quale classe sostituisce|
+|    :--    |     :--  | 
+| M.Framework.TbGes.TbGes.IDD_MASTER_FRAME | _CAbstractFormDoc_ | 
+| M.Framework.TbGes.TbGes.IDD_BATCH_FRAME | Batch Document | 
+| M.Framework.TbGes.TbGes.IDD_WIZARD_FRAME | _CWizardFormDoc_ | 
+| M.Framework.TbGes.TbGes.IDD_FINDER_FRAME | _CFinderDoc_ | 
+| M.Framework.TbGes.BSP.IDD_BSP_FRAME | _CBusinessServiceProviderObj_ | 
+| M.Framework.TbGes.TbActivityDocument.IDD_TB_ACTIVITY_FRAME | _CTBActivityDocument_ | 
+
+Ci posizioniamo nel pannello laterale “Form Explorer" e creiamo una nuova risorsa per la descrizione della nostra Frame:  
+* selezioniamo il nodo Boxes 
+* con il tasto destro del mouse selezioniamo la voce "Add"
+
+Dalla finestra di inserimento della nuova risorsa:
+* nel menu "Type", selezioniamo "from HRef"
+* scegliere quale risorsa si vuole usare, nel nostro caso scegliamo "IDD_MASTER_FRAME"
+
 [[screenshots/NewFrameFromHRef.png]]
 
-Nel riquadro in basso:
+La risorsa di tipo Frame contiene la descrizione degli oggetti Toolbar e View.
+Ecco perché questo file viene chiamato contenitore, perché collega tutti i file finora creati.
 
-````
+Aggiungiamo quindi il riferimento alla risorsa View "IDD_BOXES_VIEW", questa volta usando l'editor di codice json:
+
+```json
+{
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
-  "type": "Frame",
+  "type": 40,
+  "width": 438,
+  "height": 381,
   "items": [
     {
       "href": "IDD_BOXES_VIEW"
     }
   ]
 }
-````
-Ora modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
+```
 
-Ancora un ultimo passo cambiare la registrazione del documento nell’interface e includere il file Comics\Comics\Documents\UIBoxes.hjson:
+Nel nostro esempio, il documento Boxes non aggiungeva alcun bottone alla toolbar predefinita. Per cui la descrizione del layout del documento Boxes è conclusa.
+
+Possiamo controllare le nostre classi C++ di View e Frame e verificare di aver tradotto tutte le istruzioni in json. Dopodiché possiamo procedere con l'eliminazione delle suddette.
+
+
+## Personalizzazione della Toolbar
+
+La Toolbar, come la View, è una risorsa json descritta come elemento appartenente all'oggetto "Frame". 
 
 ````
-BEGIN_DOCUMENT (_NS_DOC("Boxes"), TPL_NO_PROTECTION)
+{
+    "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
+    "items": [
+    {
+      "href": "IDD_MY_TOOLBAR"
+    },
+    {
+      "href": "IDD_MY_VIEW"
+    }
+  ]
+}
+````
+
+Sempre per facilitare la lettura del file json, sfruttiamo il tag "href" per descrivere i singoli oggetti in file esterni. 
+
+In Mago4 la Toolbar è un oggetto di tipo Tabbed Toolbar. Questo vuol dire che possiamo avere da una a più Toolbar in ogni documento.
+
+Generalmente in Mago4 si hanno a disposizione le seguenti Toolbar:
+* quella principale
+* quella degli strumenti
+
+Analizziamo come viene definita la Tabbed Toolbar nella risorsa "IDD_MASTER_FRAME" corrispondente alla classe _CMasterFrame_:
+
+````
+{
+	"id": "IDD_MASTER_FRAME",
+	"name": "Master",
+	"type": "Frame",
+	"category": "DataEntry",
+	"x": 0,
+	"y": 0,
+	"width": 438,
+	"height": 381,
+	"items": [
+		{
+			"href": "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR"
+		}
+	]
+}
+````
+La descrizione della Tabbed Toolbar viene descritta nel file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR".
+Essa è identificata dall'id "IDD_EXTDOC_TOOLBAR" ed è di tipo "TabbedToolbar".
+
+La Tabbed Toolbar "IDD_EXTDOC_TOOLBAR" viene descritta in json con le seguenti due Toolbar:
+* "Main", identificata dall'id "ID_EXTDOC_TOOLBAR_MAIN" e di tipo "Toolbar"
+* "Tools, identificata dall'id "ID_EXTDOC_TOOLBAR_TOOLS" e di tipo "Toolbar"
+
+Se vogliamo aggiungere un bottone, dobbiamo prima decidere in quale di queste due toolbar lo vogliamo posizionare.
+
+Supponiamo di voler aggiungere un bottone alla toolbar principale, in json non dovremo far altro che estendere la descrizione della risorsa identificata da "ID_EXTDOC_TOOLBAR_MAIN" e aggiungere un elemento di tipo "ToolbarButton":
+
+````c++
+{
+    "id" : "ID_EXTDOC_TOOLBAR_MAIN",
+    "items" : [
+       {
+         // Qui descrivo il bottone in json
+       }
+    ] 
+}
+````
+
+Ma nulla ci vieta di aggiungere una terza Tabbed Toolbar! In questo caso dovremo personalizzare l'oggetto json identificato dall'id "IDD_EXTDOC_TOOLBAR" ed aggiungere un elemento di tipo "TabbedToolbar".
+
+Ma quando non mi riferisco ad un oggetto "Frame" già definito in Task Builder?
+
+In questo caso, nella descrizione della Frame andrà indicata la descrizione di un nuovo oggetto di tipo "TabbedToolbar" contenente uno o più oggetti di tipo "Toolbar" che riempiremo con elementi di tipo "ToolbarButton". 
+
+## Registrazione del documento 
+
+L'ultimo passo consiste nel cambiare la registrazione del documento Boxes nel file interface.
+
+Non dobbiamo più fare riferimento alle classi programmative di View e Frame. Procediamo quindi nel commentare o rimuovere la seguente istruzione:
+````
+REGISTER_MASTER_TEMPLATE (szDefaultViewMode, DBoxes, CMasterFrame, CBoxesView)
+````
+La macro REGISTER_MASTER_TEMPLATE viene sostituita dalla macro **REGISTER_MASTER_JSON_TEMPLATE**, che al posto di prendere in input le classi relative alla Frame e View, prende in input il file json che descrive tutto il layout del documento. Quindi la registrazione del documento diventa:
+
+````
 REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, DBoxes, IDD_BOXES)
-REGISTER_BKGROUND_TEMPLATE	(szBackgroundViewMode,	DBoxes)
-END_DOCUMENT()
 ````
 
-A questo punto possiamo far pulizia nel sorgente eliminando la definizione ed implementazione della CMasterFormView, CTabManager, CBodyEdit e CTabDialog nel nostro caso abbiamo eliminato anche il file UIBoxes.cpp e. h perche' non contenevano piu' nulla.
-
-Una volta effettuate tutte le operazioni indicate in questa pagina, si puo pensare ad una riorganizzazione della interfaccia, per affrontare tale argomento si puo' leggere: [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]]
-
-
-
-
-
-
-
-
-
-
-
-
+# Conclusione
+Una volta effettuate tutte le operazioni indicate in questa pagina, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
 
 
 
