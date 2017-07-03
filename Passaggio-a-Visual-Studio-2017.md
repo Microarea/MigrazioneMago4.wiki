@@ -181,7 +181,7 @@ In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno str
 
 [[screenshots/SolutionVS2015.png]]
 
-In questo caso si sceglie di non effettuare l'Upgrade dei Platfom tool, una volta aperta la solution e' necessario modificare 
+In questo caso si sceglie di non effettuare l'Upgrade dei Platform ToolSet, una volta aperta la solution e' necessario modificare in ogni  progetto la 
 
 
 
