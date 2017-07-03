@@ -181,7 +181,8 @@ In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno str
 
 [[screenshots/SolutionVS2015.png]]
 
-In questo caso si sceglie di non effettuare l'Upgrade dei Platform ToolSet, una volta aperta la solution e' necessario modificare in ogni  progetto la 
+In questo caso si sceglie di non effettuare l'Upgrade dei Platform ToolSet, una volta aperta la solution tutti i progetti devono essere modificati. Andiamo ora nel menu del tasto destro del mouse del primo progetto e selezioniamo la voce Proprietà :
+
 
 
 
