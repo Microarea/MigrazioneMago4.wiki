@@ -212,8 +212,27 @@ Possiamo controllare le nostre classi C++ di View e Frame e verificare di aver t
 
 ## Personalizzazione della Toolbar
 
-La Toolbar è una risorsa json che viene descritta come risorsa figlia dell'oggetto "Frame". In Mago4 ricordiamoci che la Toolbar è un oggetto di tipo Tabbed Toolbar. Quindi possiamo avere da una a più Toolbar in ogni documento.
-Generalmente in Mago4 si hanno a disposizione due Toolbar:
+La Toolbar, come la View, è una risorsa json descritta come elemento appartenente all'oggetto "Frame". 
+
+````
+{
+    "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
+    "items": [
+    {
+      "href": "IDD_MY_TOOLBAR"
+    },
+    {
+      "href": "IDD_MY_VIEW"
+    }
+  ]
+}
+````
+
+Sempre per facilitare la lettura del file json, sfruttiamo il tag "href" per descrivere i singoli oggetti in file esterni. 
+
+In Mago4 la Toolbar è un oggetto di tipo Tabbed Toolbar. Questo vuol dire che possiamo avere da una a più Toolbar in ogni documento.
+
+Generalmente in Mago4 si hanno a disposizione le seguenti Toolbar:
 * quella principale
 * quella degli strumenti
 
@@ -239,9 +258,9 @@ Analizziamo come viene definita la Tabbed Toolbar nella risorsa "IDD_MASTER_FRAM
 La descrizione della Tabbed Toolbar viene descritta nel file esterno "M.Framework.TbGes.TbGes.IDD_EXTDOC_TOOLBAR".
 Essa è identificata dall'id "IDD_EXTDOC_TOOLBAR" ed è di tipo "TabbedToolbar".
 
-La Tabbed Toolbar viene descritta in json con le seguenti due Toolbar:
-* la prima chiamata "Main", identificata dall'id "ID_EXTDOC_TOOLBAR_MAIN" e di tipo "Toolbar"
-* la seconda chiamata "Tools, identificata dall'id "ID_EXTDOC_TOOLBAR_TOOLS" e di tipo "Toolbar"
+La Tabbed Toolbar "IDD_EXTDOC_TOOLBAR" viene descritta in json con le seguenti due Toolbar:
+* "Main", identificata dall'id "ID_EXTDOC_TOOLBAR_MAIN" e di tipo "Toolbar"
+* "Tools, identificata dall'id "ID_EXTDOC_TOOLBAR_TOOLS" e di tipo "Toolbar"
 
 Se vogliamo aggiungere un bottone, dobbiamo prima decidere in quale di queste due toolbar lo vogliamo posizionare.
 
@@ -260,7 +279,7 @@ Supponiamo di voler aggiungere un bottone alla toolbar principale, in json non d
 
 Ma nulla ci vieta di aggiungere una terza Tabbed Toolbar! In questo caso dovremo personalizzare l'oggetto json identificato dall'id "IDD_EXTDOC_TOOLBAR" ed aggiungere un elemento di tipo "TabbedToolbar".
 
-Ma quando non mi riferisco ad un oggetto Frame già definito in Task Builder?
+Ma quando non mi riferisco ad un oggetto "Frame" già definito in Task Builder?
 
 In questo caso, nella descrizione della Frame andrà indicata la descrizione di un nuovo oggetto di tipo "TabbedToolbar" contenente uno o più oggetti di tipo "Toolbar" che riempiremo con elementi di tipo "ToolbarButton". 
 
