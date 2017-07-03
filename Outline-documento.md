@@ -1,17 +1,16 @@
 # Prima di iniziare
 
 In questo passo della migrazione completiamo la descrizione del layout grafico dei nostri documenti.
-Introduciamo l’uso di un "contenitore", un file tbjson, che elenca gli elementi che compongono l’interfaccia del documento, frame, toolbar, view, ecc.
+Ora che abbiamo definito in json le Tile Dialog, è arrivato il momento di descrivere le risorse di tipo frame, toolbar e view.
+
+Nella seguente immagine si può vedere come evolve la descrizione del layout da TaskBuilder.net a TaskBuilder4 2.x: il layout che prima veniva descritto in classi C++ nei file UI*.h \ UI*.cpp e *.rc\*.hrc, ora è interamente descritto nei file *.tbjson \ *.hjson.
 
 [[screenshots/DescrizioneLayout.PNG]]
 
-Non sarà più necessario dichiarare ed implementare classi C++ per descrivere gli elementi grafici del documento. Questi verranno definiti interamente in json.
-
-L'ultimo passaggio consiste nella rimozione delle classi che definiscono View, Toolbar, TabDialog, Tabber, ecc.
-Per completare la definizione in json del layout useremo EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
+Per completare la definizione del layout useremo EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json.
 Alla pagina [EasyStudio Designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx) trovate le istruzioni per l’installazione e l’uso del tool.
 
-Faremo riferimento al layout del documento Boxes descritto alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#primi-passi-nel-codice-json).
+Nel corso di questa pagina faremo riferimento al layout del documento Boxes descritto alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati#primi-passi-nel-codice-json).
 
 ## Descrizione della View 
 
@@ -23,8 +22,11 @@ Il documento Boxes si presenta ancora con lo stesso layout di Mago.net:
 
 Iniziamo ad analizzare quali saranno gli elementi grafici che costituiranno la View del nostro documento.
 Il layout dovrà contenere:
-* un Tile Group per contenere una o più Tile Dialog con i dati di testa
-* un Tile Manager per contenere uno o più Tile Group che a loro volta conterranno una o più Tile Dialog con i dati delle ex Tab Dialog 
+* un Tile Group che andrà a contenere una o più Tile Dialog con i dati di testa
+* un Tile Manager che andrà a contenere uno o più Tile Group
+
+La risorsa Tile Manager nasce per contenere elementi di tipo Tile Group che sono di fatto contenitori di Tile Dialog. 
+Essendo la classe _CTileManager_ una derivazione della classe _CTabManager_, supporta ancora l'inserimento degli oggetti _CTabDialog_.
 
 Nella seguente figura viene illustrato, sotto forma di tree, la composizione finale della nostra View:
 
@@ -44,44 +46,86 @@ In Mago4 la View non deve contenere AddLink di campi ma solo risorse di tipo Til
 
 Per questo motivo dobbiamo creare una nuova risorsa di tipo Tile Dialog in cui spostare i campi presenti nell'attuale versione della View.
 
-Dal pannello laterale “Form Explorer", selezioniamo il nodo Boxes e con il tasto destro del mouse selezioniamo la voce "Add".
-Creiamo una nuova risorsa di tipo "Tile Standard" che chiameremo IDD_TD_BOXES.
+### Creazione di una risorsa di tipo Tile Dialog
+
+Ci posizioniamo nel pannello laterale “Form Explorer" e seguiamo queste semplici istruzioni:  
+* selezioniamo il nodo Boxes 
+* con il tasto destro del mouse selezioniamo la voce "Add"
+
+Si aprirà una maschera in cui ci vengono richieste le informazioni relative al nome e al tipo di risorsa da creare:
+* nel campo "Form name" va indicato l'id da assegnare alla nuova risorsa
+* nel campo "new" va indicato il tipo di risorsa json da generare
+* il campo "from HRef" si usa invece quando si vuole estendere la definizione di una risorsa già definita in un altro file json
+
+Nel nostro caso, creiamo una nuova risorsa di tipo "Tile Standard" a cui assegniamo come id "IDD_TD_BOXES".
 
 [[screenshots/NewTile.png]]
 
-Torniamo al pannello "Forms Explorer" e selezioniamo il nodo IDD_BOXES.
-Con il tasto destro del mouse questa volta selezioniamo la voce "Open in new Window" per aprire la risorsa in una nuova istanza di EasyStudio Designer.
+Per spostare i campi dalla risorsa "IDD_BOXES" a quella aperta appena creata "IDD_TD_BOXES", occorre avere entrambe le maschere aperte.
 
-Ora che abbiamo aperte entrambe le maschere, possiamo selezionare tutti i control da IDD_BOXES e spostarli in IDD_TD_BOXES.
+### Apertura di un'altra istanza di EasyStudio Designer
 
-A questo punto cancelliamo la risorsa IDD_BOXES dal pannello "Forms Explorer". Basta selezionare il nodo IDD_BOXES e selezionare la voce "Delete" dal tasto destro del mouse.
+Dal pannello "Forms Explorer":
+* selezionare la maschera che si vuole aprire in un'altra istanza di EasyStudio Designer. Nel nostro caso ci posizioniamo sul nodo IDD_BOXES.
+* con il tasto destro del mouse, selezionare la voce "Open in new Window"
 
-Creiamo una nuova risorsa, questa volta di tipo "View" e la chiamiamo IDD_BOXES_VIEW.
+Ora che abbiamo aperte entrambe le maschere, possiamo selezionare tutti i control da "IDD_BOXES", copiarli o tagliarli per poi incollarli in "IDD_TD_BOXES".
+
+La risorsa "IDD_BOXES" può essere eliminata perché il suo tipo non può essere promosso a View.
+
+### Eliminazione di una risorsa json
+
+Dal pannello "Forms Explorer":
+* selezionare la risorsa da eliminare, nel nostro caso ci posizioniamo sul nodo IDD_BOXES
+* con il tasto destro del mouse, selezionare la voce "Delete"
+
+La risorsa viene eliminata dal File System.
+
+### Generazione della risorsa "View"
+
+Procediamo con la generazione della risorsa di tipo "View" a cui assegneremo come id "IDD_BOXES_VIEW".
 
 [[screenshots/NewView.png]]
 
-Possiamo aggiungere un Tile Group e un Tile Manager alla risorsa appena creata dal pannello laterale di sinistra "Doc Outline".
+La gestione degli elementi grafici di una risorsa "View" viene demandata al pannello laterale di sinistra "Doc Outline".
+Da qui potremo aggiungere gli elementi grafici di tipo Tile Manager e Tile Group.
 
-Posizionarsi sul nodo IDD_BOXES_VIEW e con il tasto destro del mouse selezionare la voce "Add new Tile Group".
+### Inserimento di un Tile Group nella risorsa "View"
 
+Dal pannello "Doc Outline":
+* selezionare il nodo relativo alla propria risorsa "View", nel nostro caso su "IDD_BOXES_VIEW"
+* con il tasto destro del mouse selezionare la voce "Add new Tile Group"
+* assegnare alla nuova risorsa un proprio id, nel nostro caso "IDC_TG_HEADER_BOXES"
+* usare il bottone "Refresh" presente nella toolbar del pannello "Doc Outline" per aggiornare i dati
+
+>:information_source: **Nota**: per assegnare un proprio id alla risorsa Tile Group: selezionare la risorsa appena creata, con il tasto destro del mouse selezionare la voce "Properties" e spostarsi sul pannello laterale di destra "Properties". Ricordarsi di usare il bottone "Refresh" della toolbar per aggiornare l'id della risorsa appena modificata.
 
 [[screenshots/AddTileGroup.PNG]]
 
+### Come popolare un Tile Group
 
-Selezionare la risorsa appena creata, con il tasto destro del mouse selezionare la voce "Properties" e spostarsi sul pannello laterale di destra "Properties" per impostare l'id al Tile Group "IDC_TG_HEADER_BOXES".
+Il Tile Group viene popolato da risorse di tipo Tile Dialog. Quest'ultime possono essere descritte nello stesso file in cui viene descritta la "View" oppure in file esterni. Noi preferiamo descrivere le risorse Tile Dialog in file esterni per facilitare la lettura della struttura che si sta dando alla View. 
 
-Ritornare sul pannello "Doc Outline" e fare click sul bottone "Refresh" della toolbar per aggiornare l'id della risorsa appena modificata.
+Inoltre a questo punto avremo già definito tutte le Tile Dialog in file esterni, per cui è arrivato il momento di inserirle nella risorsa View. Vediamo quindi come fare.
 
-Selezionare il nodo "IDC_TG_HEADER_BOXES" relativo al Tile Group, con il tasto destro del mouse selezionare la voce "Add" e scegliere "Href from File System" per aggiungere il riferimento alla tile dialog IDD_TD_BOXES descritta precedentemente.
-
+Dal pannello "Doc Outline":
+* selezionare il nodo corrispondente ad un oggetto di tipo Tile Group, nel nostro caso "IDC_TG_HEADER_BOXES"
+* con il tasto destro del mouse, selezionare la voce "Add" 
+* scegliere "Tile from File System" per aggiungere il riferimento ad una risorsa Tile Dialog, nel nostro caso sarà identificata da IDD_TD_BOXES
 
 [[screenshots/AddTileFromFileSystem.PNG]]
 
-Procediamo con la descrizione della View. Aggiungiamo la risorsa relativa al Tile Manager.
 
-Come già fatto per il Tile Group, torniamo sul nodo della View IDD_BOXES_VIEW.
+Procediamo con la descrizione della View. Dobbiamo inserire la risorsa Tile Manager.
 
-Con il tasto destro del mouse selezionare la voce "Add" e scegliere "New Tile Manager". Ripetere quanto già fatto per la risorsa Tile Group per l'assegnazione dell'id.
+### Inserimento di un Tile Manager nella risorsa "View"
+
+Dal pannello "Doc Outline":
+* selezionare il nodo relativo alla propria risorsa "View", nel nostro caso su "IDD_BOXES_VIEW"
+* con il tasto destro del mouse, selezionare la voce "Add" 
+* scegliere "New Tile Manager" 
+
+Il Tile Manager contiene oggetti di tipo Tile Group. Per popolarlo di nuovi Tile Group, basterà ripetere quanto descritto in precedenza nella sotto sezione "Inserimento di un Tile Group nella risorsa "View"" ma questa volta posizionandoci sul nodo del Tile Manager.
 
 Popoliamo il Tile Manager con due nuovi Tile Group. 
 
@@ -106,32 +150,47 @@ void CBoxesTabber::Customize()
 }
 ````
 
-Una volta arrivati fino a qui, otteniamo il risultato presentato all'inizio della sezione.
+Una volta arrivati fino a qui, abbiamo descritto il layout della View.
 
-Dobbiamo ricordarci di aggiungere i riferimenti ai nuovi file creati. Quindi modifichiamo il file Comics\Comics\Documents\UIBoxes.hjson per includere i file hjson di tutte le  risorse create nell’editor.
+In questa pagina abbiamo creato le seguenti nuove risorse tbjson e hjson:
+* IDD_BOXES_VIEW
+* IDD_TD_BOXES
 
-## Definizione del file "contenitore"
+Ricordiamoci di aggiungere nel file hjson che sta insieme ai sorgenti, le inclusioni ai rispettivi file hjson.
 
-Generiamo infine l'ultimo file json che sarà quello che conterrà la descrizione di tutto il layout.
+## Definizione della risorsa di tipo "Frame"
 
-Dal pannello laterale "Forms Explorer", aggiungiamo al nostro documento una nuova risorsa che chiameremo IDD_BOXES.
+Generiamo infine l'ultimo file json che racchiuderà tutti gli elementi grafici che compongono il layout.
+Il nostro documento usa la classe C++ _CMasterFrame_. Questa è stata definita in json dalla piattaforma di Task Builder.
+Per questo motivo non dovremo creare una nuova risorsa di tipo "Frame" ma basterà fare riferimento a quella già definita da TaskBuilder. 
 
-Dalla finestra di inserimento della nuova risorsa, nel menu "Type", selezioniamo "from HRef" e scegliamo di estendere la descrizione della Frame "IDD_MASTER_FRAME" definita in Task Builder.
-Questo perché il nostro documento Boxes usava la classe CMasterFrame.
+Qui di seguito trovate l'elenco delle risorse di tipo "Frame" che potete usare:
+
+| href | descrizione |
+|    :--    |     :--  | 
+| IDD_MASTER_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ | 
+| IDD_BATCH_FRAME | frame usata nelle derivazioni da _CAbstractFormDoc_ di tipo Batch Document | 
+| IDD_WIZARD_FRAME | frame usata nelle derivazioni da _CWizardFormDoc_ | 
+| IDD_FINDER_FRAME | frame usata nelle derivazioni da _CFinderDoc_ | 
+| IDD_BSP_FRAME | frame usata nelle derivazioni da _CBusinessServiceProviderObj_ | 
+| IDD_TB_ACTIVITY_FRAME | frame usata nelle derivazioni da _CTBActivityDocument_ | 
+
+Ci posizioniamo nel pannello laterale “Form Explorer" e creiamo una nuova risorsa per la descrizione della nostra Frame:  
+* selezioniamo il nodo Boxes 
+* con il tasto destro del mouse selezioniamo la voce "Add"
+
+Dalla finestra di inserimento della nuova risorsa:
+* nel menu "Type", selezioniamo "from HRef"
+* scegliere quale risorsa si vuole usare, nel nostro caso scegliamo "IDD_MASTER_FRAME"
 
 [[screenshots/NewFrameFromHRef.png]]
 
 La risorsa di tipo Frame contiene la descrizione degli oggetti Toolbar e View.
 Ecco perché questo file viene chiamato contenitore, perché collega tutti i file finora creati.
 
-Per facilità di lettura abbiamo descritto la View nel file esterno IDD_BOXES_VIEW.
-Aggiungiamo quindi il riferimento a questo file. 
+Aggiungiamo quindi il riferimento alla risorsa View "IDD_BOXES_VIEW", questa volta usando l'editor di codice json:
 
-Dal pannello "Doc Outline", selezionare il nodo IDD_BOXES_VIEW: con il tasto destro del mouse selezionare la voce "Add", scegliere "HRef from File System" e selezionare il file IDD_BOXES_VIEW.
-
-Il codice json prodotto è il seguente:
-
-````json
+```json
 {
   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
   "type": 40,
@@ -143,9 +202,9 @@ Il codice json prodotto è il seguente:
     }
   ]
 }
-````
+```
 
-A questo punto la descrizione del layout del documento Boxes è conclusa.
+Nel nostro esempio, il documento Boxes non aggiungeva alcun bottone alla toolbar predefinita. Per cui la descrizione del layout del documento Boxes è conclusa.
 
 Possiamo controllare le nostre classi C++ di View e Frame e verificare di aver tradotto tutte le istruzioni in json. Dopodiché possiamo procedere con l'eliminazione delle suddette.
 
