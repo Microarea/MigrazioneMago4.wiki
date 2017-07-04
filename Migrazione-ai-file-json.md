@@ -24,7 +24,7 @@ Iniziamo ad analizzare nel dettaglio le vari fasi del porting.
 Alla pagina [outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento) troverete le indicazioni per convertire in json gli oggetti Frame, View e Toolbar.
 Cambiando infine la registrazione del documento, smetterete di vedere il layout descritto dalle classi C++.
 
-3) La parte più onerosa della migrazione riguarda il binding dei dati. Questa parte deve essere fatta sulle singole tab dialog o tile dialog. Alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati) trovate le istruzioni per tradurre le istruzioni di AddLink, AddColumn e altri tipi di istruzioni.
+3) Il cuore della migrazione riguarda il binding dei dati. Questa parte deve essere fatta sulle singole tab dialog o tile dialog. Alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati) trovate le istruzioni per tradurre le istruzioni di AddLink, AddColumn e altri tipi di istruzioni.
 Mano a mano che procedete con il porting di una tab\tile dialog, aggiungetela alla vostra View descritta in json. In questo modo potrete testare il risultato del vostro lavoro poco alla volta.
 
 
