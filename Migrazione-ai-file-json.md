@@ -20,7 +20,11 @@ Iniziamo ad analizzare nel dettaglio le vari fasi del porting.
 
 1) Partiamo dalla generazione delle risorse json. Alla pagina [Dal formato rc al json](https://github.com/Microarea/MigrazioneMago4/wiki/dal-formato-rc-al-json) troverete le istruzioni per usare un tool che andrà a generare tanti file tbjson\hjson quanti sono i vostri rc\hrc.
 
-2) Una volta create le risorse json, si inizia a tradurre le istruzioni C++ nel nuovo formato. Alla pagina [Dal formato rc al json]()
+2) Una volta create le risorse json, si possono iniziare a tradurre le istruzioni C++ nel nuovo formato. 
+Alla pagina [Outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento) troverete le indicazioni per convertire in json gli oggetti Frame, View e Toolbar.
+Cambiando infine la registrazione del documento, smetterete di vedere il layout descritto dalle classi C++.
+
+3) La parte più onerosa della migrazione riguarda il binding dei dati. Questa parte deve essere fatta sulle singole tab dialog o tile dialog. Alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati) trovate le istruzioni per tradurre le istruzioni di AddLink, AddColumn e altri tipi di istruzioni.
 
 
 
