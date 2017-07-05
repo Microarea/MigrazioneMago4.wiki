@@ -1,5 +1,5 @@
 ## Impostazioni di  installazione Visual Studio 2017 e Sorgenti
-Come prerequisito ricordiamo di installare la versione piu' recente di Visual Studio, proponiamo di seguito i componenti che devono esser stati installati, la configurazione può esser verificata aprendo Vistual Studio Installer, Modify :
+Come prerequisito ricordiamo di installare la versione piu' recente di Visual Studio 2017 e tutti gli upgrade disponibili, proponiamo di seguito i componenti che devono esser stati installati, la configurazione può esser verificata aprendo Vistual Studio Installer, Modify :
 
 [[screenshots/VisualStudioInstaller.png]]
 
