@@ -3,22 +3,28 @@ Proponiamo di seguito i componenti che devono esser stati installati in Visual S
 
 [[screenshots/VisualStudioInstaller.png]]
 
-* Universal Windows Platform :
+* Universal Windows Platform: 
+
 [[screenshots/1UniversalWindowsPlatflorm.PNG]]
 
 * .Net desktop development:
+
 [[screenshots/2NetDesktopDevelopment.PNG]]
 
 * Desktop development with C++:
+
 [[screenshots/3DesktopDevelopmentC++.PNG]]
 
 * ASP.NET and web development:
+
 [[screenshots/4ASPNetWebDevelopment.PNG]]
 
 * Visual Studio extension development:
+
 [[screenshots/5VSExtensionDevelopment.PNG]]
 
 * .NET Core cross-platform development:
+
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
 Le solution realizzate con Visual Studio 2010 e 2015 non possono essere aperte con Visual Studio 2017: devono essere migrate. 
