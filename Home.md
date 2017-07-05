@@ -18,7 +18,7 @@ c:\dev4\Standard\Applications\<MyApp>
 ## Come effettuare la migrazione
 I passi di migrazione da seguire sono:
 1. Migrazione solutions  
-   La migrazione delle solutions consiste nel passaggio a Visual Studio 2015 e all’adattamento del proprio codice sorgente ad alcune modifiche introdotte in TaskBuilder Studio e nei sorgenti di ERP.
+   La migrazione delle solutions consiste nel passaggio a Visual Studio 2017 e all’adattamento del proprio codice sorgente ad alcune modifiche introdotte in TaskBuilder Studio e nei sorgenti di ERP.
     1. [[Passaggio a VS 2017|Passaggio a Visual Studio 2017]]
     1. [[Modifiche al codice sorgente]]
 1. Migrazione ai file json
