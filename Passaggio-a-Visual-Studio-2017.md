@@ -1,25 +1,25 @@
 ## Impostazioni di  installazione Visual Studio 2017
 Proponiamo di seguito i componenti che devono esser stati installati in Visual Studio 2017, la configurazione può esser verificata aprendo Vistual Studio Installer, Modify :
 
-[[screenshots/ VisualStudioInstaller.png]]
+[[screenshots/VisualStudioInstaller.png]]
 
 * Universal Windows Platform :
-[[screenshots/ 1UniversalWindowsPlatflorm.png]]
+[[screenshots/1UniversalWindowsPlatflorm.png]]
 
 * .Net desktop development:
-[[screenshots/ 2NetDesktopDevelopment.png]]
+[[screenshots/2NetDesktopDevelopment.png]]
 
 * Desktop development with C++:
-[[screenshots/ 3DesktopDevelopmentC++.png]]
+[[screenshots/3DesktopDevelopmentC++.png]]
 
 * ASP.NET and web development:
-[[screenshots/ 4ASPNetWebDevelopment.png]]
+[[screenshots/4ASPNetWebDevelopment.png]]
 
 * Visual Studio extension development:
-[[screenshots/ 5VSExtensionDevelopment.png]]
+[[screenshots/5VSExtensionDevelopment.png]]
 
 * .NET Core cross-platform development:
-[[screenshots/ 6NetCoreCrossPlatform.png]]
+[[screenshots/6NetCoreCrossPlatform.png]]
 
 
 Le solution realizzate con Visual Studio 2010 e 2015 non possono essere aperte con Visual Studio 2017: devono essere migrate. 
