@@ -29,14 +29,6 @@ Come prerequisito ricordiamo di installare la versione piu' recente di Visual St
 
 
 
-prima di compilare i sorgenti assicuratevi che in tutti progetti della solution di Mago sia presente 
-
-[[screenshots/TargetPlatformVers.png]]
-
-```` 
-<WindowsTargetPlatformVersion>10.0.14393.0</WindowsTargetPlatformVersion>
-
-```` 
 
 
 
