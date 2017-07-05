@@ -40,7 +40,7 @@ non riesce ad aprire il file incluso
 
 prima di compilare i sorgenti assicuratevi che in tutti progetti della solution di Mago sia presente 
 
-[[screenshots/TargetPlatformVer.png]]
+[[screenshots/TargetPlatformVers.png]]
 
 ```` 
 <WindowsTargetPlatformVersion>10.0.14393.0</WindowsTargetPlatformVersion>
