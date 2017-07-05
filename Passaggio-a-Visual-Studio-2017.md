@@ -1,3 +1,4 @@
+## Impostazioni di  installazione Visual Studio 2017
 Le solution realizzate con Visual Studio 2010 e 2015 non possono essere aperte con Visual Studio 2017: devono essere migrate. 
 
 Proponiamo di seguito i passaggi da seguire nel caso in cui si provenga da verticali realizzati con Visual Studio 2010 e con Visual Visual studio 2015.
