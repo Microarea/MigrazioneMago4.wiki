@@ -179,9 +179,10 @@ Proseguiamo quindi con [[Modifiche al codice sorgente]].
 
 In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
 
-[[screenshots/VS2015VS2017.png]]
+[[screenshots/SolutionVS2015.png]]
 
-In questo caso si sceglie di non effettuare l'Upgrade dei Platfom tool, una volta aperta la solution e' necessario modificare 
+In questo caso si sceglie di non effettuare l'Upgrade dei Platform ToolSet, una volta aperta la solution tutti i progetti devono essere modificati. Andiamo ora nel menu del tasto destro del mouse del primo progetto e selezioniamo la voce Proprietà, e nella sezione General mettiamo  come valore del Platform Toolset la dicitura: Visual Studio 2015 (v140).
+
 
 
 
