@@ -27,5 +27,5 @@ Proponiamo di seguito i componenti che devono esser stati installati in Visual S
 
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
-Seguire a questo punto le istruzioni indicate in questa pagina per Istallare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Istallare e configurare l'ambiente di sviluppo  TaskBuilder Studio](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
+Seguire a questo punto le istruzioni indicate in questa pagina per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Istallare e configurare l'ambiente di sviluppo  TaskBuilder Studio](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
 
