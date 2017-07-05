@@ -27,15 +27,6 @@ Come prerequisito ricordiamo di installare la versione piu' recente di Visual St
 
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
-Seguire a questo punto le istruzioni indicate in questa pagina per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio.](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
-
-Se compilando la solution ERP si presenta il seguente errore : 
-
-```` 
-C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\atlmfc\include\afxv_w32.h 
-non riesce ad aprire il file incluso 
-#include <winsdkver.h>
-```` 
 
 
 prima di compilare i sorgenti assicuratevi che in tutti progetti della solution di Mago sia presente 
