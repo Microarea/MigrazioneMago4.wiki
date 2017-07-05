@@ -28,6 +28,8 @@ Come prerequisito ricordiamo di installare la versione piu' recente di Visual St
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
 
+Seguire a questo punto le istruzioni indicate in questa pagina per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio.](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
+
 
 
 
