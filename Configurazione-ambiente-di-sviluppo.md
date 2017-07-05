@@ -30,7 +30,7 @@ Come prerequisito ricordiamo di installare la versione piu' recente di Visual St
 
 Seguire a questo punto le istruzioni indicate in questa pagina per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio.](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
 
-Per lo sviluppo in ambiente Visual Studio 2017 le Microarea Add-in no vengono piu' installate dai sorgenti ma si devono cercare nella gallery delle exstension ed upgrade di Visual Studio:
+Per lo sviluppo in ambiente Visual Studio 2017 le Microarea Add-in non vengono piu' installate dai sorgenti ma si devono cercare nella gallery delle exstension ed upgrade di Visual Studio:
 
 [[screenshots/VS17Extension.png]]
 
