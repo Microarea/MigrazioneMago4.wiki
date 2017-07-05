@@ -1,4 +1,4 @@
-## Impostazioni di  installazione Visual Studio 2017
+## Impostazioni di  installazione Visual Studio 2017 e Sorgenti
 Proponiamo di seguito i componenti che devono esser stati installati in Visual Studio 2017, la configurazione può esser verificata aprendo Vistual Studio Installer, Modify :
 
 [[screenshots/VisualStudioInstaller.png]]
@@ -27,6 +27,9 @@ Proponiamo di seguito i componenti che devono esser stati installati in Visual S
 
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
+Seguire a questo punto le istruzioni indicate in questa pagina per Istallare e configurare l'ambiente di sviluppo  TaskBuilder Studio [Istallare e configurare l'ambiente di sviluppo  TaskBuilder Studio](http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
+
+## Impostazioni di  installazione Visual Studio 2017
 Le solution realizzate con Visual Studio 2010 e 2015 non possono essere aperte con Visual Studio 2017: devono essere migrate. 
 
 Proponiamo di seguito i passaggi da seguire nel caso in cui si provenga da verticali realizzati con Visual Studio 2010 e con Visual Visual studio 2015.
