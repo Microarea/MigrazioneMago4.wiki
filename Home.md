@@ -23,9 +23,9 @@ I passi di migrazione da seguire sono:
     1. [[Configurazione ambiente di sviluppo]]
     1. [[Passaggio a VS 2017|Passaggio a Visual Studio 2017]]
     1. [[Modifiche al codice sorgente]]
-1. Migrazione ai file json
+1. [[Migrazione ai file json]]
     1. [[Dal formato rc al json|Dal formato rc al json]]
+    1. [[Outline documento|Outline documento]]
     1. [[Binding dei dati|Binding dei dati]]
-1. [[Outline documento|Outline documento]]
 1. Revisione UX
     1. [[Concetti generali|Concetti generali sulla gestione del Layout]]* 
