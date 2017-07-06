@@ -42,6 +42,7 @@ Nel nuovo ambiente tutti i progetti devono essere modificati in alcune propriet�
 Configuration Properties | Setting Name | Value | Notes
 -------------------------|--------------|-------|------
 General              | Platform Toolset| Visual Studio 2015 (v140)
+General              | Target Platform Version | 8.1 | Questa proprietà diventa visibile dopo aver applicato le modifiche alla precedente proprietà General\Platform Toolset = Visual Studio 2015 (v140)
 C++, Language        | Treat WChar_t as Built In Type | Yes (/Zc:wchar_t)	
 C++, Command Line    | Additional Option Box | /Zm180	
 C++, Code Generation | Enable String Pooling | Yes (/GF) | Solo per i progetti mixed mode
