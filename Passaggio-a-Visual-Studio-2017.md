@@ -19,18 +19,34 @@ Con un editor di testo o xml, apriamo il file e nella sezione `<PropertyGroup>` 
 ````
 Salviamo e chiudiamo.
 
-## Migrazione delle Solution da VS 2010 a VS 2017
-Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
-Apriamo la nostra solution ed eseguiamo l’operazione; vi consigliamo di mantenere l’opzione che esegue anche il backup dei file modificati.  
-
-[[screenshots/LoadingSolutionVS10.png]]
-
-Al termine controlliamo eventuali errori e avvertimenti forniti dalla finestra di riepilogo finale: i progetti devono essere tutti convertiti senza errori.
 
 > :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
 > potrebbe verificarsi un problema di incompatibilità che impedisce di impostare le “Proprietà” 
 > dei progetti C++ dal Visual Studio. Per risolvere il problema è necessario disinstallare il 
 > Language Pack Ita.
+
+## Migrazione delle Solution da VS 2010 a VS 2017
+
+Aprire con Visual Studio 2017 la vostra solution in versione Visual Studio 2010 ed impostare le seguenti proprietà:
+* Windows SDK Version: 8.1
+* Platform Toolset: No Upgrade
+
+[[screenshots/UpgradeFrom2010To2017.PNG]]
+
+Una volta aperta la solution, dal pannello delle proprietà -> General -> Platform Toolset:
+* impostare per ogni progetto la proprietà "Visual Studio 2015 (v140)" 
+
+[[screenshots/PlatformToolset.png]]
+
+
+## Migrazione delle Solution da VS 2015 a VS 2017
+
+Aprire con Visual Studio 2017 la vostra solution in versione Visual Studio 2015 ed impostare le seguenti proprietà:
+* Windows SDK Version: 8.1
+* Platform Toolset: No Upgrade
+
+Una volta aperta la solution, dal pannello delle proprietà -> General -> Platform Toolset:
+* verificare che per ogni progetto la proprietà sia valorizzata come "Visual Studio 2015 (v140)" 
 
 ### Associazione del file .Props alla solution 
 Una volta che la solution è aperta e caricata, dobbiamo associarle il nuovo file `.props` allo scopo di compilare. Nel menu del Visual Studio selezioniamo la voce Property Manager.
