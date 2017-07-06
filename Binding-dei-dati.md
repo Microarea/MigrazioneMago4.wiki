@@ -1,23 +1,9 @@
 # Prima di iniziare
-In questa pagina presentiamo i vari step da seguire per eliminare le classi C++ che descrivono il layout dei nostri documenti.
+In questa pagina presentiamo i vari step da seguire per eliminare le classi C++ che descrivono le risorse di tipo Tab e Tile Dialog. In particolare qui di seguito vedremo come tradurre in json le istruzioni di AddLink e AddColumn. 
 
-Il nostro obiettivo è quello di descrivere il layout di un documento interamente nei file tbjson.
-Vedremo qui di seguito come tradurre in json le istruzioni di AddLink e AddColumn. 
+Nel corso di questa pagina faremo riferimento al layout del documento Boxes descritto alla pagina [[Migrazione ai file json]].
 
-# Primi passi nel codice json
-
-Prenderemo come esempio un semplice documento dal nome "Boxes" il cui layout viene definito in una classe derivata da CMasterFormView e contiene:
-* alcuni AddLink di campi in testa
-* un AddLink di un CTabManager con due tab dialog:
-  * la prima CTabDialog, che chiameremo "Collections", ha un body edit
-  * la seconda CTabDialog, che chiameremo "Entries", anch'essa ha un body edit
-
-Nella seguente immagine potete vedere come si presenta il documento in stile Mago.net con la piattaforma di Mago4:
-
-[[screenshots/BoxesNoOutline.png]]
-
-
-Partiamo dai file json generati al passo precedente con il tool RC2Json-CE.
+Partiamo dai file json generati con il tool RC2Json-CE.
 
 Il layout del documento "Boxes" veniva descritto nel file "UIBoxes.rc" dalle seguenti risorse:
 * IDD_BOXES: associata alla classe CMasterFormView 
@@ -35,11 +21,11 @@ Per iniziare questo lavoro si possono seguire due strade:
 1. alla pagina [M4Controls-CE](https://github.com/Microarea/M4Controls-CE) mettiamo a vostra disposizione uno strumento in grado di leggere i vostri file C++. Questo strumento propone un primo arricchimento del file json di partenza con le informazioni ricavate dalla lettura dei sorgenti.
 2. potete lavorare su ogni singola risorsa json usando l'editor di Task Builder Studio. Maggiori dettagli li trovate alla pagina [Json Editor](https://github.com/Microarea/MigrazioneMago4/wiki/Easy-Studio-Json-Designer). Oppure senza usare l'editor, si può lavorare direttamente sul codice json. Fate attenzione al fatto che il linguaggio json è case sensitive.
 
-Se scegliete la prima strada, vuol dire che la prima passata per aggiornare i file json con le istruzioni definite in C++ la demandate al tool M4Controls-CE. 
+Se scegliete la prima strada, vuol dire che la prima passata per arricchire i file json la demandate al tool M4Controls-CE. 
 
 Una volta usato questo tool, potrete sfruttare l'editor Json per eventuali correzioni o aggiunte. 
 
-Indipendentemente da come deciderete di lavorare sui vostri file json, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le proprietà definite in C++.
+Indipendentemente da come deciderete di lavorare sui vostri file json, prima di eliminare ogni singola riga di codice, vi consigliamo di verificare di aver tradotto in json tutte le istruzioni C++.
 
 # Binding dei dati
 
