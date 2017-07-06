@@ -1,6 +1,6 @@
 Il processo di migrazione del layout consiste nei seguenti passi:
 * generazione dei file in formato tbjson\hjson a partire dai file rc\hrc presenti in Solution
-* descrizione del layout in json, tutte la classi C++ che descrivono l'interfaccia grafica dovranno essere tradotte in Json
+* descrizione del layout in json ovvero tutte la classi C++ che descrivono l'interfaccia grafica dovranno essere tradotte in Json
 * modifica alla registrazione del documento che dovrà puntare ad un file json in sostituzione alle classi di Frame e View
 
 Nel corso di questa guida ci baseremo su un'applicazione realizzata con la piattaforma TaskBuilder.net che chiameremo "Comics".
@@ -22,9 +22,9 @@ Iniziamo ad analizzare nel dettaglio le vari fasi del porting.
 
 2) Una volta create le risorse json, si possono iniziare a tradurre le istruzioni C++ nel nuovo formato. 
 Alla pagina [outline documento](https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento) troverete le indicazioni per convertire in json gli oggetti Frame, View e Toolbar.
-Cambiando infine la registrazione del documento, smetterete di vedere il layout descritto dalle classi C++.
+Cambiando infine la registrazione del documento, non vedrete più il layout descritto dalle classi C++ ma quello descritto dai file json.
 
-3) Il cuore della migrazione riguarda il binding dei dati. Questa parte deve essere fatta sulle singole tab dialog o tile dialog. Alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati) trovate le istruzioni per tradurre le istruzioni di AddLink, AddColumn e altri tipi di istruzioni.
+3) Il cuore della migrazione riguarda il binding dei dati. Questa parte deve essere fatta sulle singole tab dialog o tile dialog. Alla pagina [binding dei dati](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati) trovate le istruzioni per tradurre le istruzioni di AddLink, AddColumn e le restanti.
 Mano a mano che procedete con il porting di una tab\tile dialog, aggiungetela alla vostra View descritta in json. In questo modo potrete testare il risultato del vostro lavoro poco alla volta.
 
 
