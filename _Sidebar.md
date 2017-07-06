@@ -6,8 +6,8 @@
     * [[Modifiche al codice sorgente]]
 * [[Migrazione ai file json|Migrazione ai file json]]
     * [[Dal formato rc al json|Dal formato rc al json]]
+    * [[Outline documento|Outline documento]]
     * [[Binding dei dati|Binding dei dati]]
-* [[Outline documento|Outline documento]]
 * [[Come migrare i documenti|Come migrare i documenti]]
 * [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
 * Revisione UX
