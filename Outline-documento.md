@@ -9,12 +9,12 @@ Nella seguente immagine si può vedere come evolve la descrizione del layout da 
 Useremo EasyStudio Designer, lo strumento inserito in TaskBuilder Studio per creare o modificare file Json, per la generazione dei file json che andranno a sostituire le classi di View, Frame e Toolbar.
 Alla pagina [EasyStudio Designer](http://www.microarea.it/MicroareaHelpCenter/RefGuide-TBS-EasyStudioDesigner.ashx) trovate le istruzioni per l’installazione e l’uso del tool.
 
-Nel corso di questa pagina faremo riferimento al layout del documento Boxes descritto alla pagina [[Outline-documento#definizione-della-risorsa-di-tipo-frame]].
+Nel corso di questa pagina faremo riferimento al layout del documento Boxes descritto alla pagina [[Migrazione ai file json]].
 
 ## Registrazione del documento 
 
 La registrazione del documento collega la parte di business logic a quella visuale. 
-Per poter associare al proprio documento il layout descritto in json, dovremo modificare tale registrazione. Anziché indicare le classi programmative C++ corrispondenti alla View e alla Frame, indicheremo il file json che descrive il layout completo del documento. Questo file è quello che vedremo in dettaglio nella sotto sezione ()[https://github.com/Microarea/MigrazioneMago4/wiki/Outline-documento#definizione-della-risorsa-di-tipo-frame]
+Per poter associare al proprio documento il layout descritto in json, dovremo modificare tale registrazione. Anziché indicare le classi programmative C++ corrispondenti alla View e alla Frame, indicheremo il file json che descrive il layout completo del documento. Questo file è quello che vedremo in dettaglio nella sotto sezione [[Outline-documento#definizione-della-risorsa-di-tipo-frame]].
 
 Procediamo quindi con la modifica del file interface per commentare o rimuovere la seguente istruzione:
 ````
@@ -83,9 +83,9 @@ Dal pannello "Doc Outline":
 
 Il Tile Group viene popolato da risorse di tipo Tile Dialog. Quest'ultime possono essere descritte nello stesso file in cui viene descritta la "View" oppure in file esterni. Noi preferiamo descrivere le risorse Tile Dialog in file esterni per facilitare la lettura della struttura che si sta dando alla View. 
 
-Quando avrete affrontato la migrazione descritta alla pagina (binding dei dati)[https://github.com/Microarea/MigrazioneMago4/wiki/Binding-dei-dati], avrete migrato le vostre Tab Dialog in oggetti json di tipo Tile Dialog che potrete inserire all'interno del Tile Group più opportuno. 
+Quando avrete affrontato la migrazione descritta alla pagina [[Binding dei dati]], avrete migrato le vostre Tab Dialog in oggetti json di tipo Tile Dialog. A quel punto potete popolare i Tile Group.
 
-Supponiamo di avere la Tile Dialog con id IDD_TD_BOXES completamente descritta in json nel file IDD_TD_BOXES.tbjson\.hjson. Vediamo come possiamo inserirla nel nostro layout.
+Supponiamo di avere la Tile Dialog con id IDD_TD_BOXES completamente descritta in json nel file IDD_TD_BOXES.tbjson \ .hjson. Vediamo come possiamo inserirla nel nostro layout.
 
 Dal pannello "Doc Outline":
 * selezionare il nodo corrispondente ad un oggetto di tipo Tile Group, nel nostro caso "IDC_TG_HEADER_BOXES"
@@ -270,7 +270,7 @@ Ma quando non mi riferisco ad un oggetto "Frame" già definito in Task Builder?
 In questo caso, nella descrizione della Frame andrà indicata la descrizione di un nuovo oggetto di tipo "TabbedToolbar" contenente uno o più oggetti di tipo "Toolbar" che riempiremo con elementi di tipo "ToolbarButton". 
 
 # Conclusione
-Una volta effettuate tutte le operazioni indicate in questa pagina, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
+Una volta effettuate tutte le operazioni indicate in questa pagina e concluso la parte relativa al Binding dei dati, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
 
 
 
