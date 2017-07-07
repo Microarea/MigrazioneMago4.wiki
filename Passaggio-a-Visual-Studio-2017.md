@@ -19,12 +19,6 @@ Con un editor di testo o xml, apriamo il file e nella sezione `<PropertyGroup>` 
 ````
 Salviamo e chiudiamo.
 
-
-> :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
-> potrebbe verificarsi un problema di incompatibilità che impedisce di impostare le “Proprietà” 
-> dei progetti C++ dal Visual Studio. Per risolvere il problema è necessario disinstallare il 
-> Language Pack Ita.
-
 ### Associazione del file .Props alla solution 
 Una volta che la solution è aperta e caricata, dobbiamo associarle il nuovo file `.props` allo scopo di compilare. Nel menu del Visual Studio selezioniamo la voce Property Manager.
 
@@ -56,6 +50,12 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 >:information_source: **Nota per chi migra delle solutions precedenti alle versioni 3.x**: si deve verificare che la proprietà “Output Directory” (Configuration Properties | General) abbia il valore `$(TBAppsBin)\debug\` per la configurazione di debug e `$(TBAppsBin)\release\` per la configurazione di release.
 
 >:information_source: **Nota per i progetti di installazione**: Visual Studio non supporta più i progetti di setup del Visual Studio 2010. Per questi progetti è necessario fare riferimento alla documentazione Microsoft su Microsoft Visual Studio 2017 Installer Projects [https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9](https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9).
+
+> :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
+> potrebbe verificarsi un problema di incompatibilità che impedisce di impostare le “Proprietà” 
+> dei progetti C++ dal Visual Studio. Per risolvere il problema è necessario disinstallare il 
+> Language Pack Ita.
+
 
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
