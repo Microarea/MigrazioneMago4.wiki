@@ -28,7 +28,7 @@ Al caricamento della Solution apparirà la seguente finestra dove basterà clicc
 
 
 
-Per lo sviluppo in ambiente Visual Studio 2017 le Microarea Add-in non vengono piu' installate dai sorgenti, ma si devono cercare nella gallery delle exstension ed upgrade di Visual Studio, nella sezione Online :
+Per lo sviluppo in ambiente Visual Studio 2017 le Microarea Add-in non vengono piu' installate dai sorgenti, ma si possono trovare nella gallery delle exstension ed upgrade di Visual Studio, nella sezione Online, cercando Microarea Extension:
 
 [[screenshots/VS17Extension.png]]
 
