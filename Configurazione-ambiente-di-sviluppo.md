@@ -23,7 +23,7 @@ Installare inoltre i seguenti componenti disponibili nella sezione Sviluppo C++ 
 * il supporto a MFC e ATL 
 * VC++ 2015.3 v140 toolset
 
-Seguire a questo punto le istruzioni indicate alla pagina [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio.]( http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
+Seguire a questo punto le istruzioni indicate alla pagina [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio]( http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
 per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio.
 
 Al caricamento della Solution apparirà la seguente finestra dove basterà cliccare su Annulla\Cancel.
