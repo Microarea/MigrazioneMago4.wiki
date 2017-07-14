@@ -19,9 +19,9 @@ Come prerequisito ricordiamo di installare la versione piu' recente di Visual St
 
 [[screenshots/6NetCoreCrossPlatform.PNG]]
 
-Installare inoltre i seguenti componenti disponibili nella sezione Sviluppo C++ Desktop:
-* il supporto a MFC e ATL 
-* VC++ 2015.3 v140 toolset
+Installare inoltre i seguenti componenti disponibili nella sezione Desktop development with C++:
+* MFC and ATL support (x86 and x64)
+* VC++ 2015.3 v140 toolset (x86, x64)
 
 Seguire a questo punto le istruzioni indicate alla pagina [Installare e configurare l'ambiente di sviluppo TaskBuilder Studio]( http://www.microarea.it/MicroareaHelpCenter/RefGuide-Framework-InstallationGuide40.ashx)
 per Installare e configurare l'ambiente di sviluppo  TaskBuilder Studio.
