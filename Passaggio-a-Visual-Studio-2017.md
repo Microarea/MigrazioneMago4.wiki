@@ -19,19 +19,6 @@ Con un editor di testo o xml, apriamo il file e nella sezione `<PropertyGroup>` 
 ````
 Salviamo e chiudiamo.
 
-## Migrazione delle Solution da VS 2010 a VS 2017
-Aprendo una vecchia solution da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
-Apriamo la nostra solution ed eseguiamo l’operazione; vi consigliamo di mantenere l’opzione che esegue anche il backup dei file modificati.  
-
-[[screenshots/LoadingSolutionVS10.png]]
-
-Al termine controlliamo eventuali errori e avvertimenti forniti dalla finestra di riepilogo finale: i progetti devono essere tutti convertiti senza errori.
-
-> :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
-> potrebbe verificarsi un problema di incompatibilità che impedisce di impostare le “Proprietà” 
-> dei progetti C++ dal Visual Studio. Per risolvere il problema è necessario disinstallare il 
-> Language Pack Ita.
-
 ### Associazione del file .Props alla solution 
 Una volta che la solution è aperta e caricata, dobbiamo associarle il nuovo file `.props` allo scopo di compilare. Nel menu del Visual Studio selezioniamo la voce Property Manager.
 
@@ -49,6 +36,7 @@ Nel nuovo ambiente tutti i progetti devono essere modificati in alcune propriet�
 Configuration Properties | Setting Name | Value | Notes
 -------------------------|--------------|-------|------
 General              | Platform Toolset| Visual Studio 2015 (v140)
+General              | Target Platform Version | 8.1 | Questa proprietà diventa visibile dopo aver applicato le modifiche alla precedente proprietà General\Platform Toolset = Visual Studio 2015 (v140)
 C++, Language        | Treat WChar_t as Built In Type | Yes (/Zc:wchar_t)	
 C++, Command Line    | Additional Option Box | /Zm180	
 C++, Code Generation | Enable String Pooling | Yes (/GF) | Solo per i progetti mixed mode
@@ -62,6 +50,12 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 >:information_source: **Nota per chi migra delle solutions precedenti alle versioni 3.x**: si deve verificare che la proprietà “Output Directory” (Configuration Properties | General) abbia il valore `$(TBAppsBin)\debug\` per la configurazione di debug e `$(TBAppsBin)\release\` per la configurazione di release.
 
 >:information_source: **Nota per i progetti di installazione**: Visual Studio non supporta più i progetti di setup del Visual Studio 2010. Per questi progetti è necessario fare riferimento alla documentazione Microsoft su Microsoft Visual Studio 2017 Installer Projects [https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9](https://visualstudiogallery.msdn.microsoft.com/f1cc3f3e-c300-40a7-8797-c509fb8933b9).
+
+> :information_source: **Nota**: qualora si sia installato il Visual Studio versione inglese e Language Pack Ita, 
+> potrebbe verificarsi un problema di incompatibilità che impedisce di impostare le “Proprietà” 
+> dei progetti C++ dal Visual Studio. Per risolvere il problema è necessario disinstallare il 
+> Language Pack Ita.
+
 
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
@@ -175,14 +169,6 @@ Al termine di queste operazioni dovrebbe essere possibile riuscire a compilare l
 Prima di proseguire suggeriamo di applicare subito alcune modifiche al proprio codice allo scopo di supportare alcune nuove funzionalità.
 
 Proseguiamo quindi con [[Modifiche al codice sorgente]]. 
-
-## Migrazione delle Solution da VS 2015 a VS 2017
-
-In questo caso aprendo una solution 2015 da Visual Studio 2017, partirà uno strumento di migrazione automatica che proporrà di migrare tutti i progetti.  
-
-[[screenshots/SolutionVS2015.png]]
-
-In questo caso si sceglie di non effettuare l'Upgrade dei Platform ToolSet, una volta aperta la solution tutti i progetti devono essere modificati. Andiamo ora nel menu del tasto destro del mouse del primo progetto e selezioniamo la voce Proprietà, e nella sezione General mettiamo  come valore del Platform Toolset la dicitura: Visual Studio 2015 (v140).
 
 
 

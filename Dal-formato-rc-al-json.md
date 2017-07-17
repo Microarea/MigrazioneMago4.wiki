@@ -11,12 +11,13 @@ Per la generazione dei file json vi proponiamo di visitare la pagina [RC2Json-CE
 * una sezione wiki dedicata al passaggio al nuovo formato json
 
 Il tool RC2Json può essere eseguito da Command Line oppure da Visual Studio. 
-Supponiamo che il nostro verticale di nome "Comics" sia salvato in "C:\Development\Standard\Applications\Comics".
+
+Il progetto di riferimento è l'applicazione "Comics" salvata in locale in "C:\Development\Standard\Applications\Comics".
 
 ### Da Prompt dei comandi
 
 1) Aprire il Prompt dei comandi
-2) Posizionarsi nella cartella in cui avete salvato l'eseguibile RC2Json-CE
+2) Posizionarsi nella cartella dove si trova l'eseguibile RC2Json-CE
 3) Eseguire il comando: RC2Json-CE /rc [path della propria solution]
 
 Nel nostro esempio, scriveremo il seguente comando:
@@ -73,3 +74,5 @@ Infine compilate ed eseguite il programma.
 Arrivati a questo punto, il vostro verticale si presenta come prima. Le risorse però non sono più descritte dai file "rc" ma dai file json generati con lo strumento RC2Json. 
 
 Potreste a questo punto eliminare i vostri file con formato rc e hrc.
+
+Proseguite alla pagina [[Outline documento]].
