@@ -69,7 +69,7 @@ Il tag "binding" ci permette di assegnare alla risorsa grafica il relativo DataO
 A seconda del DataObj che viene registrato con l'azione di AddLink, avremo regole diverse da seguire. Vi proponiamo qui di seguito dei piccoli esempi per ciascun caso:
 * [Come descrivere un AddLink di un campo di SqlRecord](https://github.com/Microarea/MigrazioneMago4/wiki/AddLink-di-un-campo-di-SqlRecord)
 * [Come descrivere un AddLink di un membro di classe](https://github.com/Microarea/MigrazioneMago4/wiki/Binding-di-un-membro-di-classe)
-* [Gestione degli Hot Link e le loro decodifiche](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
+* [Gestione degli Hot Link e la loro decodifica](https://github.com/Microarea/MigrazioneMago4/wiki/Hot-Link-e-la-loro-decodifica)
 * [Come descrivere un AddLink di un body edit](https://github.com/Microarea/MigrazioneMago4/wiki/Come-descrivere-un-AddLink-di-un-body-edit)
 
 
