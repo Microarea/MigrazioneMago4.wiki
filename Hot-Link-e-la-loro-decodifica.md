@@ -1,3 +1,21 @@
+# Prima di iniziare
+
+**L'oggetto Hot Link deve essere usato solo ai fini di visualizzazione del dato. Per tutti gli altri usi legati alla business logic si deve usare l'oggetto di tipo Table Reader.**
+
+Il processo di migrazione dell'Hot Link si basa prevalentemente sulle seguenti attività:
+* traduzione in json dell'associazione tra risorsa grafica e relativo Hot Link, in questo modo demandiamo al motore json la creazione e la gestione dell'istanza di Hot Link
+* pulizia del codice per la rimozione delle istanze di Hot Link perché non più necessarie. Dal momento che l'Hot Link viene creato e gestito dal motore json, non serve più l'istanza definita nel proprio codice C++. Se si avesse bisogno dell'istanza di Hot Link creata dal motore json, si può usare il seguente metodo generico
+
+```
+template<class T> T* GetHotLink(const CString& sName) { return (T*)GetHotLink(sName, RUNTIME_CLASS(T)); }
+```
+Vedremo un esempio di utilizzo nella sezione successiva.
+
+**Con la piattaforma TaskBuilder 2.x ogni volta che cambia il DataObj associato all'HotLink, a basso livello viene memorizzato che su questo Hot Link alla prima UpdateDataView occorre invocare il metodo di FindRecord.**
+Di conseguenza non occorre più richiamare il metodo di FindRecord nel proprio codice.
+
+# Traduzione in json
+
 Vediamo come descrivere in json il seguente AddLink con Hot Link, preso come esempio dagli Ordini di Vendita di Mago.net:
 
 ```Markdown
@@ -95,7 +113,7 @@ Se vi rimangono nel codice particolari gestioni dell'Hot Link, potrete accedere 
 GetHotLink<HKLPaymentTerms>(L"HKLPaymentTerms")
 ```
 
-Il metodo ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
+Il metodo generico ```GetHotLink``` viene definito sul tipo della classe dell'Hot Link e prende come parametro il nome assegnato nel codice json nel tag "name" dell'Hot Link.
 
 Vi informiamo che non sarà più necessario chiamare il metodo di FindRecord per gli Hot Link. 
 La piattaforma si occuperà di aggiornare il record ogni volta che cambia il DataObj associato all'Hot Link.
