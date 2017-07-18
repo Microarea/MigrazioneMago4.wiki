@@ -7,7 +7,7 @@ Il processo di migrazione dell'Hot Link si basa prevalentemente sulle seguenti a
 * pulizia del codice per la rimozione delle istanze di Hot Link perché non più necessarie. Dal momento che l'Hot Link viene creato e gestito dal motore json, non serve più l'istanza definita nel proprio codice C++. Se si avesse bisogno dell'istanza di Hot Link creata dal motore json, si può usare il seguente metodo generico
 
 ```
-template<class T> T* GetHotLink(const CString& sName) { return (T*)GetHotLink(sName, RUNTIME_CLASS(T)); }
+template<class T> T* GetHotLink(const CString& sName);
 ```
 Vedremo un esempio di utilizzo nella sezione successiva.
 
