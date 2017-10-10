@@ -16,12 +16,32 @@ I valori di queste variabili sono presi dalla divisa base dell'azienda.
 
 Prendiamo come esempio il seguente AddLink di Mago.Net
 
-`
-AddLink 
+```
+AddLink
 (
-    IDC_MAN_ORD_COST_COMPEXPECTED,	
+    IDC_MAN_ORD_COST_COMPEXPECTED,
     _NS_LNK("ExpectedMaterialCost"),
     SDC(m_ExpectedMaterialCost),
     RUNTIME_CLASS(CNAMoneyStatic)
 );
-`
+```
+Il rispettivo codice da scrivere nel file tbJson è il seguente:
+
+```
+      {
+         "anchor" : "COL1",
+         "binding" : {
+            "datasource" : "ExpectedMaterialCost"
+         },
+         "border" : true,
+         "controlCaption" : "Material",
+         "controlClass" : "MoneyStatic",
+         "numberDecimal": "{{NAMoneyDecimal}}",
+         "group" : true,
+         "height" : 12,
+         "id" : "IDC_MAN_ORD_COST_COMPEXPECTED",
+         "name" : "ExpectedMaterialCost",
+         "type" : "Label",
+         "width" : 68
+      },
+```
