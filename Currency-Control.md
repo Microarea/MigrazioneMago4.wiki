@@ -3,6 +3,7 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 * CCurrencyEdit
 * CCurrencyStatic
 * CCurrencyCombo
+
 sia di tipo contabilizzabile che non.
 
 ## Implementazione
