@@ -9,7 +9,9 @@
     * [[Outline documento|Outline documento]]
     * [[Binding dei dati|Binding dei dati]]
 * [[Come migrare i documenti|Come migrare i documenti]]
-* [[Come migrare i controls di tipo Currency e Money|Come migrare i controls di tipo Currency e Money]]
+* [[Come migrare i controls|Come migrare i controls]]
+    * [[Money Control|Money Control]]
+    * [[Currency Control|Currency Control]]
 * [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
