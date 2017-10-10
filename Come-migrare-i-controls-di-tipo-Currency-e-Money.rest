@@ -14,4 +14,14 @@ Sono state introdotte 2 nuove variabili conosciute dal motore di rendering JSon.
 
 I valori di queste variabili sono presi dalla divisa base dell'azienda.
 
+Prendiamo come esempio il seguente AddLink di Mago.Net
 
+`
+AddLink 
+(
+    IDC_MAN_ORD_COST_COMPEXPECTED,	
+    _NS_LNK("ExpectedMaterialCost"),
+    SDC(m_ExpectedMaterialCost),
+    RUNTIME_CLASS(CNAMoneyStatic)
+);
+`
