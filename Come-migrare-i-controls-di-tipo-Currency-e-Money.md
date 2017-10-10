@@ -53,3 +53,13 @@ Come si può notare la classe **CNAMoneyStatic** è stata sostituita dagli eleme
 e
 
 **"numberDecimal": "{{NAMoneyDecimal}}"**
+
+## Tabella di conversione Classe C++ / JSon
+Classe C++ | controlClass | numberDecimal
+------------ | ------------- | ------------
+CAMoneyEdit | MoneyEdit | MoneyDecimal
+CNAMoneyEdit | MoneyEdit | NAMoneyDecimal
+CAMoneyStatic | MoneyStatic | MoneyDecimal
+CNAMoneyStatic | MoneyStatic | NAMoneyDecimal
+CAMoneyCombo | MoneyCombo | MoneyDecimal
+CNAMoneyCombo | MoneyCombo | NAMoneyDecimal
