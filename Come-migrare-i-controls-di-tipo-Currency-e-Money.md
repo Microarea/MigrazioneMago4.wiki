@@ -27,7 +27,7 @@ AddLink
 ```
 Il rispettivo codice da scrivere nel file tbJson è il seguente:
 
-```
+```JSon
       {
          "anchor" : "COL1",
          "binding" : {
@@ -45,3 +45,11 @@ Il rispettivo codice da scrivere nel file tbJson è il seguente:
          "width" : 68
       },
 ```
+
+Come si può notare la classe **CNAMoneyStatic** è stata sostituita dagli elementi del JSon
+
+**"controlClass" : "MoneyStatic"**
+
+e
+
+**"numberDecimal": "{{NAMoneyDecimal}}"**
