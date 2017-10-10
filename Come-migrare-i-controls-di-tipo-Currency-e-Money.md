@@ -7,3 +7,11 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 * CMoneyEdit
 * CMoneyStatic
 * CMoneyCombo
+
+Sono state introdotte 2 nuove variabili conosciute dal motore di rendering JSon.
+* **MoneyDecimal** Indica il numero di decimali per i campi monetari
+* **NAMoneyDecimal** Indica il numero di decimali per i campi monetari non contabilizzabili
+
+I valori di queste variabili sono presi dalla divisa base dell'azienda.
+
+
