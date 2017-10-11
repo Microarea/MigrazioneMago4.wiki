@@ -7,11 +7,16 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 sia di tipo contabilizzabile che non.
 
 ## Implementazione
-Sono state introdotte 2 nuove variabili conosciute dal motore di rendering JSon.
-* **MoneyDecimal** Indica il numero di decimali per i campi monetari
-* **NAMoneyDecimal** Indica il numero di decimali per i campi monetari non contabilizzabili
+### Documenti derivati da CCurrencyDoc, CCurrencyFinderDoc, CCurrencyTBActivityDoc
 
-I valori di queste variabili sono presi dalla divisa base dell'azienda.
+Questi control variano il numero dei decimali in base al CurrencyManager ad essi collegato.
+Mentre nella versione precedente di Mago, questo valore era iniettato nel control direttamente tramite il puntatore al CurrencyManager, ora per uniformità con i controls di tipo Money, il numero dei decimali deve essere preso da una variabile conosciuta dal motore JSon.
+
+Sono state introdotte quindi 4 nuove variabili  JSon.
+* **CurrencyDecimal** Indica il numero di decimali per i campi monetari di testa del documento
+* **NACurrencyyDecimal** Indica il numero di decimali per i campi monetari non contabilizzabili di testa del documento
+* **CurrencyDecimalDetail** Indica il numero di decimali per i campi monetari delle righe di documento
+* **NACurrencyDecimalDetail** Indica il numero di decimali per i campi monetari non contabilizzabili delle righe di documento
 
 Prendiamo come esempio il seguente AddLink di Mago.Net
 
