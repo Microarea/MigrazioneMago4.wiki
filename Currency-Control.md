@@ -20,34 +20,33 @@ Sono state introdotte quindi 4 nuove variabili  JSon.
 
 Prendiamo come esempio il seguente AddLink di Mago.Net
 
-```
-AddLink
-(
-    IDC_MAN_ORD_COST_COMPEXPECTED,
-    _NS_LNK("ExpectedMaterialCost"),
-    SDC(m_ExpectedMaterialCost),
-    RUNTIME_CLASS(CNAMoneyStatic)
-);
+```C++
+	CCurrencyEdit* pCtrl; 
+	pCtrl = (CCurrencyEdit*) AddLink
+	(
+		IDC_EXIGIBILITY_DOCTOT,
+		RDC(pRec, f_TotalDocAmount),
+		RUNTIME_CLASS(CCurrencyEdit)
+	);	
+	pCtrl->AttachCurrencyMng(&GetDocument()->m_CurrencyManager);
 ```
 Il rispettivo codice da scrivere nel file tbJson è il seguente:
 
 ```JSon
-      {
-         "anchor" : "COL1",
-         "binding" : {
-            "datasource" : "ExpectedMaterialCost"
-         },
-         "border" : true,
-         "controlCaption" : "Material",
-         "controlClass" : "MoneyStatic",
-         "numberDecimal": "{{NAMoneyDecimal}}",
-         "group" : true,
-         "height" : 12,
-         "id" : "IDC_MAN_ORD_COST_COMPEXPECTED",
-         "name" : "ExpectedMaterialCost",
-         "type" : "Label",
-         "width" : 68
+    {
+      "id": "IDC_EXIGIBILITY_DOCTOT",
+      "type": 13,
+      "width": 68,
+      "height": 12,
+      "autoHScroll": true,
+      "controlClass": "MoneyEdit",
+      "numberDecimal": "{{CurrencyDecimal}}",
+      "binding": {
+        "datasource": "TaxExigibility.TotalAmount"
       },
+      "controlCaption": "Total",
+      "anchor": "COL1"
+    },
 ```
 
 Come si può notare la classe **CNAMoneyStatic** è stata sostituita dagli elementi del JSon
