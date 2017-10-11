@@ -58,8 +58,12 @@ e
 
 Per tutti i documenti che utlizzano un proprio CurrencyManager (vedi ad esempio alcune procedure batch), è necessario creare un legame tra una variabile JSon e il numero di decimali presente nel CurrencyManager locale.
 
+```C++
+	DECLARE_VAR(L"myCurrencyDecimal", m_myCurrencyManager.GetCurrencyDecimal());
+	DECLARE_VAR(L"myNACurrencyDecimal", m_myCurrencyManager.GetNACurrencyDecimal());
+```
 
-Prendiamo come esempio il seguente AddLink di Mago.Net
+Quindi di conseguenza un AddLink di Mago.Net
 
 ```C++
 	CCurrencyEdit* pCtrl; 
@@ -69,9 +73,9 @@ Prendiamo come esempio il seguente AddLink di Mago.Net
 		RDC(pRec, f_TotalDocAmount),
 		RUNTIME_CLASS(CCurrencyEdit)
 	);	
-	pCtrl->AttachCurrencyMng(&GetDocument()->m_CurrencyManager);
+	pCtrl->AttachCurrencyMng(&GetDocument()->m_myCurrencyManager);
 ```
-Il rispettivo codice da scrivere nel file tbJson è il seguente:
+In Mago Web diventa:
 
 ```JSon
     {
@@ -81,7 +85,7 @@ Il rispettivo codice da scrivere nel file tbJson è il seguente:
       "height": 12,
       "autoHScroll": true,
       "controlClass": "MoneyEdit",
-      "numberDecimal": "{{CurrencyDecimal}}",
+      "numberDecimal": "{{myCurrencyDecimal}}",
       "binding": {
         "datasource": "TaxExigibility.TotalAmount"
       },
@@ -92,10 +96,6 @@ Il rispettivo codice da scrivere nel file tbJson è il seguente:
 
 mentre nel C++ è da aggiungere questo codice nell'OnAttachData
 
-```C++
-	DECLARE_VAR(L"CurrencyDecimal", m_CurrencyManager.GetCurrencyDecimal());
-	DECLARE_VAR(L"NACurrencyDecimal", m_CurrencyManager.GetNACurrencyDecimal());
-```
 
 
 ## Tabella di conversione Classe C++ / JSon
