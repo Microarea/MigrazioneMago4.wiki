@@ -57,6 +57,8 @@ e
 ### Documenti con proprio CurrencyManager
 
 
+
+
 Prendiamo come esempio il seguente AddLink di Mago.Net
 
 ```C++
@@ -86,6 +88,13 @@ Il rispettivo codice da scrivere nel file tbJson è il seguente:
       "controlCaption": "Total",
       "anchor": "COL1"
     },
+```
+
+mentre nel C++ è da aggiungere questo codice nell'OnAttachData
+
+```C++
+	DECLARE_VAR(L"CurrencyDecimal", m_CurrencyManager.GetCurrencyDecimal());
+	DECLARE_VAR(L"NACurrencyDecimal", m_CurrencyManager.GetNACurrencyDecimal());
 ```
 
 
