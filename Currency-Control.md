@@ -99,7 +99,7 @@ Classe C++ | controlClass | numberDecimal
 ------------ | ------------- | ------------
 CCurrencyEdit | MoneyEdit | CurrencyDecimal
 CNACurrencyEdit | MoneyEdit | NACurrencyDecimal
-CACurrencyStatic | MoneyStatic | CurrencyDecimal
+CCurrencyStatic | MoneyStatic | CurrencyDecimal
 CNACurrencyStatic | MoneyStatic | NACurrencyDecimal
-CACurrencyCombo | MoneyCombo | CurrencyDecimal
+CCurrencyCombo | MoneyCombo | CurrencyDecimal
 CNACurrencyCombo | MoneyCombo | NACurrencyDecimal
