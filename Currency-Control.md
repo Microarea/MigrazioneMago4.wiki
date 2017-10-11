@@ -56,7 +56,7 @@ e
 
 ### Documenti con proprio CurrencyManager
 
-
+Per tutti i documenti che utlizzano un proprio CurrencyManager (vedi ad esempio alcune procedure batch), è necessario creare un legame tra una variabile JSon e il numero di decimali presente nel CurrencyManager locale.
 
 
 Prendiamo come esempio il seguente AddLink di Mago.Net
