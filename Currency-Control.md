@@ -31,15 +31,19 @@ Prendiamo come esempio il seguente AddLink di Mago.Net
 Il rispettivo codice da scrivere nel file tbJson è il seguente:
 
 ```JSon
-      "anchor": "IDC_DOC_PERC_CASHONDELIVERY",
-      "controlClass": "StringStatic",
-      "group": true,
+    {
+      "anchor": "IDC_DOC_CHARGES_CASHONDELIVERY_STATIC",
+      "autoHScroll": true,
+      "binding": {
+        "datasource": "Charges.CashOnDeliveryCharges"
+      },
+      "controlClass": "MoneyEdit",
+      "numberDecimal": "{{CurrencyDecimal}}",
       "height": 12,
-      "id": "IDC_DOC_CHARGES_CASHONDELIVERY_STATIC",
-      "text": "Amount",
-      "textAlign": "Right",
-      "type": "Label",
-      "width": 80
+      "id": "IDC_DOC_CHARGES_CASHONDELIVERY",
+      "type": "Edit",
+      "width": 68
+    },
 ```
 
 Come si può notare la classe **CCurrencyEdit** è stata sostituita dagli elementi del JSon
