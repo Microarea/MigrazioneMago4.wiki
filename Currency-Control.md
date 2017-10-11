@@ -75,7 +75,7 @@ Quindi di conseguenza un AddLink di Mago.Net
 	);	
 	pCtrl->AttachCurrencyMng(&GetDocument()->m_myCurrencyManager);
 ```
-In Mago Web diventa:
+In Mago4  diventa:
 
 ```JSon
     {
@@ -94,16 +94,12 @@ In Mago Web diventa:
     },
 ```
 
-mentre nel C++ è da aggiungere questo codice nell'OnAttachData
-
-
-
 ## Tabella di conversione Classe C++ / JSon
 Classe C++ | controlClass | numberDecimal
 ------------ | ------------- | ------------
-CAMoneyEdit | MoneyEdit | MoneyDecimal
-CNAMoneyEdit | MoneyEdit | NAMoneyDecimal
-CAMoneyStatic | MoneyStatic | MoneyDecimal
-CNAMoneyStatic | MoneyStatic | NAMoneyDecimal
-CAMoneyCombo | MoneyCombo | MoneyDecimal
-CNAMoneyCombo | MoneyCombo | NAMoneyDecimal
+CCurrencyEdit | MoneyEdit | CurrencyDecimal
+CNACurrencyEdit | MoneyEdit | NACurrencyDecimal
+CACurrencyStatic | MoneyStatic | CurrencyDecimal
+CNACurrencyStatic | MoneyStatic | NACurrencyDecimal
+CACurrencyCombo | MoneyCombo | CurrencyDecimal
+CNACurrencyCombo | MoneyCombo | NACurrencyDecimal
