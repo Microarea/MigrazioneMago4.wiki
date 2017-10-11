@@ -21,6 +21,45 @@ Sono state introdotte quindi 4 nuove variabili  JSon.
 Prendiamo come esempio il seguente AddLink di Mago.Net
 
 ```C++
+	AddLink 
+	(
+		IDC_DOC_CHARGES_CASHONDELIVERY,	
+		RDC(pQueue, f_CashOnDeliveryCharges), 		
+		RUNTIME_CLASS(CCurrencyEdit)
+	);
+```
+Il rispettivo codice da scrivere nel file tbJson è il seguente:
+
+```JSon
+      {
+         "anchor" : "IDC_DOC_CHARGES_CASHONDELIVERY_STATIC",
+         "autoHScroll" : true,
+         "binding" : {
+            "datasource" : "Charges.CashOnDeliveryCharges"
+         },
+         "controlClass": "MoneyEdit",
+         "numberDecimal": "{{CurrencyDecimal}}",
+         "height" : 12,
+         "id" : "IDC_DOC_CHARGES_CASHONDELIVERY",
+         "type" : 13, /*Edit*/
+         "width" : 68
+      },
+```
+
+Come si può notare la classe **CCurrencyEdit** è stata sostituita dagli elementi del JSon
+
+**"controlClass" : "MoneyEdit"**
+
+e
+
+**"numberDecimal": "{{CurrencyDecimal}}"**
+
+### Documenti con proprio CurrencyManager
+
+
+Prendiamo come esempio il seguente AddLink di Mago.Net
+
+```C++
 	CCurrencyEdit* pCtrl; 
 	pCtrl = (CCurrencyEdit*) AddLink
 	(
@@ -49,13 +88,6 @@ Il rispettivo codice da scrivere nel file tbJson è il seguente:
     },
 ```
 
-Come si può notare la classe **CNAMoneyStatic** è stata sostituita dagli elementi del JSon
-
-**"controlClass" : "MoneyStatic"**
-
-e
-
-**"numberDecimal": "{{NAMoneyDecimal}}"**
 
 ## Tabella di conversione Classe C++ / JSon
 Classe C++ | controlClass | numberDecimal
