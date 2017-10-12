@@ -12,6 +12,7 @@
 * [[Come migrare i controls|Come migrare i controls]]
     * [[Money Control|Money Control]]
     * [[Currency Control|Currency Control]]
+* [[Come migrare Business Service Provider in Json|Come migrare Business Service Provider in Json]]
 * [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
