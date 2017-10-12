@@ -14,5 +14,6 @@
     * [[Currency Control|Currency Control]]
 * [[Come migrare Business Service Provider in Json|Come migrare Business Service Provider in Json]]
 * [[Come personalizzare ERP in Json|Come personalizzare ERP in Json]]
+* [[Migrazione API EasyAttachment|Migrazione API EasyAttachment]]
 * Revisione UX
     * [[Concetti generali|Concetti generali sulla gestione del Layout]]
