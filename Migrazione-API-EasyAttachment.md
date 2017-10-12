@@ -99,5 +99,3 @@ DMSLinker:: |CDMSAttachmentManagerObj()->
 s_pfAttachFile | AttachFile
 s_pfAttachArchivedDoc | AttachArchivedDocument
 s_pfAttachBinaryContent | AttachBinaryContent
-s_pfGetAttachmentInfo | GetAttachmentInfo
-s_pfGetAttachments | GetAttachments
