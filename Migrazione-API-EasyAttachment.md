@@ -1,7 +1,8 @@
 E’ stato eliminata la classe statica DMSLinker. Al suo posto sono state create due interfacce:
 IDMSReporitoryManager e CDMSAttachmentManagerObj.
 
-##IDMSReporitoryManager## 
+##IDMSReporitoryManager
+ 
 E’ l’interfaccia programmativa che permette di interagire con repository del DMS per operazioni di archiviazione e di ricerca
 Per utilizzarla è necessario include il file < TbOleDb\TbExtensionsInterface.h>
 
