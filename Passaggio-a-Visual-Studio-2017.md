@@ -59,6 +59,8 @@ Debugging            | Command | C:\Dev4\Apps\TbAppManager \debug\TbAppManager.e
 
 A questo punto possiamo provare ad eseguire il primo Rebuild All dell’applicazione. A seconda della tipologia e della natura del codice è molto probabile che avremo degli errori nella finestra di Output.
 
+Per effettuare le modifiche necessarie alla conversione dei progetti può essere di aiuto il seguente tool di migrazione dei progetti [https://github.com/Microarea/MigrazioneMago4/wiki/Passaggio-a-Visual-Studio-2017](https://github.com/Microarea/MigrazioneMago4/wiki/Passaggio-a-Visual-Studio-2017).
+
 ## Gli errori di compilazione più comuni
 Se l’applicazione migrata non compila, probabilmente è per uno dei motivi elencati qui di seguito.
 Se gli errori non risultano in questo elenco, si veda [[Altri possibili errori di compilazione]].  
