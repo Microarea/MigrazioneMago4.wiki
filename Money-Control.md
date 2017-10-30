@@ -57,9 +57,12 @@ e
 ## Tabella di conversione Classe C++ / JSon
 Classe C++ | controlClass | numberDecimal
 ------------ | ------------- | ------------
+CMoneyEdit | MoneyEdit | MoneyDecimal
 CAMoneyEdit | MoneyEdit | MoneyDecimal
 CNAMoneyEdit | MoneyEdit | NAMoneyDecimal
+CMoneyStatic | MoneyStatic | MoneyDecimal
 CAMoneyStatic | MoneyStatic | MoneyDecimal
 CNAMoneyStatic | MoneyStatic | NAMoneyDecimal
+CMoneyCombo | MoneyCombo | MoneyDecimal
 CAMoneyCombo | MoneyCombo | MoneyDecimal
 CNAMoneyCombo | MoneyCombo | NAMoneyDecimal
