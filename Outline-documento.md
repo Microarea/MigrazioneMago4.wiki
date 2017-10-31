@@ -272,9 +272,12 @@ In questo caso, nella descrizione della Frame andrà indicata la descrizione di 
 ## Personalizzazione della Toolbar del Body Edit
 In Mago.net la toolbar corrisponde ad un oggetto descritto in C++ contenente tutti i bottoni utilizzabili all'interno del documento.
 
+[[screenshots/ToolbarMagoNet.png]]
 
 In Mago4, invece, viene descritta in json come una risorsa di tipo "Toolbar".
 Inoltre, alcuni bottoni sono stati spostati in una toolbar di Body Edit per rendere graficamente più intuitivo il collegamento tra bottone e tabella su cui si sta lavorando.
+
+[[screenshots/ToolbarBEMago4.png]]
 
 In questa sezione vi forniremo le istruzioni per l'inserimento di un bottone nella toolbar di un Body Edit utilizzando come esempio il file IDD_BOM_TOOLBAR_COMPONENT.tbjson.
 
@@ -291,22 +294,22 @@ Il contenuto del file IDD_BOM_TOOLBAR_COMPONENT.tbjson sarà il seguente:
   "items": [
      …,
     {
-      "icon": "Image.ERP.Core.Images.25x25.Money.png",
-      "id"  : "ID_BOM_AUX_BOM_COSTING",
-      "name": "OpenBOMCosting",
-      "text": "Costing",
-      "hint": "Open BOM Costing",
+      "icon": "Image.Framework.TbFrameworkImages.Images.25x25.Tree.png",
+      "id": "ID_BOM_AUX_BOM_NAVIGATION",
+      "name": "OpenBOMNavigation",
+      "text": "Navigation",
+      "hint": "Open BOM Navigation",
       "type": "ToolbarButton"
     }, …
 }
 ````
 La descrizione sopra indicata va a sostituire l’aggiunta tramite codice del bottone alla toolbar del Body Edit:
 ````c++
-CBEButton* pBtn = m_HeaderToolBar.AddButton(_NS_BE_TOOLBAR_BTN("OpenBOMCosting"), 
-                                            ID_BOM_AUX_BOM_COSTING, 
-                                            ERPIcon(szIconMoney, MINI),
-                                            _TB("Costing"), 
-                                            _TB("Open BOM Costing"));
+pBtn = m_HeaderToolBar.AddButton(_NS_BE_TOOLBAR_BTN("OpenBOMNavigation"),
+                                 ID_BOM_AUX_BOM_NAVIGATION,
+                                 TBIcon(szIconTree, MINI), 
+                                 _TB("Navigation"), 
+                                 _TB("Open BOM Navigation"));
 ````
 
 Completata la descrizione in json si potrà procedere con l’inserimento nel Body Edit della toolbar.
