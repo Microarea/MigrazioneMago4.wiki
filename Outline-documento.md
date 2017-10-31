@@ -341,7 +341,15 @@ Il contenuto del file IDD_BOM_COMPONENTS.tbjson sarà il seguente:
         ] 
 …    
 ````
+I bottoni della toolbar possono essere abilitati e disabilitati a seconda delle necessità utilizzato il metodo EnableButton().
 
+Nel nostro esempio avremo:
+````c++
+CBEButton* pBtn = m_smartBEComponents->m_HeaderToolBar.FindButton(ID_BOM_AUX_BOM_NAVIGATION);
+if (pBtn)
+   pBtn->EnableButton(bEnable);
+
+````
 Le immagini in Mago4 sono in formato "png", per cui dovrete convertire il loro formato. Se volete, potete cercare nella cartella "ERP\Core\Files\Images" un'immagine alternativa.
 
 Inoltre, per una più approfondita analisi dei tag json utilizzati per la descrizione dei bottoni vedere : https://github.com/Microarea/MigrazioneMago4/wiki/Personalizzazione-della-Toolbar#come-personalizzare-la-toolbar-in-json
