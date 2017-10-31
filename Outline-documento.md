@@ -269,6 +269,81 @@ Ma quando non mi riferisco ad un oggetto "Frame" già definito in Task Builder?
 
 In questo caso, nella descrizione della Frame andrà indicata la descrizione di un nuovo oggetto di tipo "TabbedToolbar" contenente uno o più oggetti di tipo "Toolbar" che riempiremo con elementi di tipo "ToolbarButton". 
 
+## Personalizzazione della Toolbar del Body Edit
+In Mago.net la toolbar corrisponde ad un oggetto descritto in C++ contenente tutti i bottoni utilizzabili all'interno del documento.
+
+
+In Mago4, invece, viene descritta in json come una risorsa di tipo "Toolbar".
+Inoltre, alcuni bottoni sono stati spostati in una toolbar di Body Edit per rendere graficamente più intuitivo il collegamento tra bottone e tabella su cui si sta lavorando.
+
+In questa sezione vi forniremo le istruzioni per l'inserimento di un bottone nella toolbar di un Body Edit utilizzando come esempio il file IDD_BOM_TOOLBAR_COMPONENT.tbjson.
+
+Per prima cosa creare un nuovo file *.tbjson in cui andremo ad inserire la descrizione della toolbar.
+
+Il file dovrà essere inserito nella cartella “JsonForms” all’interno della quale è presente il file del Body Edit da modificare (es. ERP\BillOfMaterials\ModuleObjects\BillOfMaterials\JsonForms).
+
+Attraverso il tag “type” si andrà a specificare che l’elemento da inserire sarà di tipo “Toolbar”, invece Il tag “item” verrà utilizzato per indicare tutti gli oggetti che andranno a comporre la toolbar. Nel caso preso in esame saranno definiti uno o più elementi di tipo “ToolbarButton”.
+
+Il contenuto del file IDD_BOM_TOOLBAR_COMPONENT.tbjson sarà il seguente:
+````
+{
+  "type": "Toolbar", // toolbar del bodyedit
+  "items": [
+     …,
+    {
+      "icon": "Image.ERP.Core.Images.25x25.Money.png",
+      "id"  : "ID_BOM_AUX_BOM_COSTING",
+      "name": "OpenBOMCosting",
+      "text": "Costing",
+      "hint": "Open BOM Costing",
+      "type": "ToolbarButton"
+    }, …
+}
+````
+La descrizione sopra indicata va a sostituire l’aggiunta tramite codice del bottone alla toolbar del Body Edit:
+````c++
+CBEButton* pBtn = m_HeaderToolBar.AddButton(_NS_BE_TOOLBAR_BTN("OpenBOMCosting"), 
+                                            ID_BOM_AUX_BOM_COSTING, 
+                                            ERPIcon(szIconMoney, MINI),
+                                            _TB("Costing"), 
+                                            _TB("Open BOM Costing"));
+````
+
+Completata la descrizione in json si potrà procedere con l’inserimento nel Body Edit della toolbar.
+
+Nel file *.hjson di documento (es. UIBillsOfMaterials.hjson), contenente tutte le #include ai file *.hjson e le #define degli IDD e IDC utilizzati, andare ad inserire la #define dell’IDD della toolbar.
+
+Nel nostro esempio avremo:
+````c++
+#define  IDD_BOM_TOOLBAR_COMPONENT  GET_IDD(IDD_BOM_TOOLBAR_COMPONENT, D.ERP.BillOfMaterials.BillOfMaterials)
+````
+
+Nel file in cui viene descritto il Body Edit, all’ interno della sezione “item” inserire il riferimento all’IDD della toolbar.
+
+Il contenuto del file IDD_BOM_COMPONENTS.tbjson sarà il seguente:
+
+````
+…
+      "controlClass": "BodyEdit",
+      "name": "BOMComponents",
+      "binding": {
+        "datasource": "BOMComponents"
+      },
+      "rowView": "IDD_BOM_RW_COMPONENTS",
+      "items": [
+        {
+          "href": "IDD_BOM_TOOLBAR_COMPONENT"
+        },
+        …
+        ] 
+…    
+````
+
+Le immagini in Mago4 sono in formato "png", per cui dovrete convertire il loro formato. Se volete, potete cercare nella cartella "ERP\Core\Files\Images" un'immagine alternativa.
+
+Inoltre, per una più approfondita analisi dei tag json utilizzati per la descrizione dei bottoni vedere : https://github.com/Microarea/MigrazioneMago4/wiki/Personalizzazione-della-Toolbar#come-personalizzare-la-toolbar-in-json
+
+
 # Conclusione
 Una volta effettuate tutte le operazioni indicate in questa pagina e concluso la parte relativa al Binding dei dati, si può pensare ad una riorganizzazione del layout. Per maggiori dettagli andare alla pagina [[Concetti generali sulla gestione del Layout|Concetti generali sulla gestione del Layout]].
 
