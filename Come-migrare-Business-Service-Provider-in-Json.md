@@ -44,4 +44,10 @@ Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge
            ]
 }
 ```
+### Popup su click status tile
+
+Esaminiamo le modifiche necessarie nel caso di porting di BSP che utilizza  una finestrae popup che si apre al click della status tile, in questo caso usiamo come riferimento la classe CCreditLimitViewer   descritta  in ERP\CreditLimit\Components\CreditLimitViewer.h.
+
+Il BSP del CreditLimit è particolare perché nell’anagrafica dei Customers viene utilizzato come Docking Pane mentre nei documenti di vendita viene visualizzato al click sulla status tile Credit Limit.
+
 
