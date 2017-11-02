@@ -50,7 +50,18 @@ Esaminiamo le modifiche necessarie nel caso di porting di BSP che utilizza  una 
 
 Il BSP del CreditLimit è particolare perché nell’anagrafica dei Customers viene utilizzato come Docking Pane mentre nei documenti di vendita viene visualizzato al click sulla status tile Credit Limit.
 
-1.	Impostare lo stile del BSP come STATUS_TILE, questo serve per intercettare il click sulla status tile del documento che scatena l’apertura della popup;
-2.	Fare il porting json delle classi che definiscono la view che viene aperta nel metodo OnShowUI del BSP;
-3.	Aggiornare la registrazione della frame come segue:
-
+1. Impostare lo stile del BSP come STATUS_TILE, questo serve per intercettare il click sulla status tile del documento che scatena l’apertura della popup;
+2. Fare il porting json delle classi che definiscono la view che viene aperta nel metodo OnShowUI del BSP;
+3. Aggiornare la registrazione della frame come segue:
+   **Prima**
+```
+BEGIN_DOCUMENT (_NS_DOC("CreditLimitViewer"), TPL_NO_PROTECTION)
+  REGISTER_MASTER_TEMPLATE(szDefaultViewMode, CBusinessServiceProviderDoc, CBusinessServiceProviderFrame, CreditLimitViewerView)
+END_DOCUMENT ()
+```
+**Dopo**
+```
+BEGIN_DOCUMENT (_NS_DOC("CreditLimitViewer"), TPL_NO_PROTECTION)
+  REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, CBusinessServiceProviderDoc, IDD_CREDIT_LIMIT_VIEWER)
+END_DOCUMENT ()
+``` 
