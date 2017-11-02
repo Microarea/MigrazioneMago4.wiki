@@ -26,10 +26,10 @@ Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge
  "width": 550,
  "items": [
             {
-              "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_TOOLBAR" 
+              "href":"M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_TOOLBAR" 
             },
             {
-              "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_VIEW"
+              "href":"M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_VIEW"
             }
           ]
 }
