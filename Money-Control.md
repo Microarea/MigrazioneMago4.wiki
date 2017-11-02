@@ -5,8 +5,8 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 * CMoneyCombo
 
 sia di tipo contabilizzabile che non.
-__
-Attenzione:<br>
+
+****Attenzione:<br>****
 a partire dalla versione 2.0 di Mago4 tutte queste classi sono state deprecate,<br> 
 pertanto se sono state utilizzate uscirà un warning in fase di compilazione.<br>
 Al loro posto si devono utilizzare la classi-base: CMoneyEdit, CMoneyStatic o CMoneyCombo.<br>
@@ -19,7 +19,7 @@ CNAMoneyCombo<br>
 CPositiveMoneyEdit<br>
 CInvPositiveMoneyEdit<br>
 CRoundingEdit<br>
-__
+
 
 ## Implementazione
 
