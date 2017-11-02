@@ -18,21 +18,21 @@ Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge
    Nel nostro esempio avremo il file IDD_CROSSREFERENCES_VIEWER_DOCK_PANE.tbjson che descrive un oggetto json di tipo docking pane contenente una view e una toolbar:
 
 ```
-   {
-      "id": "IDD_CROSSREFERENCES_VIEWER_DOCK_PANE",
-      "type": "DockingPane",
-      "text": "Cross References",
-      "name": "CrossReferencesViewer",
-      "width": 550,
-      "items": [
-                 {
-                   "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_TOOLBAR" 
-                 },
-                {
-                  "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_VIEW"
-                }
-               ]
-    }
+{
+   "id": "IDD_CROSSREFERENCES_VIEWER_DOCK_PANE",
+   "type": "DockingPane",
+   "text": "Cross References",
+   "name": "CrossReferencesViewer",
+   "width": 550,
+   "items": [
+              {
+                "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_TOOLBAR" 
+              },
+              {
+                "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_VIEW"
+              }
+            ]
+}
 ```
 3.	Il file json creato va inserito nella descrizione del layout di tutti i documenti che istanziano il BSP. Nel caso di Docking Pane, il riferimento al file creato al passo 2 va inserito nella descrizione della Frame del documento chiamante. Per esempio questo BSP si attacca alla finestra della prima nota, per cui modifichiamo il file ERP\Accounting\JsonForms\UIJournalEntries\IDD_JE.tbjson:
 
