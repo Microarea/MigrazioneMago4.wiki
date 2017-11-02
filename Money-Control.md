@@ -6,9 +6,7 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 
 sia di tipo contabilizzabile che non.
 
-
-``
-Atenzione:
+Attenzione:
 a partire dalla versione 2.0 di Mago4 tutte queste classi sono state deprecate,<br> 
 pertanto se sono state utilizzate uscirà un warning in fase di compilazione.<br>
 Al loro posto si devono utilizzare la classi-base: CMoneyEdit, CMoneyStatic o CMoneyCombo.<br>
@@ -20,7 +18,7 @@ CAMoneyCombo<br>
 CNAMoneyCombo<br>			
 CPositiveMoneyEdit<br>		
 CInvPositiveMoneyEdit<br>	
-CRoundingEdit``	
+CRoundingEdit
 
 ## Implementazione
 
