@@ -6,6 +6,19 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 
 sia di tipo contabilizzabile che non.
 
+``A partire dalla versione 2.0 di Mago4 tutte queste classi sono state deprecate, 
+pertanto se sono state utilizzate uscirà un warning in fase di compilazione.
+Al loro posto si devono utilizzare la classi-base: CMoneyEdit, CMoneyStatic o CMoneyCombo.
+CAMoneyEdit
+CNAMoneyEdit			
+CAMoneyStatic			
+CNAMoneyStatic			
+CAMoneyCombo			
+CNAMoneyCombo			
+CPositiveMoneyEdit		
+CInvPositiveMoneyEdit	
+CRoundingEdit``	
+
 ## Implementazione
 
 Sono state introdotte 2 nuove variabili conosciute dal motore di rendering JSon.
