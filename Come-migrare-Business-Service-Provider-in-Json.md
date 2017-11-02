@@ -65,3 +65,11 @@ BEGIN_DOCUMENT (_NS_DOC("CreditLimitViewer"), TPL_NO_PROTECTION)
   REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, CBusinessServiceProviderDoc, IDD_CREDIT_LIMIT_VIEWER)
 END_DOCUMENT ()
 ``` 
+La classe _CBusinessServiceProviderFrame _è definita dal seguente file json: M.Framework.TbGes.BSP.IDD_BSP_FRAME
+
+Abilitazione della status tile Credit Limit in ordine di vendita o documento di vendita.
+* Da Administration Console abilitare il modulo Credit Limit.
+* Modificare un cliente e abilitare la gestione Credit Limit in: Tile group “Payment Data”, Tile Dialog “Credit Limit”, abilitare il flag “Enable Management”.
+* Aprire un ordine di vendita o un doc. di vendita, inserire il cliente su cui abbiamo attivato la gestione Fidi. 
+* Salvare e verificare che la status tile sia diventata cliccabile. 
+
