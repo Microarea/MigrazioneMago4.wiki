@@ -73,3 +73,4 @@ Abilitazione della status tile Credit Limit in ordine di vendita o documento di 
 * Aprire un ordine di vendita o un doc. di vendita, inserire il cliente su cui abbiamo attivato la gestione Fidi. 
 * Salvare e verificare che la status tile sia diventata cliccabile. 
 
+(.. working progress..)
