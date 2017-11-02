@@ -38,10 +38,10 @@ Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge
 
 ```
 {
-   "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
-   "items": [
-             { "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_DOCK_PANE" }
-            ]
+  "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
+  "items": [
+            { "href":"M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_DOCK_PANE" }
+           ]
 }
 ```
 
