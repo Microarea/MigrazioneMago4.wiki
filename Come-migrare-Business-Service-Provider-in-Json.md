@@ -1,0 +1,47 @@
+I BSP sono classi che implementano funzionalità particolari, i servizi messi a disposizione possono avere una propria interfaccia grafica oppure essere componenti che si occupano di aggiungere una logica gestionale.
+
+Quando questi BSP hanno una loro interfaccia grafica, si agganciano al documento chiamante attraverso l’inserimento di: 
+
+* Docking pane
+* Bottone sulla toolbar di frame
+* Bottone sulla toolbar di un body edit
+* Finestra popup che si apre al click di una status tile oppure al click di un bottone di toolbar
+
+Le modalità di visualizzazione sono impostate attraverso l’utilizzo del metodo SetUIStyle(UIStyle), i valori che poteva assumere l’enumerativo UIStyle erano: NONE (nessuna interfaccia grafica), POPUP (un popup al click su un bottone inserito nella toolbar), BE_POPUP (un popup al click su un bottone inserito nella toolbar di un bodyedit il suo stile dovrà essere BE_POPUP), STATUS_TILE (un popup al click su uno status tile), JSON_PANE.
+
+### Docking pane
+
+Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge un Docking Pane ad un insieme di documenti: 
+
+1. Modificare, o se non presente inserire, la chiamata al metodo SetUIStyle, passandogli come parametro JSON_PANE;
+2. Definire in JSon il layout della risorsa grafica collegata al BSP:
+   Nel nostro esempio avremo il file IDD_CROSSREFERENCES_VIEWER_DOCK_PANE.tbjson che descrive un oggetto json di tipo docking pane contenente una view e una toolbar:
+
+```
+   {
+      "id": "IDD_CROSSREFERENCES_VIEWER_DOCK_PANE",
+      "type": "DockingPane",
+      "text": "Cross References",
+      "name": "CrossReferencesViewer",
+      "width": 550,
+      "items": [
+                 {
+                   "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_TOOLBAR" 
+                 },
+                {
+                  "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_VIEW"
+                }
+               ]
+    }
+```
+3.	Il file json creato va inserito nella descrizione del layout di tutti i documenti che istanziano il BSP. Nel caso di Docking Pane, il riferimento al file creato al passo 2 va inserito nella descrizione della Frame del documento chiamante. Per esempio questo BSP si attacca alla finestra della prima nota, per cui modifichiamo il file ERP\Accounting\JsonForms\UIJournalEntries\IDD_JE.tbjson:
+
+```
+    {
+       "href": "M.Framework.TbGes.TbGes.IDD_MASTER_FRAME",
+       "items": [
+                 { "href": "M.ERP.Core.UICrossReferencesViewer.IDD_CROSSREFERENCES_VIEWER_DOCK_PANE" }
+                ]
+    }
+```
+
