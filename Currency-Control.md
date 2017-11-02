@@ -6,6 +6,23 @@ Ci occuperemo in questa sezione di tutti i parsed control che derivano da i segu
 
 sia di tipo contabilizzabile che non.
 
+****Attenzione:<br>****
+a partire dalla versione 2.0 di Mago4 tutte queste classi sono state deprecate,<br> 
+pertanto se sono state utilizzate uscirà un warning in fase di compilazione.<br>
+Al loro posto si devono utilizzare la classi-base: CMoneyEdit, CMoneyStatic o CMoneyCombo.<br>
+CCurrencyEdit<br>
+CCurrencyStatic<br>
+CNACurrencyEdit<br>
+CNACurrencyStatic<br>
+CCurrencyCombo<br>
+CNACurrencyCombo<br>	
+CCurrencyJEntryEdit<br>
+CPositiveCurrencyEdit<br>
+CCurrencyInvPositiveEdit<br>
+CRoundingsEdit<br>		
+CRoundingOffEdit<br>
+
+
 ## Implementazione
 ### Documenti derivati da CCurrencyDoc, CCurrencyFinderDoc, CCurrencyTBActivityDoc
 
