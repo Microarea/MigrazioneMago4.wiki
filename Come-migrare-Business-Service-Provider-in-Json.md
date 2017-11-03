@@ -15,7 +15,7 @@ Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge
 
 1. Modificare, o se non presente inserire nel costruttore del BSP, la chiamata al metodo SetUIStyle, passandogli come parametro JSON_PANE;
 2. Definire in JSon il layout della risorsa grafica collegata al BSP:
-   Nel nostro esempio avremo il file IDD_CROSSREFERENCES_VIEWER_DOCK_PANE.tbjson che descrive un oggetto json di tipo docking pane contenente una view e una toolbar:
+   nel nostro esempio avremo il file IDD_CROSSREFERENCES_VIEWER_DOCK_PANE.tbjson che descrive un oggetto json di tipo docking pane contenente una view e una toolbar:
 
 ```
 {
