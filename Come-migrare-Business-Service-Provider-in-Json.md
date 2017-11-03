@@ -13,7 +13,7 @@ Le modalità di visualizzazione sono impostate attraverso l’utilizzo del metod
 
 Esaminiamo le modifiche da effettuare nel caso di porting di un BSP che aggiunge un Docking Pane ad un insieme di documenti: 
 
-1. Modificare, o se non presente inserire, la chiamata al metodo SetUIStyle, passandogli come parametro JSON_PANE;
+1. Modificare, o se non presente inserire nel costruttore del BSP, la chiamata al metodo SetUIStyle, passandogli come parametro JSON_PANE;
 2. Definire in JSon il layout della risorsa grafica collegata al BSP:
    Nel nostro esempio avremo il file IDD_CROSSREFERENCES_VIEWER_DOCK_PANE.tbjson che descrive un oggetto json di tipo docking pane contenente una view e una toolbar:
 
