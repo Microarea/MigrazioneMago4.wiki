@@ -7,7 +7,7 @@ Quando questi BSP hanno una loro interfaccia grafica, si agganciano al documento
 * Bottone sulla toolbar di un body edit
 * Finestra popup che si apre al click di una status tile oppure al click di un bottone di toolbar
 
-Le modalità di visualizzazione sono impostate attraverso l’utilizzo del metodo ``SetUIStyle(UIStyle)``, i valori che poteva assumere l’enumerativo UIStyle erano: NONE (nessuna interfaccia grafica), POPUP (un popup al click su un bottone inserito nella toolbar), BE_POPUP (un popup al click su un bottone inserito nella toolbar di un bodyedit il suo stile dovrà essere BE_POPUP), STATUS_TILE (un popup al click su uno status tile), JSON_PANE.
+Le modalità di visualizzazione sono impostate attraverso l’utilizzo del metodo ``SetUIStyle(UIStyle)``, i valori che può assumere l’enumerativo UIStyle erano: NONE (nessuna interfaccia grafica), POPUP (un popup al click su un bottone inserito nella toolbar), BE_POPUP (un popup al click su un bottone inserito nella toolbar di un bodyedit il suo stile dovrà essere BE_POPUP), STATUS_TILE (un popup al click su uno status tile), JSON_PANE.
 
 ### Docking pane
 
