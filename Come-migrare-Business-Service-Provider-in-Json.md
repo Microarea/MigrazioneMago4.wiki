@@ -53,13 +53,13 @@ Il BSP del CreditLimit è particolare perché nell’anagrafica dei Customers vi
 1. Impostare lo stile del BSP come STATUS_TILE modificando, o se non presente inserendo nel costruttore del BSP, la chiamata al metodo SetUIStyle, questo serve per intercettare il click sulla status tile del documento che scatena l’apertura della popup;
 2. Fare il porting json delle classi che definiscono la view che viene aperta nel metodo OnShowUI del BSP;
 3. Aggiornare la registrazione della frame come segue:
-**Prima**
+_Prima del porting la registrazione nell'iterface appariva:_
 ```
 BEGIN_DOCUMENT (_NS_DOC("CreditLimitViewer"), TPL_NO_PROTECTION)
   REGISTER_MASTER_TEMPLATE(szDefaultViewMode, CBusinessServiceProviderDoc, CBusinessServiceProviderFrame, CreditLimitViewerView)
 END_DOCUMENT ()
 ```
-**Dopo**
+_adesso la registrazione dovra' diventare:_
 ```
 BEGIN_DOCUMENT (_NS_DOC("CreditLimitViewer"), TPL_NO_PROTECTION)
   REGISTER_MASTER_JSON_TEMPLATE(szDefaultViewMode, CBusinessServiceProviderDoc, IDD_CREDIT_LIMIT_VIEWER)
