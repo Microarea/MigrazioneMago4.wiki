@@ -79,7 +79,7 @@ Quando viene derivata, e' necessario inserire la registrazione nel costruttore d
 ```
     m_pCallerDoc->RegisterControl(IDD_ITEM_DATA_VIEW, RUNTIME_CLASS(CItemDataPaneView));
 ```
-Il metodo ***GetBSP *** messo a disposizione dalla nuova classe CBusinessServiceProviderJSonView, prende in input il namespace del ClientDocument che viene creato a basso livello dal BSP. 
+Il metodo _GetBSP_ messo a disposizione dalla nuova classe CBusinessServiceProviderJSonView, prende in input il namespace del ClientDocument che viene creato a basso livello dal BSP. 
 Il namespace del ClientDocument si ottiene dalla concatenazione del namespace del BSP + la stringa “ClientDoc”, il namespace del BSP si puo' recuperare dalla registrazione del BSP in ModuleObjects\DocumentObjects.xml.
 
 Ecco un esempio di reimplementazione del metodo GetBSP():
